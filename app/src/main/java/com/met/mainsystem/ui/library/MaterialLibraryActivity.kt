@@ -19,6 +19,7 @@ import com.met.mainsystem.R
 import com.met.mainsystem.databinding.ActivityMaterialLibraryBinding
 import com.met.mainsystem.databinding.ItemLibraryBookBinding
 import com.met.mainsystem.ui.common.applyEdgeToEdge
+import com.met.mainsystem.ui.common.PortalBottomNavigation
 import com.met.mainsystem.ui.dashboard.DashboardActivity
 import com.met.mainsystem.ui.reader.SlideReaderActivity
 import com.met.mainsystem.ui.grades.MidtermGradesActivity
@@ -60,6 +61,7 @@ class MaterialLibraryActivity : AppCompatActivity() {
         renderTypeFilters()
         renderMaterials()
         bindActions()
+        PortalBottomNavigation.bind(this, binding.root, PortalBottomNavigation.Section.LIBRARY)
     }
 
     override fun onSaveInstanceState(outState: Bundle) {

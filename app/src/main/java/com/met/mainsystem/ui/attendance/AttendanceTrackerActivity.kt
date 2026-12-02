@@ -15,6 +15,7 @@ import com.met.mainsystem.databinding.ActivityAttendanceTrackerBinding
 import com.met.mainsystem.databinding.ItemAttendanceHistoryBinding
 import com.met.mainsystem.databinding.ItemAttendanceMetricBinding
 import com.met.mainsystem.ui.common.applyEdgeToEdge
+import com.met.mainsystem.ui.common.PortalBottomNavigation
 import com.met.mainsystem.ui.dashboard.DashboardActivity
 import com.met.mainsystem.ui.learning.LecturesSectionsActivity
 import com.met.mainsystem.ui.schedule.WeeklyScheduleActivity
@@ -46,6 +47,7 @@ class AttendanceTrackerActivity : AppCompatActivity() {
         renderCourses()
         renderHistory()
         bindActions()
+        PortalBottomNavigation.bind(this, binding.root, PortalBottomNavigation.Section.SERVICES)
     }
 
     private fun bindMetrics() {

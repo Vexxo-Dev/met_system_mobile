@@ -20,6 +20,7 @@ import com.google.android.material.snackbar.Snackbar
 import com.met.mainsystem.R
 import com.met.mainsystem.databinding.ActivityUniversityServicesBinding
 import com.met.mainsystem.ui.common.applyEdgeToEdge
+import com.met.mainsystem.ui.common.PortalBottomNavigation
 import com.met.mainsystem.ui.dashboard.DashboardActivity
 import com.met.mainsystem.ui.schedule.WeeklyScheduleActivity
 import com.met.mainsystem.ui.learning.LecturesSectionsActivity
@@ -80,6 +81,7 @@ class UniversityServicesActivity : AppCompatActivity() {
         binding.editServiceSearch.setText(query)
         renderFilters()
         bindActions()
+        PortalBottomNavigation.bind(this, binding.root, PortalBottomNavigation.Section.SERVICES)
         renderServices()
     }
 

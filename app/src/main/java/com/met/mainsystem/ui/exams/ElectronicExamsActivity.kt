@@ -10,6 +10,7 @@ import com.met.mainsystem.databinding.ActivityElectronicExamsBinding
 import com.met.mainsystem.databinding.ItemExamHistoryBinding
 import com.met.mainsystem.databinding.ItemExamUpcomingBinding
 import com.met.mainsystem.ui.common.applyEdgeToEdge
+import com.met.mainsystem.ui.common.PortalBottomNavigation
 import com.met.mainsystem.ui.dashboard.DashboardActivity
 import com.met.mainsystem.ui.learningcenter.LearningCenterActivity
 import com.met.mainsystem.ui.activeexam.ActiveExamActivity
@@ -33,6 +34,7 @@ class ElectronicExamsActivity : AppCompatActivity() {
         bindHistory(binding.historyDb201, "DB201", R.string.exams_history_db201_meta, R.string.exams_history_db201, R.string.exams_score_17, R.string.exams_85_good, R.string.exams_reviewed, R.string.exams_review_answers)
         bindHistory(binding.historyMa102, "MA102", R.string.exams_history_ma102_meta, R.string.exams_history_ma102, R.string.exams_score_10, R.string.exams_100_perfect, R.string.exams_auto_evaluation, R.string.exams_model_solution)
         bindActions()
+        PortalBottomNavigation.bind(this, binding.root, PortalBottomNavigation.Section.SERVICES)
     }
 
     private fun bindUpcoming(

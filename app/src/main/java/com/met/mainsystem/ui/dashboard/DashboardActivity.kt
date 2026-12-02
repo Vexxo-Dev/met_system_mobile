@@ -11,6 +11,7 @@ import com.google.android.material.snackbar.Snackbar
 import com.met.mainsystem.R
 import com.met.mainsystem.databinding.ActivityDashboardBinding
 import com.met.mainsystem.ui.common.applyEdgeToEdge
+import com.met.mainsystem.ui.common.PortalBottomNavigation
 import com.met.mainsystem.ui.schedule.WeeklyScheduleActivity
 import com.met.mainsystem.ui.services.UniversityServicesActivity
 import com.met.mainsystem.ui.learning.LecturesSectionsActivity
@@ -32,6 +33,7 @@ class DashboardActivity : AppCompatActivity() {
 
         populateCoursework()
         bindActions()
+        PortalBottomNavigation.bind(this, binding.root, PortalBottomNavigation.Section.HOME)
     }
 
     private fun populateCoursework() {

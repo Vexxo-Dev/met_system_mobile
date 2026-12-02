@@ -22,6 +22,7 @@ import com.met.mainsystem.databinding.ActivityLearningCenterBinding
 import com.met.mainsystem.databinding.ItemLearningQuizBinding
 import com.met.mainsystem.ui.attendance.AttendanceTrackerActivity
 import com.met.mainsystem.ui.common.applyEdgeToEdge
+import com.met.mainsystem.ui.common.PortalBottomNavigation
 import com.met.mainsystem.ui.dashboard.DashboardActivity
 import com.met.mainsystem.ui.livelecture.LiveLectureActivity
 import com.met.mainsystem.ui.schedule.WeeklyScheduleActivity
@@ -59,6 +60,7 @@ class LearningCenterActivity : AppCompatActivity() {
         bindQuizzes()
         updateContent()
         bindActions()
+        PortalBottomNavigation.bind(this, binding.root, PortalBottomNavigation.Section.LEARNING)
     }
 
     override fun onSaveInstanceState(outState: Bundle) {

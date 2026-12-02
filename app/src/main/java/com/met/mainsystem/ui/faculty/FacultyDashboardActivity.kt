@@ -12,6 +12,7 @@ import com.met.mainsystem.databinding.ItemAttendanceMetricBinding
 import com.met.mainsystem.databinding.ItemFacultyCourseBinding
 import com.met.mainsystem.databinding.ItemFacultyReviewBinding
 import com.met.mainsystem.ui.common.applyEdgeToEdge
+import com.met.mainsystem.ui.common.PortalBottomNavigation
 import com.met.mainsystem.ui.dashboard.DashboardActivity
 import com.met.mainsystem.ui.learningcenter.LearningCenterActivity
 import com.met.mainsystem.ui.livelecture.LiveLectureActivity
@@ -38,6 +39,7 @@ class FacultyDashboardActivity : AppCompatActivity() {
         bindCourse(binding.courseCs301, "CS301", R.string.faculty_course_cs301, R.string.faculty_course_cs301_ar, R.string.faculty_cs301_stats, R.string.faculty_cs301_footer)
         bindCourse(binding.courseCs402, "CS402", R.string.faculty_course_cs402, R.string.faculty_course_cs402_ar, R.string.faculty_cs402_stats, R.string.faculty_cs402_footer)
         bindActions()
+        PortalBottomNavigation.bind(this, binding.root, PortalBottomNavigation.Section.HOME)
     }
 
     private fun bindMetric(binding: ItemAttendanceMetricBinding, valueId: Int, labelId: Int, colorId: Int = R.color.academic_navy) {

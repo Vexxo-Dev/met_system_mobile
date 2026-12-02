@@ -13,6 +13,7 @@ import com.met.mainsystem.R
 import com.met.mainsystem.databinding.ActivityFeePaymentBinding
 import com.met.mainsystem.databinding.ItemFeeInstallmentBinding
 import com.met.mainsystem.ui.common.applyEdgeToEdge
+import com.met.mainsystem.ui.common.PortalBottomNavigation
 import com.met.mainsystem.ui.dashboard.DashboardActivity
 import com.met.mainsystem.ui.learningcenter.LearningCenterActivity
 import com.met.mainsystem.ui.schedule.WeeklyScheduleActivity
@@ -33,6 +34,7 @@ class FeePaymentActivity : AppCompatActivity() {
         bindInstallment(binding.installmentTwo, R.string.fees_installment_2, R.string.fees_midsemester_balance, R.string.fees_amount_6000, R.string.fees_active, R.string.fees_due_8_days, R.color.academic_amber, R.string.fees_pay)
         bindInstallment(binding.installmentThree, R.string.fees_installment_3, R.string.fees_exam_clearance, R.string.fees_amount_4500, R.string.fees_upcoming, R.string.fees_upcoming_date, R.color.academic_muted, null, hideButton = true)
         bindActions()
+        PortalBottomNavigation.bind(this, binding.root, PortalBottomNavigation.Section.SERVICES)
     }
 
     private fun bindInstallment(

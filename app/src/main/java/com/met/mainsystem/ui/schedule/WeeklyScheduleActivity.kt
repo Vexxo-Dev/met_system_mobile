@@ -16,6 +16,7 @@ import com.google.android.material.snackbar.Snackbar
 import com.met.mainsystem.R
 import com.met.mainsystem.databinding.ActivityWeeklyScheduleBinding
 import com.met.mainsystem.ui.common.applyEdgeToEdge
+import com.met.mainsystem.ui.common.PortalBottomNavigation
 import com.met.mainsystem.ui.dashboard.DashboardActivity
 import com.met.mainsystem.ui.learningcenter.LearningCenterActivity
 
@@ -50,6 +51,7 @@ class WeeklyScheduleActivity : AppCompatActivity() {
         renderMondaySessions()
         renderWeekOverview()
         bindActions()
+        PortalBottomNavigation.bind(this, binding.root, PortalBottomNavigation.Section.SCHEDULE)
         updateScreen()
     }
 

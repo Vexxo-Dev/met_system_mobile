@@ -15,6 +15,7 @@ import com.met.mainsystem.R
 import com.met.mainsystem.databinding.ActivityMidtermGradesBinding
 import com.met.mainsystem.databinding.ItemGradeDistributionBinding
 import com.met.mainsystem.ui.common.applyEdgeToEdge
+import com.met.mainsystem.ui.common.PortalBottomNavigation
 import com.met.mainsystem.ui.dashboard.DashboardActivity
 import com.met.mainsystem.ui.learning.LecturesSectionsActivity
 import com.met.mainsystem.ui.schedule.WeeklyScheduleActivity
@@ -48,6 +49,7 @@ class MidtermGradesActivity : AppCompatActivity() {
         renderDistribution()
         renderCourses()
         bindActions()
+        PortalBottomNavigation.bind(this, binding.root, PortalBottomNavigation.Section.SERVICES)
         updateTermContent()
     }
 
