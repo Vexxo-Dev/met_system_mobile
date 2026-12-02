@@ -15,6 +15,7 @@ import com.met.mainsystem.ui.schedule.WeeklyScheduleActivity
 import com.met.mainsystem.ui.services.UniversityServicesActivity
 import com.met.mainsystem.ui.learning.LecturesSectionsActivity
 import com.met.mainsystem.ui.grades.MidtermGradesActivity
+import com.met.mainsystem.ui.attendance.AttendanceTrackerActivity
 
 class DashboardActivity : AppCompatActivity() {
 
@@ -54,8 +55,8 @@ class DashboardActivity : AppCompatActivity() {
         binding.buttonConnect.setOnClickListener { showMessage(R.string.dashboard_connect) }
         binding.serviceTimetable.setOnClickListener { openSchedule() }
         binding.serviceGrades.setOnClickListener { openGrades() }
-        listOf(binding.serviceAttendance, binding.serviceExams)
-            .forEach { card -> card.setOnClickListener { openServices() } }
+        binding.serviceAttendance.setOnClickListener { openAttendance() }
+        binding.serviceExams.setOnClickListener { openServices() }
 
         binding.navHome.setOnClickListener { scrollToTop() }
         binding.navSchedule.setOnClickListener { openSchedule() }
@@ -88,6 +89,10 @@ class DashboardActivity : AppCompatActivity() {
 
     private fun openGrades() {
         startActivity(android.content.Intent(this, MidtermGradesActivity::class.java))
+    }
+
+    private fun openAttendance() {
+        startActivity(android.content.Intent(this, AttendanceTrackerActivity::class.java))
     }
 
     private fun showMessage(messageId: Int) {

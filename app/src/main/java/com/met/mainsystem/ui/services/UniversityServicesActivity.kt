@@ -24,6 +24,7 @@ import com.met.mainsystem.ui.dashboard.DashboardActivity
 import com.met.mainsystem.ui.schedule.WeeklyScheduleActivity
 import com.met.mainsystem.ui.learning.LecturesSectionsActivity
 import com.met.mainsystem.ui.grades.MidtermGradesActivity
+import com.met.mainsystem.ui.attendance.AttendanceTrackerActivity
 
 class UniversityServicesActivity : AppCompatActivity() {
 
@@ -44,7 +45,7 @@ class UniversityServicesActivity : AppCompatActivity() {
             service(ServiceCategory.EXAMS, R.string.service_midterm_grades, R.string.service_midterm_grades_ar, R.string.service_midterm_grades_desc, R.drawable.ic_dashboard_book, R.string.service_badge_updated, action = ServiceAction.GRADES),
             service(ServiceCategory.EXAMS, R.string.service_electronic_exams, R.string.service_electronic_exams_ar, R.string.service_electronic_exams_desc, R.drawable.ic_dashboard_grid, R.string.service_badge_upcoming),
             service(ServiceCategory.EXAMS, R.string.service_makeup_exams, R.string.service_makeup_exams_ar, R.string.service_makeup_exams_desc, R.drawable.ic_dashboard_calendar),
-            service(ServiceCategory.EXAMS, R.string.service_attendance_system, R.string.service_attendance_system_ar, R.string.service_attendance_system_desc, R.drawable.ic_person, R.string.service_badge_safe),
+            service(ServiceCategory.EXAMS, R.string.service_attendance_system, R.string.service_attendance_system_ar, R.string.service_attendance_system_desc, R.drawable.ic_person, R.string.service_badge_safe, action = ServiceAction.ATTENDANCE),
 
             service(ServiceCategory.ADMIN, R.string.service_profile, R.string.service_profile_ar, R.string.service_profile_desc, R.drawable.ic_id_card),
             service(ServiceCategory.ADMIN, R.string.service_fee_payment, R.string.service_fee_payment_ar, R.string.service_fee_payment_desc, R.drawable.ic_dashboard_notice, R.string.service_badge_installment),
@@ -226,6 +227,7 @@ class UniversityServicesActivity : AppCompatActivity() {
             ServiceAction.LOGOUT -> showMessage(R.string.logout_requires_auth)
             ServiceAction.LECTURES -> navigate(LecturesSectionsActivity::class.java)
             ServiceAction.GRADES -> navigate(MidtermGradesActivity::class.java)
+            ServiceAction.ATTENDANCE -> navigate(AttendanceTrackerActivity::class.java)
             ServiceAction.NONE -> showMessage(R.string.service_not_available)
         }
     }
@@ -274,7 +276,7 @@ class UniversityServicesActivity : AppCompatActivity() {
         COMMUNITY(R.string.services_filter_community, R.string.services_community_group, R.string.services_community_group_ar),
     }
 
-    private enum class ServiceAction { NONE, WEEKLY_SCHEDULE, LECTURES, GRADES, LOGOUT }
+    private enum class ServiceAction { NONE, WEEKLY_SCHEDULE, LECTURES, GRADES, ATTENDANCE, LOGOUT }
 
     private companion object {
         const val KEY_CATEGORY = "selected_category"
