@@ -1,0 +1,605 @@
+﻿package com.met.mainsystem.ui.dashboard
+
+import androidx.annotation.StringRes
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AccountCircle
+import androidx.compose.material.icons.filled.Apps
+import androidx.compose.material.icons.filled.CalendarMonth
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.ChevronRight
+import androidx.compose.material.icons.filled.EventBusy
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.automirrored.filled.MenuBook
+import androidx.compose.material.icons.filled.NotificationsNone
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.QrCode2
+import androidx.compose.material.icons.filled.Quiz
+import androidx.compose.material.icons.filled.Schedule
+import androidx.compose.material.icons.filled.School
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.lightColorScheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.colorResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.met.mainsystem.R
+import kotlinx.coroutines.launch
+
+private const val ROUTE_HOME = "home"
+private const val ROUTE_SCHEDULE = "schedule"
+private const val ROUTE_SERVICES = "services"
+private const val ROUTE_LEARNING = "learning"
+private const val ROUTE_ACCOUNT = "account"
+
+private data class PortalDestination(
+    val route: String,
+    @param:StringRes val label: Int,
+    val icon: ImageVector,
+)
+
+private val portalDestinations = listOf(
+    PortalDestination(ROUTE_HOME, R.string.nav_home, Icons.Default.Home),
+    PortalDestination(ROUTE_SCHEDULE, R.string.nav_schedule, Icons.Default.CalendarMonth),
+    PortalDestination(ROUTE_SERVICES, R.string.nav_services, Icons.Default.Apps),
+    PortalDestination(ROUTE_LEARNING, R.string.nav_learning, Icons.AutoMirrored.Filled.MenuBook),
+    PortalDestination(ROUTE_ACCOUNT, R.string.nav_account, Icons.Default.AccountCircle),
+)
+
+@Composable
+@Preview
+fun UniMatePortal(startDestination: String = ROUTE_HOME, onOpenFeature: (String) -> Unit = {}) {
+    var currentRoute by rememberSaveable { mutableStateOf(startDestination) }
+    val snackbarHostState = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
+    val navy = colorResource(R.color.academic_navy)
+    val blue = colorResource(R.color.academic_blue)
+    val canvas = colorResource(R.color.academic_canvas)
+    val muted = colorResource(R.color.academic_muted)
+    val tonal = colorResource(R.color.academic_tonal)
+    val lightBlue = colorResource(R.color.academic_blue_light)
+
+    MaterialTheme(
+        colorScheme = lightColorScheme(
+            primary = blue,
+            onPrimary = Color.White,
+            secondary = navy,
+            background = canvas,
+            surface = Color.White,
+            onSurface = navy,
+            surfaceVariant = tonal,
+            onSurfaceVariant = muted,
+        ),
+    ) {
+        Scaffold(
+            containerColor = canvas,
+            snackbarHost = { androidx.compose.material3.SnackbarHost(snackbarHostState) },
+            bottomBar = {
+                NavigationBar(
+                    containerColor = Color.White,
+                    tonalElevation = 6.dp,
+                ) {
+                    portalDestinations.forEach { destination ->
+                        val selected = currentRoute == destination.route
+                        NavigationBarItem(
+                            selected = selected,
+                            onClick = {
+                                if (currentRoute != destination.route) {
+                                    currentRoute = destination.route
+                                }
+                            },
+                            icon = {
+                                Icon(
+                                    imageVector = destination.icon,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(23.dp),
+                                )
+                            },
+                            label = { Text(stringResource(destination.label), fontSize = 10.sp) },
+                            alwaysShowLabel = true,
+                            colors = NavigationBarItemDefaults.colors(
+                                selectedIconColor = blue,
+                                selectedTextColor = navy,
+                                indicatorColor = lightBlue,
+                                unselectedIconColor = muted,
+                                unselectedTextColor = muted,
+                            ),
+                        )
+                    }
+                }
+            },
+        ) { contentPadding ->
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(contentPadding),
+            ) {
+                when (currentRoute) {
+                    ROUTE_HOME -> HomePage(
+                        onOpenTab = { currentRoute = it },
+                        onOpenFeature = onOpenFeature,
+                        onShowMessage = { message -> scope.launch { snackbarHostState.showSnackbar(message) } },
+                    )
+                    ROUTE_SCHEDULE -> SchedulePage(onOpenFeature = onOpenFeature)
+                    ROUTE_SERVICES -> ServicesPage(onOpenFeature = onOpenFeature)
+                    ROUTE_LEARNING -> LearningPage(onOpenFeature = onOpenFeature)
+                    ROUTE_ACCOUNT -> AccountPage(onShowMessage = { message -> scope.launch { snackbarHostState.showSnackbar(message) } })
+                    else -> HomePage(
+                        onOpenTab = { currentRoute = it },
+                        onOpenFeature = onOpenFeature,
+                        onShowMessage = { message -> scope.launch { snackbarHostState.showSnackbar(message) } },
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun HomePage(
+    onOpenTab: (String) -> Unit,
+    onOpenFeature: (String) -> Unit,
+    onShowMessage: (String) -> Unit,
+) {
+    val notificationMessage = stringResource(R.string.dashboard_notifications)
+    val qrMessage = stringResource(R.string.dashboard_qr)
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 16.dp)
+            .padding(bottom = 20.dp),
+    ) {
+        PortalHeader(
+            title = "UniMate",
+            subtitle = stringResource(R.string.dashboard_home),
+            onNotifications = { onShowMessage(notificationMessage) },
+        )
+        Spacer(Modifier.height(8.dp))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = stringResource(R.string.dashboard_welcome).uppercase(),
+                    color = colorResource(R.color.academic_blue),
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = 1.sp,
+                )
+                Text(
+                    text = stringResource(R.string.dashboard_student_name),
+                    color = colorResource(R.color.academic_navy),
+                    fontSize = 22.sp,
+                    fontWeight = FontWeight.Bold,
+                )
+            }
+            Surface(color = colorResource(R.color.academic_blue_light), shape = RoundedCornerShape(20.dp)) {
+                Text(
+                    text = stringResource(R.string.dashboard_semester_chip).removePrefix("●").trim(),
+                    color = colorResource(R.color.academic_blue),
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier.padding(horizontal = 11.dp, vertical = 8.dp),
+                )
+            }
+        }
+        StudentIdentityCard(onQrClick = { onShowMessage(qrMessage) })
+        Spacer(Modifier.height(16.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            MetricCard(
+                modifier = Modifier.weight(1f),
+                title = stringResource(R.string.dashboard_gpa_label),
+                value = stringResource(R.string.dashboard_gpa),
+                status = stringResource(R.string.dashboard_gpa_status),
+                statusColor = colorResource(R.color.academic_success),
+                onClick = { onOpenFeature("grades") },
+            )
+            MetricCard(
+                modifier = Modifier.weight(1f),
+                title = stringResource(R.string.dashboard_attendance_label),
+                value = stringResource(R.string.dashboard_attendance).replace("%%", "%"),
+                status = stringResource(R.string.dashboard_attendance_status),
+                statusColor = colorResource(R.color.academic_blue),
+                onClick = { onOpenFeature("attendance") },
+            )
+        }
+        MidtermCard(onClick = { onOpenFeature("exams") })
+        SectionHeading(
+            title = stringResource(R.string.dashboard_services),
+            subtitle = stringResource(R.string.dashboard_services_ar),
+            icon = Icons.Default.Apps,
+        )
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            ServiceCard(
+                modifier = Modifier.weight(1f),
+                title = stringResource(R.string.service_timetable),
+                subtitle = stringResource(R.string.service_timetable_ar),
+                icon = Icons.Default.CalendarMonth,
+                iconColor = colorResource(R.color.academic_blue),
+                iconBackground = colorResource(R.color.academic_blue_light),
+                onClick = { onOpenTab(ROUTE_SCHEDULE) },
+            )
+            ServiceCard(
+                modifier = Modifier.weight(1f),
+                title = stringResource(R.string.service_grades),
+                subtitle = stringResource(R.string.service_grades_ar),
+                icon = Icons.Default.CheckCircle,
+                iconColor = colorResource(R.color.academic_blue),
+                iconBackground = colorResource(R.color.academic_blue_light),
+                onClick = { onOpenFeature("grades") },
+            )
+        }
+        Spacer(Modifier.height(12.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            ServiceCard(
+                modifier = Modifier.weight(1f),
+                title = stringResource(R.string.service_attendance),
+                subtitle = stringResource(R.string.service_attendance_ar),
+                icon = Icons.Default.EventBusy,
+                iconColor = colorResource(R.color.academic_success),
+                iconBackground = Color(0xFFD2F8E8),
+                onClick = { onOpenFeature("attendance") },
+            )
+            ServiceCard(
+                modifier = Modifier.weight(1f),
+                title = stringResource(R.string.service_exams),
+                subtitle = stringResource(R.string.service_exams_ar),
+                icon = Icons.Default.Quiz,
+                iconColor = colorResource(R.color.academic_amber),
+                iconBackground = Color(0xFFFFE2C5),
+                onClick = { onOpenFeature("exams") },
+            )
+        }
+        Spacer(Modifier.height(16.dp))
+        SectionHeading(
+            title = stringResource(R.string.dashboard_schedule),
+            subtitle = stringResource(R.string.dashboard_sessions_left),
+            icon = Icons.Default.Schedule,
+        )
+        InfoCard(
+            icon = Icons.Default.School,
+            title = stringResource(R.string.schedule_os),
+            detail = stringResource(R.string.schedule_live_time),
+            meta = stringResource(R.string.schedule_live_details).replace("⌂", "").trim(),
+            badge = stringResource(R.string.schedule_live),
+            onClick = { onOpenTab(ROUTE_SCHEDULE) },
+        )
+    }
+}
+
+@Composable
+private fun StudentIdentityCard(onQrClick: () -> Unit) {
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = 16.dp),
+        shape = RoundedCornerShape(20.dp),
+        colors = CardDefaults.cardColors(containerColor = colorResource(R.color.academic_navy)),
+        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
+    ) {
+        Row(
+            modifier = Modifier.padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Surface(
+                modifier = Modifier.size(56.dp),
+                color = colorResource(R.color.academic_blue_light),
+                shape = RoundedCornerShape(14.dp),
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Person,
+                    contentDescription = stringResource(R.string.dashboard_student_name),
+                    tint = colorResource(R.color.academic_navy),
+                    modifier = Modifier.padding(13.dp),
+                )
+            }
+            Column(modifier = Modifier.weight(1f).padding(start = 12.dp)) {
+                Text(
+                    text = stringResource(R.string.dashboard_student_name),
+                    color = Color.White,
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.Bold,
+                )
+                Text(
+                    text = stringResource(R.string.dashboard_program),
+                    color = colorResource(R.color.academic_blue_light),
+                    fontSize = 12.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Text(
+                    text = stringResource(R.string.dashboard_student_id),
+                    color = colorResource(R.color.academic_blue_light),
+                    fontSize = 12.sp,
+                )
+            }
+            Surface(
+                modifier = Modifier
+                    .size(width = 54.dp, height = 58.dp)
+                    .clickable(onClick = onQrClick),
+                color = Color.White.copy(alpha = .94f),
+                shape = RoundedCornerShape(18.dp),
+            ) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+                    Icon(Icons.Default.QrCode2, contentDescription = stringResource(R.string.dashboard_qr), tint = colorResource(R.color.academic_navy), modifier = Modifier.size(25.dp))
+                    Text("ID QR", fontSize = 8.sp, color = colorResource(R.color.academic_navy), fontWeight = FontWeight.SemiBold)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun MetricCard(
+    modifier: Modifier,
+    title: String,
+    value: String,
+    status: String,
+    statusColor: Color,
+    onClick: () -> Unit,
+) {
+    Card(
+        modifier = modifier.clickable(onClick = onClick),
+        shape = RoundedCornerShape(20.dp),
+        colors = CardDefaults.cardColors(containerColor = Color.White),
+        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
+    ) {
+        Column(modifier = Modifier.padding(14.dp)) {
+            Text(title, color = colorResource(R.color.academic_blue_light), fontSize = 12.sp)
+            Spacer(Modifier.height(4.dp))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(value, color = colorResource(R.color.academic_navy), fontSize = 23.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                Surface(color = statusColor.copy(alpha = .13f), shape = RoundedCornerShape(18.dp)) {
+                    Text(status, color = statusColor, fontSize = 10.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp))
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun MidtermCard(onClick: () -> Unit) {
+    Card(
+        modifier = Modifier.fillMaxWidth().padding(top = 16.dp).clickable(onClick = onClick),
+        shape = RoundedCornerShape(18.dp),
+        colors = CardDefaults.cardColors(containerColor = Color.White),
+        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
+    ) {
+        Row(modifier = Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                modifier = Modifier.size(width = 5.dp, height = 80.dp).clip(RoundedCornerShape(4.dp)).background(colorResource(R.color.academic_amber)),
+            )
+            Surface(
+                modifier = Modifier.padding(start = 12.dp).size(50.dp),
+                color = Color(0xFFFFE2C5),
+                shape = RoundedCornerShape(16.dp),
+            ) {
+                Icon(Icons.Default.Schedule, contentDescription = null, tint = colorResource(R.color.academic_amber), modifier = Modifier.padding(14.dp))
+            }
+            Column(modifier = Modifier.padding(start = 12.dp).weight(1f)) {
+                Text(stringResource(R.string.dashboard_midterm), color = colorResource(R.color.academic_navy), fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.dashboard_exam_time), color = colorResource(R.color.academic_muted), fontSize = 12.sp, modifier = Modifier.padding(top = 4.dp))
+                Text(stringResource(R.string.dashboard_exam_course), color = colorResource(R.color.academic_navy), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 6.dp))
+                Text(stringResource(R.string.dashboard_exam_location), color = colorResource(R.color.academic_muted), fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+            Icon(Icons.Default.ChevronRight, contentDescription = null, tint = colorResource(R.color.academic_muted))
+        }
+    }
+}
+
+@Composable
+private fun SectionHeading(title: String, subtitle: String, icon: ImageVector) {
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(top = 22.dp, bottom = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(icon, contentDescription = null, tint = colorResource(R.color.academic_navy), modifier = Modifier.size(19.dp))
+        Text(title, color = colorResource(R.color.academic_navy), fontSize = 18.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(start = 6.dp).weight(1f))
+        Text(subtitle, color = colorResource(R.color.academic_muted), fontSize = 10.sp, maxLines = 1)
+    }
+}
+
+@Composable
+private fun ServiceCard(
+    modifier: Modifier,
+    title: String,
+    subtitle: String,
+    icon: ImageVector,
+    iconColor: Color,
+    iconBackground: Color,
+    onClick: () -> Unit,
+) {
+    Card(
+        modifier = modifier.height(116.dp).clickable(onClick = onClick),
+        shape = RoundedCornerShape(18.dp),
+        colors = CardDefaults.cardColors(containerColor = Color(0xFFF4F7FC)),
+        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
+    ) {
+        Column(modifier = Modifier.fillMaxSize().padding(12.dp), verticalArrangement = Arrangement.SpaceBetween) {
+            Surface(color = iconBackground, shape = CircleShape, modifier = Modifier.size(40.dp)) {
+                Icon(icon, contentDescription = null, tint = iconColor, modifier = Modifier.padding(10.dp))
+            }
+            Column {
+                Text(title, color = colorResource(R.color.academic_navy), fontSize = 13.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(subtitle, color = colorResource(R.color.academic_muted), fontSize = 10.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+        }
+    }
+}
+
+@Composable
+private fun InfoCard(
+    icon: ImageVector,
+    title: String,
+    detail: String,
+    meta: String,
+    badge: String,
+    onClick: () -> Unit,
+) {
+    Card(
+        modifier = Modifier.fillMaxWidth().clickable(onClick = onClick),
+        shape = RoundedCornerShape(18.dp),
+        colors = CardDefaults.cardColors(containerColor = Color.White),
+    ) {
+        Row(modifier = Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(icon, contentDescription = null, tint = colorResource(R.color.academic_blue), modifier = Modifier.size(26.dp))
+            Column(modifier = Modifier.weight(1f).padding(horizontal = 12.dp)) {
+                Text(title, color = colorResource(R.color.academic_navy), fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+                Text(detail, color = colorResource(R.color.academic_muted), fontSize = 12.sp)
+                Text(meta, color = colorResource(R.color.academic_muted), fontSize = 11.sp)
+            }
+            Text(badge, color = colorResource(R.color.academic_success), fontSize = 10.sp, fontWeight = FontWeight.Bold)
+        }
+    }
+}
+
+@Composable
+private fun PortalHeader(
+    title: String,
+    subtitle: String,
+    icon: ImageVector = Icons.Default.School,
+    onNotifications: () -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth().height(64.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Surface(color = colorResource(R.color.academic_navy), shape = RoundedCornerShape(14.dp), modifier = Modifier.size(42.dp)) {
+            Icon(icon, contentDescription = null, tint = colorResource(R.color.academic_blue_light), modifier = Modifier.padding(9.dp))
+        }
+        Column(modifier = Modifier.weight(1f).padding(start = 10.dp)) {
+            Text(title, color = colorResource(R.color.academic_navy), fontWeight = FontWeight.Bold, fontSize = 19.sp)
+            Text(subtitle, color = colorResource(R.color.academic_muted), fontSize = 12.sp)
+        }
+        androidx.compose.material3.IconButton(onClick = onNotifications) {
+            Icon(Icons.Default.NotificationsNone, contentDescription = stringResource(R.string.dashboard_notifications), tint = colorResource(R.color.academic_navy))
+        }
+    }
+}
+
+@Composable
+private fun SchedulePage(onOpenFeature: (String) -> Unit) {
+    PortalPage(title = stringResource(R.string.schedule_title), subtitle = stringResource(R.string.schedule_week_number), icon = Icons.Default.CalendarMonth) {
+        Text(stringResource(R.string.schedule_day_heading), color = colorResource(R.color.academic_navy), fontSize = 17.sp, fontWeight = FontWeight.Bold)
+        Text(stringResource(R.string.schedule_timezone), color = colorResource(R.color.academic_muted), fontSize = 12.sp, modifier = Modifier.padding(top = 4.dp, bottom = 12.dp))
+        InfoCard(Icons.Default.School, stringResource(R.string.session_algorithms_title), stringResource(R.string.session_algorithms_time), stringResource(R.string.session_algorithms_teacher), stringResource(R.string.session_algorithms_code), onClick = { onOpenFeature("lectures") })
+        Spacer(Modifier.height(10.dp))
+        InfoCard(Icons.Default.Apps, stringResource(R.string.session_networks_title), stringResource(R.string.session_networks_time), stringResource(R.string.session_networks_teacher), stringResource(R.string.session_networks_code), onClick = { onOpenFeature("lectures") })
+        Spacer(Modifier.height(10.dp))
+        InfoCard(Icons.AutoMirrored.Filled.MenuBook, stringResource(R.string.session_lab_title), stringResource(R.string.session_lab_time), stringResource(R.string.session_lab_teacher), stringResource(R.string.session_lab_code), onClick = { onOpenFeature("lectures") })
+    }
+}
+
+@Composable
+private fun ServicesPage(onOpenFeature: (String) -> Unit) {
+    PortalPage(title = stringResource(R.string.dashboard_services), subtitle = stringResource(R.string.dashboard_services_ar), icon = Icons.Default.Apps) {
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            DestinationRow(Icons.Default.CheckCircle, stringResource(R.string.service_grades), stringResource(R.string.service_grades_ar)) { onOpenFeature("grades") }
+            DestinationRow(Icons.Default.EventBusy, stringResource(R.string.service_attendance), stringResource(R.string.service_attendance_ar)) { onOpenFeature("attendance") }
+            DestinationRow(Icons.Default.Quiz, stringResource(R.string.service_exams), stringResource(R.string.service_exams_ar)) { onOpenFeature("exams") }
+            DestinationRow(Icons.Default.Schedule, stringResource(R.string.fees_title), stringResource(R.string.fees_subtitle)) { onOpenFeature("fees") }
+            DestinationRow(Icons.Default.Apps, stringResource(R.string.services_title), stringResource(R.string.services_semester)) { onOpenFeature("services") }
+        }
+    }
+}
+
+@Composable
+private fun LearningPage(onOpenFeature: (String) -> Unit) {
+    PortalPage(title = stringResource(R.string.learning_center_title), subtitle = stringResource(R.string.learning_center_hero_body), icon = Icons.AutoMirrored.Filled.MenuBook) {
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            DestinationRow(Icons.AutoMirrored.Filled.MenuBook, stringResource(R.string.learning_tab_library), stringResource(R.string.library_material_lecture)) { onOpenFeature("library") }
+            DestinationRow(Icons.Default.School, stringResource(R.string.learning_tab_lectures), stringResource(R.string.learning_live_title)) { onOpenFeature("learning") }
+            DestinationRow(Icons.Default.Quiz, stringResource(R.string.learning_tab_quizzes), stringResource(R.string.learning_quiz_title)) { onOpenFeature("exams") }
+        }
+    }
+}
+
+@Composable
+private fun AccountPage(onShowMessage: (String) -> Unit) {
+    val qrMessage = stringResource(R.string.dashboard_qr)
+    PortalPage(title = stringResource(R.string.nav_account), subtitle = stringResource(R.string.dashboard_student_name), icon = Icons.Default.AccountCircle) {
+        StudentIdentityCard(onQrClick = { onShowMessage(qrMessage) })
+        Spacer(Modifier.height(14.dp))
+        DestinationRow(Icons.Default.Person, stringResource(R.string.dashboard_student_name), stringResource(R.string.dashboard_student_id)) {}
+        DestinationRow(Icons.Default.Apps, stringResource(R.string.service_grades), stringResource(R.string.dashboard_program)) {}
+    }
+}
+
+@Composable
+private fun PortalPage(
+    title: String,
+    subtitle: String,
+    icon: ImageVector,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    Column(
+        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 18.dp),
+    ) {
+        PortalHeader(title = title, subtitle = subtitle, icon = icon, onNotifications = {})
+        Spacer(Modifier.height(14.dp))
+        content()
+    }
+}
+
+@Composable
+private fun DestinationRow(icon: ImageVector, title: String, subtitle: String, onClick: () -> Unit) {
+    Card(
+        modifier = Modifier.fillMaxWidth().clickable(onClick = onClick),
+        shape = RoundedCornerShape(17.dp),
+        colors = CardDefaults.cardColors(containerColor = Color.White),
+        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
+    ) {
+        Row(modifier = Modifier.fillMaxWidth().padding(15.dp), verticalAlignment = Alignment.CenterVertically) {
+            Surface(color = colorResource(R.color.academic_blue_light), shape = CircleShape, modifier = Modifier.size(42.dp)) {
+                Icon(icon, contentDescription = null, tint = colorResource(R.color.academic_blue), modifier = Modifier.padding(10.dp))
+            }
+            Column(modifier = Modifier.weight(1f).padding(horizontal = 12.dp)) {
+                Text(title, color = colorResource(R.color.academic_navy), fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                Text(subtitle, color = colorResource(R.color.academic_muted), fontSize = 12.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            }
+            Icon(Icons.Default.ChevronRight, contentDescription = null, tint = colorResource(R.color.academic_muted))
+        }
+    }
+}
