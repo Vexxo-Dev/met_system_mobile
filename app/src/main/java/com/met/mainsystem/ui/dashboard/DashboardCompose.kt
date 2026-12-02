@@ -74,6 +74,16 @@ private const val ROUTE_SCHEDULE = "schedule"
 private const val ROUTE_SERVICES = "services"
 private const val ROUTE_LEARNING = "learning"
 private const val ROUTE_ACCOUNT = "account"
+private const val ROUTE_LECTURES = "lectures"
+private const val ROUTE_GRADES = "grades"
+private const val ROUTE_ATTENDANCE = "attendance"
+private const val ROUTE_EXAMS = "exams"
+private const val ROUTE_FACULTY = "faculty"
+private const val ROUTE_FEES = "fees"
+private const val ROUTE_LIBRARY = "library"
+private const val ROUTE_ACTIVE_EXAM = "active_exam"
+private const val ROUTE_READER = "reader"
+private const val ROUTE_LIVE_LECTURE = "live_lecture"
 
 private data class PortalDestination(
     val route: String,
@@ -90,18 +100,12 @@ private val portalDestinations = listOf(
 )
 
 @Composable
-@Preview
-fun UniMatePortal(startDestination: String = ROUTE_HOME, onOpenFeature: (String) -> Unit = {}) {
-    var currentRoute by rememberSaveable { mutableStateOf(startDestination) }
-    val snackbarHostState = remember { SnackbarHostState() }
-    val scope = rememberCoroutineScope()
-    val navy = colorResource(R.color.academic_navy)
+internal fun UniMateTheme(content: @Composable () -> Unit) {
     val blue = colorResource(R.color.academic_blue)
+    val navy = colorResource(R.color.academic_navy)
     val canvas = colorResource(R.color.academic_canvas)
     val muted = colorResource(R.color.academic_muted)
     val tonal = colorResource(R.color.academic_tonal)
-    val lightBlue = colorResource(R.color.academic_blue_light)
-
     MaterialTheme(
         colorScheme = lightColorScheme(
             primary = blue,
@@ -113,7 +117,23 @@ fun UniMatePortal(startDestination: String = ROUTE_HOME, onOpenFeature: (String)
             surfaceVariant = tonal,
             onSurfaceVariant = muted,
         ),
-    ) {
+        content = content,
+    )
+}
+
+@Composable
+@Preview
+fun UniMatePortal(startDestination: String = ROUTE_HOME) {
+    var currentRoute by rememberSaveable { mutableStateOf(startDestination) }
+    val snackbarHostState = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
+    val blue = colorResource(R.color.academic_blue)
+    val navy = colorResource(R.color.academic_navy)
+    val canvas = colorResource(R.color.academic_canvas)
+    val muted = colorResource(R.color.academic_muted)
+    val lightBlue = colorResource(R.color.academic_blue_light)
+
+    UniMateTheme {
         Scaffold(
             containerColor = canvas,
             snackbarHost = { androidx.compose.material3.SnackbarHost(snackbarHostState) },
@@ -123,7 +143,7 @@ fun UniMatePortal(startDestination: String = ROUTE_HOME, onOpenFeature: (String)
                     tonalElevation = 6.dp,
                 ) {
                     portalDestinations.forEach { destination ->
-                        val selected = currentRoute == destination.route
+                        val selected = tabForRoute(currentRoute) == destination.route
                         NavigationBarItem(
                             selected = selected,
                             onClick = {
@@ -160,22 +180,58 @@ fun UniMatePortal(startDestination: String = ROUTE_HOME, onOpenFeature: (String)
                 when (currentRoute) {
                     ROUTE_HOME -> HomePage(
                         onOpenTab = { currentRoute = it },
-                        onOpenFeature = onOpenFeature,
+                        onOpenFeature = { currentRoute = routeForFeature(it) },
                         onShowMessage = { message -> scope.launch { snackbarHostState.showSnackbar(message) } },
                     )
-                    ROUTE_SCHEDULE -> SchedulePage(onOpenFeature = onOpenFeature)
-                    ROUTE_SERVICES -> ServicesPage(onOpenFeature = onOpenFeature)
-                    ROUTE_LEARNING -> LearningPage(onOpenFeature = onOpenFeature)
+                    ROUTE_SCHEDULE -> SchedulePage(onOpenFeature = { currentRoute = routeForFeature(it) })
+                    ROUTE_LECTURES -> LecturesSectionsScreen(onOpenFeature = { currentRoute = routeForFeature(it) }, onShowMessage = { scope.launch { snackbarHostState.showSnackbar(it) } })
+                    ROUTE_GRADES -> GradesScreen(onShowMessage = { scope.launch { snackbarHostState.showSnackbar(it) } })
+                    ROUTE_ATTENDANCE -> AttendanceScreen(onShowMessage = { scope.launch { snackbarHostState.showSnackbar(it) } })
+                    ROUTE_SERVICES -> ServicesPage(onOpenFeature = { currentRoute = routeForFeature(it) }, onShowMessage = { scope.launch { snackbarHostState.showSnackbar(it) } })
+                    ROUTE_LEARNING -> LearningPage(onOpenFeature = { currentRoute = routeForFeature(it) })
+                    ROUTE_EXAMS -> ExamsScreen(onOpenFeature = { currentRoute = routeForFeature(it) })
+                    ROUTE_FACULTY -> FacultyScreen(onOpenFeature = { currentRoute = routeForFeature(it) }, onShowMessage = { scope.launch { snackbarHostState.showSnackbar(it) } })
+                    ROUTE_FEES -> FeesScreen(onShowMessage = { scope.launch { snackbarHostState.showSnackbar(it) } })
+                    ROUTE_LIBRARY -> LibraryScreen(onOpenFeature = { currentRoute = routeForFeature(it) }, onShowMessage = { scope.launch { snackbarHostState.showSnackbar(it) } })
+                    ROUTE_ACTIVE_EXAM -> ActiveExamScreen(onShowMessage = { scope.launch { snackbarHostState.showSnackbar(it) } })
+                    ROUTE_READER -> ReaderScreen(onShowMessage = { scope.launch { snackbarHostState.showSnackbar(it) } })
+                    ROUTE_LIVE_LECTURE -> LiveLectureScreen(onShowMessage = { scope.launch { snackbarHostState.showSnackbar(it) } }, onLeave = { currentRoute = ROUTE_LEARNING })
                     ROUTE_ACCOUNT -> AccountPage(onShowMessage = { message -> scope.launch { snackbarHostState.showSnackbar(message) } })
                     else -> HomePage(
                         onOpenTab = { currentRoute = it },
-                        onOpenFeature = onOpenFeature,
+                        onOpenFeature = { currentRoute = routeForFeature(it) },
                         onShowMessage = { message -> scope.launch { snackbarHostState.showSnackbar(message) } },
                     )
                 }
             }
         }
     }
+}
+
+private fun routeForFeature(feature: String): String = when (feature) {
+    "schedule" -> ROUTE_SCHEDULE
+    "lectures" -> ROUTE_LECTURES
+    "grades" -> ROUTE_GRADES
+    "attendance" -> ROUTE_ATTENDANCE
+    "exams" -> ROUTE_EXAMS
+    "faculty" -> ROUTE_FACULTY
+    "fees" -> ROUTE_FEES
+    "library" -> ROUTE_LIBRARY
+    "learning" -> ROUTE_LEARNING
+    "services" -> ROUTE_SERVICES
+    "account" -> ROUTE_ACCOUNT
+    "active_exam" -> ROUTE_ACTIVE_EXAM
+    "reader" -> ROUTE_READER
+    "live_lecture" -> ROUTE_LIVE_LECTURE
+    else -> ROUTE_HOME
+}
+
+private fun tabForRoute(route: String): String = when (route) {
+    ROUTE_SCHEDULE -> ROUTE_SCHEDULE
+    ROUTE_SERVICES, ROUTE_GRADES, ROUTE_ATTENDANCE, ROUTE_EXAMS, ROUTE_FACULTY, ROUTE_FEES, ROUTE_ACTIVE_EXAM -> ROUTE_SERVICES
+    ROUTE_LEARNING, ROUTE_LECTURES, ROUTE_LIBRARY, ROUTE_READER, ROUTE_LIVE_LECTURE -> ROUTE_LEARNING
+    ROUTE_ACCOUNT -> ROUTE_ACCOUNT
+    else -> ROUTE_HOME
 }
 
 @Composable
@@ -533,27 +589,13 @@ private fun SchedulePage(onOpenFeature: (String) -> Unit) {
 }
 
 @Composable
-private fun ServicesPage(onOpenFeature: (String) -> Unit) {
-    PortalPage(title = stringResource(R.string.dashboard_services), subtitle = stringResource(R.string.dashboard_services_ar), icon = Icons.Default.Apps) {
-        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            DestinationRow(Icons.Default.CheckCircle, stringResource(R.string.service_grades), stringResource(R.string.service_grades_ar)) { onOpenFeature("grades") }
-            DestinationRow(Icons.Default.EventBusy, stringResource(R.string.service_attendance), stringResource(R.string.service_attendance_ar)) { onOpenFeature("attendance") }
-            DestinationRow(Icons.Default.Quiz, stringResource(R.string.service_exams), stringResource(R.string.service_exams_ar)) { onOpenFeature("exams") }
-            DestinationRow(Icons.Default.Schedule, stringResource(R.string.fees_title), stringResource(R.string.fees_subtitle)) { onOpenFeature("fees") }
-            DestinationRow(Icons.Default.Apps, stringResource(R.string.services_title), stringResource(R.string.services_semester)) { onOpenFeature("services") }
-        }
-    }
+private fun ServicesPage(onOpenFeature: (String) -> Unit, onShowMessage: (String) -> Unit) {
+    UniversityServicesScreen(onOpenFeature = onOpenFeature, onShowMessage = onShowMessage)
 }
 
 @Composable
 private fun LearningPage(onOpenFeature: (String) -> Unit) {
-    PortalPage(title = stringResource(R.string.learning_center_title), subtitle = stringResource(R.string.learning_center_hero_body), icon = Icons.AutoMirrored.Filled.MenuBook) {
-        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            DestinationRow(Icons.AutoMirrored.Filled.MenuBook, stringResource(R.string.learning_tab_library), stringResource(R.string.library_material_lecture)) { onOpenFeature("library") }
-            DestinationRow(Icons.Default.School, stringResource(R.string.learning_tab_lectures), stringResource(R.string.learning_live_title)) { onOpenFeature("learning") }
-            DestinationRow(Icons.Default.Quiz, stringResource(R.string.learning_tab_quizzes), stringResource(R.string.learning_quiz_title)) { onOpenFeature("exams") }
-        }
-    }
+    LearningCenterScreen(onOpenFeature = onOpenFeature)
 }
 
 @Composable
@@ -568,7 +610,7 @@ private fun AccountPage(onShowMessage: (String) -> Unit) {
 }
 
 @Composable
-private fun PortalPage(
+internal fun PortalPage(
     title: String,
     subtitle: String,
     icon: ImageVector,
@@ -584,7 +626,20 @@ private fun PortalPage(
 }
 
 @Composable
-private fun DestinationRow(icon: ImageVector, title: String, subtitle: String, onClick: () -> Unit) {
+internal fun PortalPage(
+    titleId: Int,
+    subtitleId: Int,
+    icon: ImageVector,
+    content: @Composable ColumnScope.() -> Unit,
+) = PortalPage(
+    title = stringResource(titleId),
+    subtitle = stringResource(subtitleId),
+    icon = icon,
+    content = content,
+)
+
+@Composable
+internal fun DestinationRow(icon: ImageVector, title: String, subtitle: String, onClick: () -> Unit) {
     Card(
         modifier = Modifier.fillMaxWidth().clickable(onClick = onClick),
         shape = RoundedCornerShape(17.dp),

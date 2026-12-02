@@ -2,51 +2,24 @@ package com.met.mainsystem.ui.auth
 
 import android.content.Intent
 import android.os.Bundle
-import android.view.inputmethod.EditorInfo
+import android.widget.Toast
+import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.annotation.StringRes
-import androidx.appcompat.app.AppCompatActivity
-import com.google.android.material.snackbar.Snackbar
+import androidx.activity.ComponentActivity
 import com.met.mainsystem.R
-import com.met.mainsystem.databinding.ActivityLoginBinding
-import com.met.mainsystem.ui.common.applyEdgeToEdge
 import com.met.mainsystem.ui.dashboard.DashboardActivity
 
-class LoginActivity : AppCompatActivity() {
-
-    private lateinit var binding: ActivityLoginBinding
+class LoginActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        binding = ActivityLoginBinding.inflate(layoutInflater)
-        setContentView(binding.root)
-        applyEdgeToEdge(binding.root, binding.headerContent, lightStatusBar = false)
-
-        binding.buttonLogin.setOnClickListener { submit() }
-        binding.editPassword.setOnEditorActionListener { _, actionId, _ ->
-            val done = actionId == EditorInfo.IME_ACTION_DONE
-            if (done) submit()
-            done
+        setContent {
+            LoginScreen(
+                onLogin = { startActivity(Intent(this, DashboardActivity::class.java)) },
+                onSignUp = { startActivity(Intent(this, SignUpActivity::class.java)) },
+                onShowMessage = { message -> Toast.makeText(this, message, Toast.LENGTH_SHORT).show() },
+            )
         }
-        binding.buttonGoSignUp.setOnClickListener {
-            startActivity(Intent(this, SignUpActivity::class.java))
-        }
-        binding.buttonForgot.setOnClickListener { showMessage(R.string.msg_coming_soon) }
-        binding.social.buttonGoogle.setOnClickListener { showMessage(R.string.msg_coming_soon) }
-        binding.social.buttonMicrosoft.setOnClickListener { showMessage(R.string.msg_coming_soon) }
-    }
-
-    private fun submit() {
-        val idOk = AuthValidation.requireNotEmpty(binding.inputIdOrEmail)
-        val passwordOk = AuthValidation.requirePassword(binding.inputPassword)
-        if (idOk && passwordOk) {
-            // TODO: hook up authentication once the backend is ready.
-            startActivity(Intent(this, DashboardActivity::class.java))
-        }
-    }
-
-    private fun showMessage(@StringRes resId: Int) {
-        Snackbar.make(binding.root, resId, Snackbar.LENGTH_SHORT).show()
     }
 }
