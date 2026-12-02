@@ -899,4 +899,44 @@
     <string name="active_exam_scratchpad_title">Scratchpad</string>
     <string name="active_exam_scratchpad_hint">Work through your notes here. Scratchpad text stays on this device.</string>
     <string name="active_exam_action_soon">This exam action is not available in the preview.</string>
+
+    <!-- Interactive slide and PDF reader -->
+    <string name="reader_course">CS302 • Operating Systems</string>
+    <string name="reader_document">Lecture 07: Virtual Memory</string>
+    <string name="reader_zoom">100%</string>
+    <string name="reader_page_progress">Page %1$d of 42 • Slide %1$d/42 (%2$d%%)</string>
+    <string name="reader_audio_title">Dr. Amr’s Voice Note</string>
+    <string name="reader_audio_duration">01:42</string>
+    <string name="reader_audio_summary">Explains Inverted Hash Lookup logic</string>
+    <string name="reader_chapter">Chapter 9: Virtual Memory</string>
+    <string name="reader_slide">SLIDE #%1$d</string>
+    <string name="reader_slide_title">Inverted Page Tables &amp; Hashing Functions</string>
+    <string name="reader_slide_body">Address translation structure for 64-bit systems with high physical memory scaling.</string>
+    <string name="reader_diagram_title">HARDWARE TRANSLATION ARCHITECTURE</string>
+    <string name="reader_diagram_labels">PID • p (Page) • d (Offset) → Hash Function → Frame (i)</string>
+    <string name="reader_positive_note">Reduces memory overhead significantly needed to track virtual-to-physical address mappings because entries match physical frames rather than vast virtual space.</string>
+    <string name="reader_caution_title">Lookup latency increases:</string>
+    <string name="reader_caution_body">requires linear chain scanning or hashed inverted indices, which may take multiple memory access references per miss.</string>
+    <string name="reader_personal_note_author">Tariq (You) • Added Today, 11:20 AM</string>
+    <string name="reader_personal_note">Important: Review the hash collision chaining mechanism for Midterm 2. Exam question from Fall 2023 was directly about hash anchors.</string>
+    <string name="reader_note_tag">Midterm Review • #Ch09</string>
+    <string name="reader_personal_notes">3 Personal Notes</string>
+    <string name="reader_search_slides">Search in Slides</string>
+    <string name="reader_search_action">Search</string>
+    <string name="reader_export_pdf">Export PDF</string>
+    <string name="reader_tool_pan">Pan</string>
+    <string name="reader_tool_pen">Pen</string>
+    <string name="reader_tool_highlight">Highlight</string>
+    <string name="reader_tool_note">Add Note</string>
+    <string name="reader_tool_text">Text</string>
+    <string name="reader_tool_erase">Erase</string>
+    <string name="reader_previous">Previous page</string>
+    <string name="reader_next">Next page</string>
+    <string name="reader_page_label">Page %1$d</string>
+    <string name="reader_add_note_title">Add a slide note</string>
+    <string name="reader_add_note_hint">Write a note for this page</string>
+    <string name="reader_note_saved">Note saved to this slide.</string>
+    <string name="reader_audio_play">Play voice note</string>
+    <string name="reader_audio_pause">Pause voice note</string>
+    <string name="reader_action_soon">This reader action is not available yet.</string>
 </resources>

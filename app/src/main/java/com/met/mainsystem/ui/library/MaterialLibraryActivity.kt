@@ -20,6 +20,7 @@ import com.met.mainsystem.databinding.ActivityMaterialLibraryBinding
 import com.met.mainsystem.databinding.ItemLibraryBookBinding
 import com.met.mainsystem.ui.common.applyEdgeToEdge
 import com.met.mainsystem.ui.dashboard.DashboardActivity
+import com.met.mainsystem.ui.reader.SlideReaderActivity
 import com.met.mainsystem.ui.grades.MidtermGradesActivity
 import com.met.mainsystem.ui.schedule.WeeklyScheduleActivity
 import com.met.mainsystem.ui.services.UniversityServicesActivity
@@ -79,7 +80,7 @@ class MaterialLibraryActivity : AppCompatActivity() {
         binding.bookTitle.setText(titleId)
         binding.bookMeta.setText(metaId)
         binding.bookFileMeta.setText(fileMetaId)
-        binding.buttonOpenBook.setOnClickListener { showMessage(R.string.library_action_soon) }
+        binding.buttonOpenBook.setOnClickListener { openSlideReader() }
     }
 
     private fun renderSemesterFilters() {
@@ -171,7 +172,11 @@ class MaterialLibraryActivity : AppCompatActivity() {
             card.findViewById<MaterialButton>(R.id.buttonResourceAction).apply {
                 setText(item.actionId)
                 setOnClickListener {
-                    showMessage(if (item.downloaded) R.string.library_action_soon else R.string.library_download_complete)
+                    if (item.downloaded && item.titleId == R.string.library_material_lecture) {
+                        openSlideReader()
+                    } else {
+                        showMessage(if (item.downloaded) R.string.library_action_soon else R.string.library_download_complete)
+                    }
                     if (!item.downloaded) setText(R.string.library_downloaded)
                 }
             }
@@ -221,6 +226,10 @@ class MaterialLibraryActivity : AppCompatActivity() {
 
     private fun showMessage(messageId: Int) {
         Snackbar.make(binding.root, messageId, Snackbar.LENGTH_SHORT).show()
+    }
+
+    private fun openSlideReader() {
+        startActivity(Intent(this, SlideReaderActivity::class.java))
     }
 
     private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
