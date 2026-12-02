@@ -34,6 +34,9 @@
         <activity
             android:name=".ui.services.UniversityServicesActivity"
             android:exported="false" />
+        <activity
+            android:name=".ui.learning.LecturesSectionsActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

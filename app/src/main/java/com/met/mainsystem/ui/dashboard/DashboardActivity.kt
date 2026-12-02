@@ -13,6 +13,7 @@ import com.met.mainsystem.databinding.ActivityDashboardBinding
 import com.met.mainsystem.ui.common.applyEdgeToEdge
 import com.met.mainsystem.ui.schedule.WeeklyScheduleActivity
 import com.met.mainsystem.ui.services.UniversityServicesActivity
+import com.met.mainsystem.ui.learning.LecturesSectionsActivity
 
 class DashboardActivity : AppCompatActivity() {
 
@@ -57,7 +58,7 @@ class DashboardActivity : AppCompatActivity() {
         binding.navHome.setOnClickListener { scrollToTop() }
         binding.navSchedule.setOnClickListener { openSchedule() }
         binding.navServices.setOnClickListener { openServices() }
-        binding.navLearning.setOnClickListener { scrollTo(binding.sectionCoursework) }
+        binding.navLearning.setOnClickListener { openLearning() }
         binding.navAccount.setOnClickListener { showMessage(R.string.nav_account) }
     }
 
@@ -77,6 +78,10 @@ class DashboardActivity : AppCompatActivity() {
 
     private fun openServices() {
         startActivity(android.content.Intent(this, UniversityServicesActivity::class.java))
+    }
+
+    private fun openLearning() {
+        startActivity(android.content.Intent(this, LecturesSectionsActivity::class.java))
     }
 
     private fun showMessage(messageId: Int) {

@@ -22,6 +22,7 @@ import com.met.mainsystem.databinding.ActivityUniversityServicesBinding
 import com.met.mainsystem.ui.common.applyEdgeToEdge
 import com.met.mainsystem.ui.dashboard.DashboardActivity
 import com.met.mainsystem.ui.schedule.WeeklyScheduleActivity
+import com.met.mainsystem.ui.learning.LecturesSectionsActivity
 
 class UniversityServicesActivity : AppCompatActivity() {
 
@@ -33,7 +34,7 @@ class UniversityServicesActivity : AppCompatActivity() {
     private val services by lazy {
         listOf(
             service(ServiceCategory.ACADEMIC, R.string.service_study_materials, R.string.service_study_materials_ar, R.string.service_study_materials_desc, R.drawable.ic_dashboard_book),
-            service(ServiceCategory.ACADEMIC, R.string.service_lectures, R.string.service_lectures_ar, R.string.service_lectures_desc, R.drawable.ic_dashboard_calendar),
+            service(ServiceCategory.ACADEMIC, R.string.service_lectures, R.string.service_lectures_ar, R.string.service_lectures_desc, R.drawable.ic_dashboard_calendar, action = ServiceAction.LECTURES),
             service(ServiceCategory.ACADEMIC, R.string.service_exercises, R.string.service_exercises_ar, R.string.service_exercises_desc, R.drawable.ic_dashboard_grid),
             service(ServiceCategory.ACADEMIC, R.string.service_requirements, R.string.service_requirements_ar, R.string.service_requirements_desc, R.drawable.ic_dashboard_book),
             service(ServiceCategory.ACADEMIC, R.string.service_weekly_schedule, R.string.service_weekly_schedule_ar, R.string.service_weekly_schedule_desc, R.drawable.ic_dashboard_calendar, action = ServiceAction.WEEKLY_SCHEDULE),
@@ -131,7 +132,7 @@ class UniversityServicesActivity : AppCompatActivity() {
         binding.navHome.setOnClickListener { navigate(DashboardActivity::class.java) }
         binding.navSchedule.setOnClickListener { navigate(WeeklyScheduleActivity::class.java) }
         binding.navServices.setOnClickListener { binding.servicesScroll.smoothScrollTo(0, 0) }
-        binding.navLearning.setOnClickListener { showMessage(R.string.service_not_available) }
+        binding.navLearning.setOnClickListener { navigate(LecturesSectionsActivity::class.java) }
         binding.navAccount.setOnClickListener { showMessage(R.string.nav_account) }
     }
 
@@ -222,6 +223,7 @@ class UniversityServicesActivity : AppCompatActivity() {
         when (action) {
             ServiceAction.WEEKLY_SCHEDULE -> navigate(WeeklyScheduleActivity::class.java)
             ServiceAction.LOGOUT -> showMessage(R.string.logout_requires_auth)
+            ServiceAction.LECTURES -> navigate(LecturesSectionsActivity::class.java)
             ServiceAction.NONE -> showMessage(R.string.service_not_available)
         }
     }
@@ -270,7 +272,7 @@ class UniversityServicesActivity : AppCompatActivity() {
         COMMUNITY(R.string.services_filter_community, R.string.services_community_group, R.string.services_community_group_ar),
     }
 
-    private enum class ServiceAction { NONE, WEEKLY_SCHEDULE, LOGOUT }
+    private enum class ServiceAction { NONE, WEEKLY_SCHEDULE, LECTURES, LOGOUT }
 
     private companion object {
         const val KEY_CATEGORY = "selected_category"
