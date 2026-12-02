@@ -29,6 +29,7 @@ import com.met.mainsystem.ui.learningcenter.LearningCenterActivity
 import com.met.mainsystem.ui.exams.ElectronicExamsActivity
 import com.met.mainsystem.ui.faculty.FacultyDashboardActivity
 import com.met.mainsystem.ui.fees.FeePaymentActivity
+import com.met.mainsystem.ui.library.MaterialLibraryActivity
 
 class UniversityServicesActivity : AppCompatActivity() {
 
@@ -39,7 +40,7 @@ class UniversityServicesActivity : AppCompatActivity() {
 
     private val services by lazy {
         listOf(
-            service(ServiceCategory.ACADEMIC, R.string.service_study_materials, R.string.service_study_materials_ar, R.string.service_study_materials_desc, R.drawable.ic_dashboard_book),
+            service(ServiceCategory.ACADEMIC, R.string.service_study_materials, R.string.service_study_materials_ar, R.string.service_study_materials_desc, R.drawable.ic_dashboard_book, action = ServiceAction.MATERIAL_LIBRARY),
             service(ServiceCategory.ACADEMIC, R.string.service_lectures, R.string.service_lectures_ar, R.string.service_lectures_desc, R.drawable.ic_dashboard_calendar, action = ServiceAction.LECTURES),
             service(ServiceCategory.ACADEMIC, R.string.service_exercises, R.string.service_exercises_ar, R.string.service_exercises_desc, R.drawable.ic_dashboard_grid),
             service(ServiceCategory.ACADEMIC, R.string.service_requirements, R.string.service_requirements_ar, R.string.service_requirements_desc, R.drawable.ic_dashboard_book),
@@ -236,6 +237,7 @@ class UniversityServicesActivity : AppCompatActivity() {
             ServiceAction.ELECTRONIC_EXAMS -> navigate(ElectronicExamsActivity::class.java)
             ServiceAction.FACULTY_DASHBOARD -> navigate(FacultyDashboardActivity::class.java)
             ServiceAction.FEE_PAYMENT -> navigate(FeePaymentActivity::class.java)
+            ServiceAction.MATERIAL_LIBRARY -> navigate(MaterialLibraryActivity::class.java)
             ServiceAction.NONE -> showMessage(R.string.service_not_available)
         }
     }
@@ -284,7 +286,7 @@ class UniversityServicesActivity : AppCompatActivity() {
         COMMUNITY(R.string.services_filter_community, R.string.services_community_group, R.string.services_community_group_ar),
     }
 
-    private enum class ServiceAction { NONE, WEEKLY_SCHEDULE, LECTURES, GRADES, ATTENDANCE, ELECTRONIC_EXAMS, FACULTY_DASHBOARD, FEE_PAYMENT, LOGOUT }
+    private enum class ServiceAction { NONE, WEEKLY_SCHEDULE, LECTURES, GRADES, ATTENDANCE, ELECTRONIC_EXAMS, FACULTY_DASHBOARD, FEE_PAYMENT, MATERIAL_LIBRARY, LOGOUT }
 
     private companion object {
         const val KEY_CATEGORY = "selected_category"
