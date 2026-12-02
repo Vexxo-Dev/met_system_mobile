@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="64dp"
+    android:layout_height="82dp"
+    android:layout_marginEnd="8dp"
+    android:clickable="true"
+    android:focusable="true"
+    app:cardBackgroundColor="@color/academic_tonal"
+    app:cardCornerRadius="18dp"
+    app:cardElevation="0dp"
+    app:strokeWidth="0dp">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="6dp">
+        <TextView android:id="@+id/dayArabic" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/academic_navy" android:textSize="11sp" />
+        <TextView android:id="@+id/dayNumber" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/academic_navy" android:textSize="22sp" android:textStyle="bold" />
+        <TextView android:id="@+id/dayEnglish" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/academic_muted" android:textSize="10sp" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

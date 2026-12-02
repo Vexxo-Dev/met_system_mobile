@@ -11,6 +11,7 @@ import com.google.android.material.snackbar.Snackbar
 import com.met.mainsystem.R
 import com.met.mainsystem.databinding.ActivityDashboardBinding
 import com.met.mainsystem.ui.common.applyEdgeToEdge
+import com.met.mainsystem.ui.schedule.WeeklyScheduleActivity
 
 class DashboardActivity : AppCompatActivity() {
 
@@ -48,11 +49,12 @@ class DashboardActivity : AppCompatActivity() {
         binding.buttonAccount.setOnClickListener { showMessage(R.string.nav_account) }
         binding.buttonStudentQr.setOnClickListener { showMessage(R.string.dashboard_qr) }
         binding.buttonConnect.setOnClickListener { showMessage(R.string.dashboard_connect) }
-        listOf(binding.serviceTimetable, binding.serviceGrades, binding.serviceAttendance, binding.serviceExams)
+        binding.serviceTimetable.setOnClickListener { openSchedule() }
+        listOf(binding.serviceGrades, binding.serviceAttendance, binding.serviceExams)
             .forEach { card -> card.setOnClickListener { scrollTo(binding.sectionServices) } }
 
         binding.navHome.setOnClickListener { scrollToTop() }
-        binding.navSchedule.setOnClickListener { scrollTo(binding.sectionSchedule) }
+        binding.navSchedule.setOnClickListener { openSchedule() }
         binding.navServices.setOnClickListener { scrollTo(binding.sectionServices) }
         binding.navLearning.setOnClickListener { scrollTo(binding.sectionCoursework) }
         binding.navAccount.setOnClickListener { showMessage(R.string.nav_account) }
@@ -66,6 +68,10 @@ class DashboardActivity : AppCompatActivity() {
 
     private fun scrollToTop() {
         binding.dashboardScroll.smoothScrollTo(0, 0)
+    }
+
+    private fun openSchedule() {
+        startActivity(android.content.Intent(this, WeeklyScheduleActivity::class.java))
     }
 
     private fun showMessage(messageId: Int) {
