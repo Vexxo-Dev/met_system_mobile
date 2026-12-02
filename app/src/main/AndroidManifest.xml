@@ -37,6 +37,9 @@
         <activity
             android:name=".ui.learning.LecturesSectionsActivity"
             android:exported="false" />
+        <activity
+            android:name=".ui.grades.MidtermGradesActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

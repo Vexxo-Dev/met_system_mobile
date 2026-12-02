@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+    <TextView android:id="@+id/distributionGrade" android:layout_width="32dp" android:layout_height="wrap_content" android:textColor="@color/academic_navy" android:textSize="13sp" android:textStyle="bold" />
+    <ProgressBar android:id="@+id/distributionProgress" style="?android:attr/progressBarStyleHorizontal" android:layout_width="0dp" android:layout_height="10dp" android:layout_weight="1" android:max="5" android:progressBackgroundTint="@color/academic_tonal" android:progressTint="@color/academic_blue" />
+    <TextView android:id="@+id/distributionCount" android:layout_width="88dp" android:layout_height="wrap_content" android:gravity="end" android:textColor="@color/academic_muted" android:textSize="13sp" />
+</LinearLayout>
