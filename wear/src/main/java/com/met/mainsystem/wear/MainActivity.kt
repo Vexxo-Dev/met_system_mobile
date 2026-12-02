@@ -1,8 +1,8 @@
 package com.met.mainsystem.wear
 
 import android.graphics.Bitmap
-import android.net.Uri
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.Image
@@ -56,6 +56,7 @@ private const val KEY_STUDENT_NAME = "student_name"
 private const val KEY_QR_PAYLOAD = "qr_payload"
 private const val KEY_COURSE = "course"
 private const val KEY_RECORDED_AT = "recorded_at"
+private const val TAG = "METWearSync"
 
 private data class WearStudentProfile(
     val studentId: String,
@@ -84,10 +85,11 @@ class MainActivity : ComponentActivity(), DataClient.OnDataChangedListener {
 
     override fun onStart() {
         super.onStart()
-        runCatching {
+        try {
             val dataClient = Wearable.getDataClient(this)
-            dataClient.addListener(this, Uri.parse("wear:/"), DataClient.FILTER_PREFIX)
-            dataClient.getDataItems(Uri.parse("wear:/"), DataClient.FILTER_PREFIX)
+            dataClient.addListener(this)
+                .addOnFailureListener { error -> Log.e(TAG, "Could not listen for phone sync", error) }
+            dataClient.getDataItems()
                 .addOnSuccessListener { items ->
                     try {
                         for (item in items) applyDataItem(item)
@@ -95,11 +97,19 @@ class MainActivity : ComponentActivity(), DataClient.OnDataChangedListener {
                         items.release()
                     }
                 }
+                .addOnFailureListener { error -> Log.e(TAG, "Could not read synced student data", error) }
+        } catch (error: RuntimeException) {
+            Log.e(TAG, "Wear Data Layer is unavailable", error)
         }
     }
 
     override fun onStop() {
-        runCatching { Wearable.getDataClient(this).removeListener(this) }
+        try {
+            Wearable.getDataClient(this).removeListener(this)
+                .addOnFailureListener { error -> Log.w(TAG, "Could not remove Wear data listener", error) }
+        } catch (error: RuntimeException) {
+            Log.w(TAG, "Wear Data Layer is unavailable while stopping", error)
+        }
         super.onStop()
     }
 

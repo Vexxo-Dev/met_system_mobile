@@ -55,6 +55,7 @@ object StudentWearSync {
         try {
             Wearable.getDataClient(context.applicationContext)
                 .putDataItem(request)
+                .addOnSuccessListener { Log.d(TAG, "Wear data item stored: ${request.uri.path}") }
                 .addOnFailureListener { error -> Log.w(TAG, "Wear data sync failed", error) }
         } catch (error: RuntimeException) {
             Log.w(TAG, "Wear Data Layer is unavailable", error)
