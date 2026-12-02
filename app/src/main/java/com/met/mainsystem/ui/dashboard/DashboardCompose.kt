@@ -1,6 +1,8 @@
 ﻿package com.met.mainsystem.ui.dashboard
 
+import android.graphics.Bitmap
 import androidx.annotation.StringRes
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -35,6 +37,7 @@ import androidx.compose.material.icons.filled.QrCode2
 import androidx.compose.material.icons.filled.Quiz
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.School
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -46,6 +49,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -58,14 +62,19 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.google.zxing.BarcodeFormat
+import com.google.zxing.EncodeHintType
+import com.google.zxing.qrcode.QRCodeWriter
 import com.met.mainsystem.R
 import kotlinx.coroutines.launch
 
@@ -196,7 +205,7 @@ fun UniMatePortal(startDestination: String = ROUTE_HOME) {
                     ROUTE_ACTIVE_EXAM -> ActiveExamScreen(onShowMessage = { scope.launch { snackbarHostState.showSnackbar(it) } })
                     ROUTE_READER -> ReaderScreen(onShowMessage = { scope.launch { snackbarHostState.showSnackbar(it) } })
                     ROUTE_LIVE_LECTURE -> LiveLectureScreen(onShowMessage = { scope.launch { snackbarHostState.showSnackbar(it) } }, onLeave = { currentRoute = ROUTE_LEARNING })
-                    ROUTE_ACCOUNT -> AccountPage(onShowMessage = { message -> scope.launch { snackbarHostState.showSnackbar(message) } })
+                    ROUTE_ACCOUNT -> AccountPage()
                     else -> HomePage(
                         onOpenTab = { currentRoute = it },
                         onOpenFeature = { currentRoute = routeForFeature(it) },
@@ -241,7 +250,6 @@ private fun HomePage(
     onShowMessage: (String) -> Unit,
 ) {
     val notificationMessage = stringResource(R.string.dashboard_notifications)
-    val qrMessage = stringResource(R.string.dashboard_qr)
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -281,7 +289,7 @@ private fun HomePage(
                 )
             }
         }
-        StudentIdentityCard(onQrClick = { onShowMessage(qrMessage) })
+        StudentIdentityCard()
         Spacer(Modifier.height(16.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             MetricCard(
@@ -366,7 +374,9 @@ private fun HomePage(
 }
 
 @Composable
-private fun StudentIdentityCard(onQrClick: () -> Unit) {
+private fun StudentIdentityCard() {
+    var showStudentQr by rememberSaveable { mutableStateOf(false) }
+    val studentId = stringResource(R.string.dashboard_student_id_value)
     Card(
         modifier = Modifier
             .fillMaxWidth()
@@ -406,7 +416,7 @@ private fun StudentIdentityCard(onQrClick: () -> Unit) {
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    text = stringResource(R.string.dashboard_student_id),
+                    text = stringResource(R.string.dashboard_student_id, studentId),
                     color = colorResource(R.color.academic_blue_light),
                     fontSize = 12.sp,
                 )
@@ -414,16 +424,68 @@ private fun StudentIdentityCard(onQrClick: () -> Unit) {
             Surface(
                 modifier = Modifier
                     .size(width = 54.dp, height = 58.dp)
-                    .clickable(onClick = onQrClick),
+                    .clickable { showStudentQr = true },
                 color = Color.White.copy(alpha = .94f),
                 shape = RoundedCornerShape(18.dp),
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-                    Icon(Icons.Default.QrCode2, contentDescription = stringResource(R.string.dashboard_qr), tint = colorResource(R.color.academic_navy), modifier = Modifier.size(25.dp))
-                    Text("ID QR", fontSize = 8.sp, color = colorResource(R.color.academic_navy), fontWeight = FontWeight.SemiBold)
+                    Icon(Icons.Default.QrCode2, contentDescription = stringResource(R.string.dashboard_qr_title), tint = colorResource(R.color.academic_navy), modifier = Modifier.size(25.dp))
+                    Text(stringResource(R.string.dashboard_qr), fontSize = 8.sp, color = colorResource(R.color.academic_navy), fontWeight = FontWeight.SemiBold)
                 }
             }
         }
+    }
+    if (showStudentQr) {
+        val qrBitmap = remember(studentId) {
+            runCatching {
+                val matrix = QRCodeWriter().encode(
+                    studentId,
+                    BarcodeFormat.QR_CODE,
+                    360,
+                    360,
+                    mapOf(EncodeHintType.MARGIN to 4),
+                )
+                Bitmap.createBitmap(matrix.width, matrix.height, Bitmap.Config.ARGB_8888).apply {
+                    for (x in 0 until matrix.width) {
+                        for (y in 0 until matrix.height) {
+                            setPixel(x, y, if (matrix[x, y]) android.graphics.Color.BLACK else android.graphics.Color.WHITE)
+                        }
+                    }
+                }
+            }.getOrNull()
+        }
+        AlertDialog(
+            onDismissRequest = { showStudentQr = false },
+            title = { Text(stringResource(R.string.dashboard_qr_title)) },
+            text = {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    if (qrBitmap != null) {
+                        Image(
+                            bitmap = qrBitmap.asImageBitmap(),
+                            contentDescription = stringResource(R.string.cd_student_qr, studentId),
+                            modifier = Modifier.size(220.dp),
+                        )
+                    } else {
+                        Text(stringResource(R.string.dashboard_qr_error), color = colorResource(R.color.met_error))
+                    }
+                    Text(
+                        text = stringResource(R.string.dashboard_student_id, studentId),
+                        color = colorResource(R.color.academic_navy),
+                        fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier.padding(top = 12.dp),
+                    )
+                    Text(
+                        text = stringResource(R.string.dashboard_qr_description),
+                        color = colorResource(R.color.academic_muted),
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.padding(top = 5.dp),
+                    )
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { showStudentQr = false }) { Text(stringResource(R.string.dashboard_qr_close)) }
+            },
+        )
     }
 }
 
@@ -599,12 +661,11 @@ private fun LearningPage(onOpenFeature: (String) -> Unit) {
 }
 
 @Composable
-private fun AccountPage(onShowMessage: (String) -> Unit) {
-    val qrMessage = stringResource(R.string.dashboard_qr)
+private fun AccountPage() {
     PortalPage(title = stringResource(R.string.nav_account), subtitle = stringResource(R.string.dashboard_student_name), icon = Icons.Default.AccountCircle) {
-        StudentIdentityCard(onQrClick = { onShowMessage(qrMessage) })
+        StudentIdentityCard()
         Spacer(Modifier.height(14.dp))
-        DestinationRow(Icons.Default.Person, stringResource(R.string.dashboard_student_name), stringResource(R.string.dashboard_student_id)) {}
+        DestinationRow(Icons.Default.Person, stringResource(R.string.dashboard_student_name), stringResource(R.string.dashboard_student_id, stringResource(R.string.dashboard_student_id_value))) {}
         DestinationRow(Icons.Default.Apps, stringResource(R.string.service_grades), stringResource(R.string.dashboard_program)) {}
     }
 }

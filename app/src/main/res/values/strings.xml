@@ -49,7 +49,8 @@
     <string name="dashboard_student_name">Youssef Ahmed</string>
     <string name="dashboard_semester">Fall Semester 2024</string>
     <string name="dashboard_program">Computer Science &amp; AI • Year 3</string>
-    <string name="dashboard_student_id">ID: 20210489 • Section 2</string>
+    <string name="dashboard_student_id_value">20210489</string>
+    <string name="dashboard_student_id">ID: %1$s • Section 2</string>
     <string name="dashboard_gpa_label">Current GPA</string>
     <string name="dashboard_gpa">3.78</string>
     <string name="dashboard_gpa_status">Excellent</string>
@@ -57,6 +58,11 @@
     <string name="dashboard_attendance">94%%</string>
     <string name="dashboard_attendance_status">Good</string>
     <string name="dashboard_qr">ID QR</string>
+    <string name="dashboard_qr_title">Student ID QR</string>
+    <string name="dashboard_qr_description">Show this code to identify your student account.</string>
+    <string name="dashboard_qr_error">Could not create the student QR code.</string>
+    <string name="dashboard_qr_close">Close</string>
+    <string name="cd_student_qr">QR code for student ID %1$s</string>
     <string name="dashboard_midterm">Midterm Tomorrow</string>
     <string name="dashboard_exam_time">10:00 AM</string>
     <string name="dashboard_exam_course">Data Structures (CS301)</string>
