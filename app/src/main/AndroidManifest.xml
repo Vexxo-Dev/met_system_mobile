@@ -49,6 +49,9 @@
         <activity
             android:name=".ui.exams.ElectronicExamsActivity"
             android:exported="false" />
+        <activity
+            android:name=".ui.faculty.FacultyDashboardActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

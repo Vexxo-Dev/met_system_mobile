@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    app:cardBackgroundColor="@color/white"
+    app:cardCornerRadius="20dp"
+    app:cardElevation="1dp"
+    app:strokeWidth="0dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="14dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal"><TextView android:id="@+id/courseCode" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/bg_dashboard_icon_blue" android:paddingHorizontal="8dp" android:paddingVertical="5dp" android:textColor="@color/academic_navy" android:textSize="12sp" android:textStyle="bold" /><TextView android:id="@+id/courseName" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:layout_weight="1" android:ellipsize="end" android:maxLines="1" android:textColor="@color/academic_navy" android:textSize="16sp" android:textStyle="bold" /><ImageButton android:id="@+id/buttonCourseMore" android:layout_width="38dp" android:layout_height="38dp" android:background="@drawable/bg_dashboard_muted" android:contentDescription="@string/faculty_manage_course" android:src="@drawable/ic_settings" app:tint="@color/academic_navy" /></LinearLayout>
+        <TextView android:id="@+id/courseArabic" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/academic_muted" android:textSize="12sp" />
+        <TextView android:id="@+id/courseStats" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="9dp" android:background="@drawable/bg_dashboard_muted" android:padding="11dp" android:textColor="@color/academic_navy" android:textSize="13sp" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="9dp" android:gravity="center_vertical" android:orientation="horizontal"><TextView android:id="@+id/courseFootnote" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textColor="@color/academic_muted" android:textSize="12sp" /><com.google.android.material.button.MaterialButton android:id="@+id/buttonManageCourse" android:layout_width="wrap_content" android:layout_height="42dp" android:text="@string/faculty_manage_course" android:textAllCaps="false" android:textColor="@color/academic_navy" android:textSize="12sp" app:backgroundTint="@color/academic_tonal" app:cornerRadius="21dp" /></LinearLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

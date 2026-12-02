@@ -27,6 +27,7 @@ import com.met.mainsystem.ui.grades.MidtermGradesActivity
 import com.met.mainsystem.ui.attendance.AttendanceTrackerActivity
 import com.met.mainsystem.ui.learningcenter.LearningCenterActivity
 import com.met.mainsystem.ui.exams.ElectronicExamsActivity
+import com.met.mainsystem.ui.faculty.FacultyDashboardActivity
 
 class UniversityServicesActivity : AppCompatActivity() {
 
@@ -43,6 +44,7 @@ class UniversityServicesActivity : AppCompatActivity() {
             service(ServiceCategory.ACADEMIC, R.string.service_requirements, R.string.service_requirements_ar, R.string.service_requirements_desc, R.drawable.ic_dashboard_book),
             service(ServiceCategory.ACADEMIC, R.string.service_weekly_schedule, R.string.service_weekly_schedule_ar, R.string.service_weekly_schedule_desc, R.drawable.ic_dashboard_calendar, action = ServiceAction.WEEKLY_SCHEDULE),
             service(ServiceCategory.ACADEMIC, R.string.service_timetables, R.string.service_timetables_ar, R.string.service_timetables_desc, R.drawable.ic_dashboard_calendar),
+            service(ServiceCategory.ACADEMIC, R.string.service_faculty_dashboard, R.string.service_faculty_dashboard_ar, R.string.service_faculty_dashboard_desc, R.drawable.ic_doctor, action = ServiceAction.FACULTY_DASHBOARD),
 
             service(ServiceCategory.EXAMS, R.string.service_midterm_grades, R.string.service_midterm_grades_ar, R.string.service_midterm_grades_desc, R.drawable.ic_dashboard_book, R.string.service_badge_updated, action = ServiceAction.GRADES),
             service(ServiceCategory.EXAMS, R.string.service_electronic_exams, R.string.service_electronic_exams_ar, R.string.service_electronic_exams_desc, R.drawable.ic_dashboard_grid, R.string.service_badge_upcoming, action = ServiceAction.ELECTRONIC_EXAMS),
@@ -231,6 +233,7 @@ class UniversityServicesActivity : AppCompatActivity() {
             ServiceAction.GRADES -> navigate(MidtermGradesActivity::class.java)
             ServiceAction.ATTENDANCE -> navigate(AttendanceTrackerActivity::class.java)
             ServiceAction.ELECTRONIC_EXAMS -> navigate(ElectronicExamsActivity::class.java)
+            ServiceAction.FACULTY_DASHBOARD -> navigate(FacultyDashboardActivity::class.java)
             ServiceAction.NONE -> showMessage(R.string.service_not_available)
         }
     }
@@ -279,7 +282,7 @@ class UniversityServicesActivity : AppCompatActivity() {
         COMMUNITY(R.string.services_filter_community, R.string.services_community_group, R.string.services_community_group_ar),
     }
 
-    private enum class ServiceAction { NONE, WEEKLY_SCHEDULE, LECTURES, GRADES, ATTENDANCE, ELECTRONIC_EXAMS, LOGOUT }
+    private enum class ServiceAction { NONE, WEEKLY_SCHEDULE, LECTURES, GRADES, ATTENDANCE, ELECTRONIC_EXAMS, FACULTY_DASHBOARD, LOGOUT }
 
     private companion object {
         const val KEY_CATEGORY = "selected_category"
