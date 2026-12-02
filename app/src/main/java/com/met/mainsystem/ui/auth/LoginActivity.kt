@@ -10,6 +10,7 @@ import com.google.android.material.snackbar.Snackbar
 import com.met.mainsystem.R
 import com.met.mainsystem.databinding.ActivityLoginBinding
 import com.met.mainsystem.ui.common.applyEdgeToEdge
+import com.met.mainsystem.ui.dashboard.DashboardActivity
 
 class LoginActivity : AppCompatActivity() {
 
@@ -41,7 +42,7 @@ class LoginActivity : AppCompatActivity() {
         val passwordOk = AuthValidation.requirePassword(binding.inputPassword)
         if (idOk && passwordOk) {
             // TODO: hook up authentication once the backend is ready.
-            showMessage(R.string.msg_login_ok)
+            startActivity(Intent(this, DashboardActivity::class.java))
         }
     }
 

@@ -168,4 +168,30 @@
         <item name="android:fontFamily">sans-serif-medium</item>
         <item name="android:textColor">@color/met_role_content</item>
     </style>
+
+    <style name="Widget.MET.DashboardNavItem" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:gravity">center</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+    </style>
+
+    <style name="Widget.MET.DashboardNavIcon" parent="">
+        <item name="android:layout_width">24dp</item>
+        <item name="android:layout_height">24dp</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="tint">@color/academic_navy</item>
+    </style>
+
+    <style name="Widget.MET.DashboardNavLabel" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">4dp</item>
+        <item name="android:textColor">@color/academic_muted</item>
+        <item name="android:textSize">10sp</item>
+    </style>
 </resources>

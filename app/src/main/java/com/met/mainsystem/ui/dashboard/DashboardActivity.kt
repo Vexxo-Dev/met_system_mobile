@@ -1,0 +1,76 @@
+package com.met.mainsystem.ui.dashboard
+
+import android.os.Bundle
+import android.view.View
+import android.widget.ProgressBar
+import android.widget.TextView
+import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
+import com.google.android.material.snackbar.Snackbar
+import com.met.mainsystem.R
+import com.met.mainsystem.databinding.ActivityDashboardBinding
+import com.met.mainsystem.ui.common.applyEdgeToEdge
+
+class DashboardActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityDashboardBinding
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        binding = ActivityDashboardBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+        applyEdgeToEdge(binding.root, binding.headerContent, lightStatusBar = true)
+
+        populateCoursework()
+        bindActions()
+    }
+
+    private fun populateCoursework() {
+        val courses = listOf(
+            CourseProgress(R.id.progressDataStructures, R.string.course_data_structures, 78),
+            CourseProgress(R.id.progressOperatingSystems, R.string.course_operating_systems, 65),
+            CourseProgress(R.id.progressMachineLearning, R.string.course_machine_learning, 84),
+            CourseProgress(R.id.progressSoftwareEngineering, R.string.course_software_engineering, 90),
+            CourseProgress(R.id.progressDatabases, R.string.course_databases, 72),
+        )
+        courses.forEach { course ->
+            val row = findViewById<View>(course.rowId)
+            row.findViewById<TextView>(R.id.courseName).setText(course.nameId)
+            row.findViewById<TextView>(R.id.coursePercent).text = getString(R.string.course_percent, course.percent)
+            row.findViewById<ProgressBar>(R.id.courseProgress).progress = course.percent
+        }
+    }
+
+    private fun bindActions() {
+        binding.buttonNotifications.setOnClickListener { showMessage(R.string.dashboard_notifications) }
+        binding.buttonAccount.setOnClickListener { showMessage(R.string.nav_account) }
+        binding.buttonStudentQr.setOnClickListener { showMessage(R.string.dashboard_qr) }
+        binding.buttonConnect.setOnClickListener { showMessage(R.string.dashboard_connect) }
+        listOf(binding.serviceTimetable, binding.serviceGrades, binding.serviceAttendance, binding.serviceExams)
+            .forEach { card -> card.setOnClickListener { scrollTo(binding.sectionServices) } }
+
+        binding.navHome.setOnClickListener { scrollToTop() }
+        binding.navSchedule.setOnClickListener { scrollTo(binding.sectionSchedule) }
+        binding.navServices.setOnClickListener { scrollTo(binding.sectionServices) }
+        binding.navLearning.setOnClickListener { scrollTo(binding.sectionCoursework) }
+        binding.navAccount.setOnClickListener { showMessage(R.string.nav_account) }
+    }
+
+    private fun scrollTo(view: View) {
+        binding.dashboardScroll.post {
+            binding.dashboardScroll.smoothScrollTo(0, view.top + binding.dashboardScroll.scrollY)
+        }
+    }
+
+    private fun scrollToTop() {
+        binding.dashboardScroll.smoothScrollTo(0, 0)
+    }
+
+    private fun showMessage(messageId: Int) {
+        Snackbar.make(binding.root, messageId, Snackbar.LENGTH_SHORT).show()
+    }
+
+    private data class CourseProgress(val rowId: Int, val nameId: Int, val percent: Int)
+}

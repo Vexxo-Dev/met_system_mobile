@@ -24,6 +24,17 @@
     <color name="met_navy_overlay_bottom">#B31E63D6</color>
     <color name="met_error">#D93025</color>
 
+    <!-- Academic Clarity tokens from the UniMate Stitch design system -->
+    <color name="academic_navy">#112D4E</color>
+    <color name="academic_blue">#3F72AF</color>
+    <color name="academic_canvas">#F9F7F7</color>
+    <color name="academic_tonal">#DBE2EF</color>
+    <color name="academic_amber">#FF9800</color>
+    <color name="academic_success">#2E7D32</color>
+    <color name="academic_muted">#64748B</color>
+    <color name="academic_outline">#C4C6CF</color>
+    <color name="academic_blue_light">#D4E3FF</color>
+
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 </resources>
