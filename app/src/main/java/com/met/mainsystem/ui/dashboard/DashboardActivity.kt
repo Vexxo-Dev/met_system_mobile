@@ -19,18 +19,22 @@ class DashboardActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        StudentWearSync.syncStudentProfile(
-            context = applicationContext,
-            studentId = getString(R.string.dashboard_student_id_value),
-            studentName = getString(R.string.dashboard_student_name),
-        )
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+        val startDestination = intent.getStringExtra(EXTRA_START_DESTINATION) ?: DESTINATION_HOME
+        val isStaffAccount = startDestination == DESTINATION_INSTRUCTOR || startDestination == DESTINATION_DOCTOR
+        if (!isStaffAccount) {
+            StudentWearSync.syncStudentProfile(
+                context = applicationContext,
+                studentId = getString(R.string.dashboard_student_id_value),
+                studentName = getString(R.string.dashboard_student_name),
+            )
+        }
+        if (!isStaffAccount && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
             ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
         ) {
             notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
         }
         setContent {
-            UniMatePortal(startDestination = intent.getStringExtra(EXTRA_START_DESTINATION) ?: DESTINATION_HOME)
+            UniMatePortal(startDestination = startDestination)
         }
     }
 
@@ -41,5 +45,7 @@ class DashboardActivity : ComponentActivity() {
         const val DESTINATION_SERVICES = "services"
         const val DESTINATION_LEARNING = "learning"
         const val DESTINATION_ACCOUNT = "account"
+        const val DESTINATION_INSTRUCTOR = "instructor"
+        const val DESTINATION_DOCTOR = "doctor"
     }
 }

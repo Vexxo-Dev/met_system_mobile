@@ -211,7 +211,6 @@ private val portalServiceItems = listOf(
     PortalServiceItem(0, R.string.service_requirements, R.string.service_requirements_ar, R.string.service_requirements_desc, Icons.Default.MenuBook),
     PortalServiceItem(0, R.string.service_weekly_schedule, R.string.service_weekly_schedule_ar, R.string.service_weekly_schedule_desc, Icons.Default.CalendarMonth, "schedule"),
     PortalServiceItem(0, R.string.service_timetables, R.string.service_timetables_ar, R.string.service_timetables_desc, Icons.Default.CalendarMonth),
-    PortalServiceItem(0, R.string.service_faculty_dashboard, R.string.service_faculty_dashboard_ar, R.string.service_faculty_dashboard_desc, Icons.Default.Person, "faculty"),
     PortalServiceItem(1, R.string.service_midterm_grades, R.string.service_midterm_grades_ar, R.string.service_midterm_grades_desc, Icons.Default.CheckCircle, "grades"),
     PortalServiceItem(1, R.string.service_electronic_exams, R.string.service_electronic_exams_ar, R.string.service_electronic_exams_desc, Icons.Default.Quiz, "exams"),
     PortalServiceItem(1, R.string.service_makeup_exams, R.string.service_makeup_exams_ar, R.string.service_makeup_exams_desc, Icons.Default.CalendarMonth),
@@ -322,33 +321,11 @@ internal fun ExamsScreen(onOpenFeature: (String) -> Unit) {
 
 @Composable
 internal fun FacultyScreen(onOpenFeature: (String) -> Unit, onShowMessage: (String) -> Unit) {
-    val actionSoon = stringResource(R.string.faculty_action_soon)
-    PortalPage(R.string.faculty_title, R.string.faculty_department, Icons.Default.Person) {
-        Surface(color = colorResource(R.color.academic_navy), shape = RoundedCornerShape(20.dp), modifier = Modifier.fillMaxWidth()) {
-            Column(Modifier.padding(18.dp)) {
-                Text(stringResource(R.string.faculty_doctor_name), color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold)
-                Text(stringResource(R.string.faculty_specialty), color = colorResource(R.color.academic_blue_light), fontSize = 13.sp)
-                Text(stringResource(R.string.faculty_office_meta), color = Color.White.copy(alpha = .8f), fontSize = 12.sp, modifier = Modifier.padding(top = 8.dp))
-                Text(stringResource(R.string.faculty_availability), color = colorResource(R.color.academic_blue_light), fontSize = 12.sp)
-            }
-        }
-        MetricRow(R.string.faculty_students_label, R.string.faculty_students_count, R.string.faculty_pending_label, R.string.faculty_pending_count)
-        PortalSectionTitle(stringResource(R.string.faculty_quick_actions), stringResource(R.string.faculty_courses_count), Icons.Default.Apps)
-        DestinationRow(Icons.Default.LiveTv, stringResource(R.string.faculty_start_zoom), stringResource(R.string.faculty_current_meta)) { onOpenFeature("live_lecture") }
-        Spacer(Modifier.height(8.dp))
-        listOf(R.string.faculty_notice, R.string.faculty_create_assignment, R.string.faculty_upload_slides).forEach { id ->
-            DestinationRow(Icons.Default.AttachFile, stringResource(id), actionSoon) { onShowMessage(actionSoon) }
-            Spacer(Modifier.height(8.dp))
-        }
-        PortalSectionTitle(stringResource(R.string.faculty_review_queue), stringResource(R.string.faculty_queue_count), Icons.Default.CheckCircle)
-        DestinationRow(Icons.Default.Info, stringResource(R.string.faculty_remarking), stringResource(R.string.faculty_remarking_subtitle)) { onShowMessage(actionSoon) }
-        Spacer(Modifier.height(8.dp))
-        DestinationRow(Icons.Default.Info, stringResource(R.string.faculty_exemptions), stringResource(R.string.faculty_exemptions_subtitle)) { onShowMessage(actionSoon) }
-        PortalSectionTitle(stringResource(R.string.faculty_course_list), stringResource(R.string.faculty_term), Icons.AutoMirrored.Filled.MenuBook)
-        PortalInfoCard(Icons.Default.MenuBook, stringResource(R.string.faculty_course_cs301), stringResource(R.string.faculty_course_cs301_ar), stringResource(R.string.faculty_cs301_stats), stringResource(R.string.faculty_manage_course)) { onShowMessage(actionSoon) }
-        Spacer(Modifier.height(8.dp))
-        PortalInfoCard(Icons.Default.MenuBook, stringResource(R.string.faculty_course_cs402), stringResource(R.string.faculty_course_cs402_ar), stringResource(R.string.faculty_cs402_stats), stringResource(R.string.faculty_manage_course)) { onShowMessage(actionSoon) }
-    }
+    InstructorDashboardScreen(
+        onOpenFeature = onOpenFeature,
+        onOpenTab = onOpenFeature,
+        onShowMessage = onShowMessage,
+    )
 }
 
 @Composable

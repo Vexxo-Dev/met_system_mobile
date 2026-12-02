@@ -93,6 +93,10 @@ private const val ROUTE_LIBRARY = "library"
 private const val ROUTE_ACTIVE_EXAM = "active_exam"
 private const val ROUTE_READER = "reader"
 private const val ROUTE_LIVE_LECTURE = "live_lecture"
+private const val ROUTE_INSTRUCTOR = "instructor"
+private const val ROUTE_DOCTOR = "doctor"
+private const val ROUTE_INSTRUCTOR_SERVICES = "instructor_services"
+private const val ROUTE_DOCTOR_SERVICES = "doctor_services"
 
 private data class PortalDestination(
     val route: String,
@@ -133,7 +137,11 @@ internal fun UniMateTheme(content: @Composable () -> Unit) {
 @Composable
 @Preview
 fun UniMatePortal(startDestination: String = ROUTE_HOME) {
-    var currentRoute by rememberSaveable { mutableStateOf(startDestination) }
+    var currentRoute by rememberSaveable(startDestination) { mutableStateOf(startDestination) }
+    val isStaffPortal = startDestination == ROUTE_INSTRUCTOR || startDestination == ROUTE_DOCTOR
+    val isDoctorPortal = startDestination == ROUTE_DOCTOR
+    val staffDashboardRoute = if (isDoctorPortal) ROUTE_DOCTOR else ROUTE_INSTRUCTOR
+    val staffServicesRoute = if (isDoctorPortal) ROUTE_DOCTOR_SERVICES else ROUTE_INSTRUCTOR_SERVICES
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     val blue = colorResource(R.color.academic_blue)
@@ -141,12 +149,26 @@ fun UniMatePortal(startDestination: String = ROUTE_HOME) {
     val canvas = colorResource(R.color.academic_canvas)
     val muted = colorResource(R.color.academic_muted)
     val lightBlue = colorResource(R.color.academic_blue_light)
+    val unavailableStaffAction = stringResource(R.string.instructor_action_unavailable)
+    val openStaffFeature: (String) -> Unit = { feature ->
+        val route = staffRouteForFeature(feature, isDoctorPortal)
+        if (route == null) scope.launch { snackbarHostState.showSnackbar(unavailableStaffAction) }
+        else currentRoute = route
+    }
 
     UniMateTheme {
         Scaffold(
             containerColor = canvas,
             snackbarHost = { androidx.compose.material3.SnackbarHost(snackbarHostState) },
             bottomBar = {
+                if (isStaffPortal) {
+                    StaffNavigationBar(
+                        currentRoute = currentRoute,
+                        dashboardRoute = staffDashboardRoute,
+                        servicesRoute = staffServicesRoute,
+                        onSelect = { currentRoute = it },
+                    )
+                } else {
                 NavigationBar(
                     containerColor = Color.White,
                     tonalElevation = 6.dp,
@@ -167,7 +189,14 @@ fun UniMatePortal(startDestination: String = ROUTE_HOME) {
                                     modifier = Modifier.size(23.dp),
                                 )
                             },
-                            label = { Text(stringResource(destination.label), fontSize = 10.sp) },
+                            label = {
+                                val label = if (currentRoute == ROUTE_FACULTY) {
+                                    instructorNavigationLabel(destination.route)
+                                } else {
+                                    destination.label
+                                }
+                                Text(stringResource(label), fontSize = 10.sp)
+                            },
                             alwaysShowLabel = true,
                             colors = NavigationBarItemDefaults.colors(
                                 selectedIconColor = blue,
@@ -179,6 +208,7 @@ fun UniMatePortal(startDestination: String = ROUTE_HOME) {
                         )
                     }
                 }
+                }
             },
         ) { contentPadding ->
             Box(
@@ -187,6 +217,26 @@ fun UniMatePortal(startDestination: String = ROUTE_HOME) {
                     .padding(contentPadding),
             ) {
                 when (currentRoute) {
+                    ROUTE_INSTRUCTOR -> InstructorDashboardScreen(
+                        onOpenFeature = openStaffFeature,
+                        onOpenTab = openStaffFeature,
+                        onShowMessage = { scope.launch { snackbarHostState.showSnackbar(it) } },
+                    )
+                    ROUTE_DOCTOR -> DoctorDashboardScreen(
+                        onOpenFeature = openStaffFeature,
+                        onOpenTab = openStaffFeature,
+                        onShowMessage = { scope.launch { snackbarHostState.showSnackbar(it) } },
+                    )
+                    ROUTE_INSTRUCTOR_SERVICES -> StaffServicesScreen(
+                        isDoctor = false,
+                        onOpenFeature = openStaffFeature,
+                        onShowMessage = { scope.launch { snackbarHostState.showSnackbar(it) } },
+                    )
+                    ROUTE_DOCTOR_SERVICES -> StaffServicesScreen(
+                        isDoctor = true,
+                        onOpenFeature = openStaffFeature,
+                        onShowMessage = { scope.launch { snackbarHostState.showSnackbar(it) } },
+                    )
                     ROUTE_HOME -> HomePage(
                         onOpenTab = { currentRoute = it },
                         onOpenFeature = { currentRoute = routeForFeature(it) },
@@ -235,12 +285,59 @@ private fun routeForFeature(feature: String): String = when (feature) {
     else -> ROUTE_HOME
 }
 
+private fun staffRouteForFeature(feature: String, isDoctor: Boolean): String? = when (feature) {
+    "home", "faculty", "attendance", "attendance_scan" -> if (isDoctor) ROUTE_DOCTOR else ROUTE_INSTRUCTOR
+    "services", "schedule", "lectures", "grades", "exams", "live_lecture", "reader", "library", "active_exam" ->
+        if (isDoctor) ROUTE_DOCTOR_SERVICES else ROUTE_INSTRUCTOR_SERVICES
+    else -> null
+}
+
 private fun tabForRoute(route: String): String = when (route) {
     ROUTE_SCHEDULE -> ROUTE_SCHEDULE
     ROUTE_SERVICES, ROUTE_GRADES, ROUTE_ATTENDANCE, ROUTE_EXAMS, ROUTE_FACULTY, ROUTE_FEES, ROUTE_ACTIVE_EXAM -> ROUTE_SERVICES
     ROUTE_LEARNING, ROUTE_LECTURES, ROUTE_LIBRARY, ROUTE_READER, ROUTE_LIVE_LECTURE -> ROUTE_LEARNING
     ROUTE_ACCOUNT -> ROUTE_ACCOUNT
     else -> ROUTE_HOME
+}
+
+private fun instructorNavigationLabel(route: String): Int = when (route) {
+    ROUTE_HOME -> R.string.instructor_home
+    ROUTE_SCHEDULE -> R.string.instructor_schedule
+    ROUTE_SERVICES -> R.string.instructor_services
+    ROUTE_LEARNING -> R.string.instructor_learning
+    ROUTE_ACCOUNT -> R.string.instructor_account
+    else -> R.string.instructor_home
+}
+
+@Composable
+private fun StaffNavigationBar(
+    currentRoute: String,
+    dashboardRoute: String,
+    servicesRoute: String,
+    onSelect: (String) -> Unit,
+) {
+    val selectedRoute = if (currentRoute == dashboardRoute) dashboardRoute else servicesRoute
+    NavigationBar(containerColor = Color.White, tonalElevation = 6.dp) {
+        listOf(
+            Triple(dashboardRoute, R.string.staff_dashboard, Icons.Default.Home),
+            Triple(servicesRoute, R.string.staff_services, Icons.Default.Apps),
+        ).forEach { (route, label, icon) ->
+            NavigationBarItem(
+                selected = selectedRoute == route,
+                onClick = { onSelect(route) },
+                icon = { Icon(icon, contentDescription = null, modifier = Modifier.size(23.dp)) },
+                label = { Text(stringResource(label), fontSize = 10.sp) },
+                alwaysShowLabel = true,
+                colors = NavigationBarItemDefaults.colors(
+                    selectedIconColor = colorResource(R.color.academic_blue),
+                    selectedTextColor = colorResource(R.color.academic_navy),
+                    indicatorColor = colorResource(R.color.academic_blue_light),
+                    unselectedIconColor = colorResource(R.color.academic_muted),
+                    unselectedTextColor = colorResource(R.color.academic_muted),
+                ),
+            )
+        }
+    }
 }
 
 @Composable

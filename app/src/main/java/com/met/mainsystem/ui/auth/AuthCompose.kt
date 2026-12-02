@@ -68,7 +68,7 @@ import com.met.mainsystem.ui.dashboard.UniMateTheme
 
 @Composable
 internal fun LoginScreen(
-    onLogin: () -> Unit,
+    onLogin: (String) -> Unit,
     onSignUp: () -> Unit,
     onShowMessage: (String) -> Unit,
 ) {
@@ -124,7 +124,7 @@ internal fun LoginScreen(
 
                 AuthPrimaryButton(text = stringResource(R.string.action_login), onClick = {
                     attempted = true
-                    if (studentId.isNotBlank() && password.length >= 6) onLogin()
+                    if (studentId.isNotBlank() && password.length >= 6) onLogin(studentId.trim())
                 }, modifier = Modifier.padding(top = 15.dp))
 
                 SocialDivider(stringResource(R.string.or_continue_with), Modifier.padding(top = 19.dp, bottom = 16.dp))
@@ -160,7 +160,11 @@ private fun LoginBrandHeader() {
 }
 
 @Composable
-internal fun SignUpScreen(onBack: () -> Unit, onShowMessage: (String) -> Unit) {
+internal fun SignUpScreen(
+    onBack: () -> Unit,
+    onRegister: (name: String, id: String, email: String, roleKey: String) -> Unit,
+    onShowMessage: (String) -> Unit,
+) {
     var role by rememberSaveable { mutableStateOf(R.string.role_student) }
     var name by rememberSaveable { mutableStateOf("") }
     var id by rememberSaveable { mutableStateOf("") }
@@ -169,10 +173,15 @@ internal fun SignUpScreen(onBack: () -> Unit, onShowMessage: (String) -> Unit) {
     var passwordVisible by rememberSaveable { mutableStateOf(false) }
     var attempted by rememberSaveable { mutableStateOf(false) }
     val comingSoon = stringResource(R.string.msg_coming_soon)
-    val signupSuccess = stringResource(R.string.msg_signup_ok)
     val background = colorResource(R.color.met_background)
+    val roleKey = when (role) {
+        R.string.role_instructor -> "instructor"
+        R.string.role_doctor -> "doctor"
+        R.string.role_admin -> "admin"
+        else -> "student"
+    }
     val idLabel = when (role) {
-        R.string.role_doctor -> R.string.hint_staff_id
+        R.string.role_doctor, R.string.role_instructor -> R.string.hint_staff_id
         R.string.role_admin -> R.string.hint_admin_id
         else -> R.string.hint_student_id
     }
@@ -202,7 +211,7 @@ internal fun SignUpScreen(onBack: () -> Unit, onShowMessage: (String) -> Unit) {
                 AuthPrimaryButton(text = stringResource(R.string.action_sign_up), onClick = {
                     attempted = true
                     val valid = name.isNotBlank() && id.isNotBlank() && android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches() && password.length >= 6
-                    if (valid) onShowMessage(signupSuccess)
+                    if (valid) onRegister(name.trim(), id.trim(), email.trim(), roleKey)
                 }, modifier = Modifier.padding(top = 21.dp))
                 SocialDivider(stringResource(R.string.or_sign_up_with), Modifier.padding(top = 18.dp, bottom = 15.dp))
                 SocialButtons(onClick = { onShowMessage(comingSoon) })
@@ -222,6 +231,7 @@ internal fun SignUpScreen(onBack: () -> Unit, onShowMessage: (String) -> Unit) {
 private fun RoleSelector(role: Int, onRoleSelected: (Int) -> Unit) {
     val roles = listOf(
         Triple(R.string.role_student, Icons.Default.School, "student"),
+        Triple(R.string.role_instructor, Icons.Default.School, "instructor"),
         Triple(R.string.role_doctor, Icons.Default.PersonAdd, "doctor"),
         Triple(R.string.role_admin, Icons.Default.Settings, "admin"),
     )
