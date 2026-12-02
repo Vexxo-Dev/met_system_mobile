@@ -17,6 +17,7 @@ import com.met.mainsystem.ui.learning.LecturesSectionsActivity
 import com.met.mainsystem.ui.grades.MidtermGradesActivity
 import com.met.mainsystem.ui.attendance.AttendanceTrackerActivity
 import com.met.mainsystem.ui.learningcenter.LearningCenterActivity
+import com.met.mainsystem.ui.exams.ElectronicExamsActivity
 
 class DashboardActivity : AppCompatActivity() {
 
@@ -57,7 +58,7 @@ class DashboardActivity : AppCompatActivity() {
         binding.serviceTimetable.setOnClickListener { openSchedule() }
         binding.serviceGrades.setOnClickListener { openGrades() }
         binding.serviceAttendance.setOnClickListener { openAttendance() }
-        binding.serviceExams.setOnClickListener { openServices() }
+        binding.serviceExams.setOnClickListener { openExams() }
 
         binding.navHome.setOnClickListener { scrollToTop() }
         binding.navSchedule.setOnClickListener { openSchedule() }
@@ -94,6 +95,10 @@ class DashboardActivity : AppCompatActivity() {
 
     private fun openAttendance() {
         startActivity(android.content.Intent(this, AttendanceTrackerActivity::class.java))
+    }
+
+    private fun openExams() {
+        startActivity(android.content.Intent(this, ElectronicExamsActivity::class.java))
     }
 
     private fun showMessage(messageId: Int) {
