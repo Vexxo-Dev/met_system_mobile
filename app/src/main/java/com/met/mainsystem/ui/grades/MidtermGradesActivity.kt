@@ -19,6 +19,7 @@ import com.met.mainsystem.ui.dashboard.DashboardActivity
 import com.met.mainsystem.ui.learning.LecturesSectionsActivity
 import com.met.mainsystem.ui.schedule.WeeklyScheduleActivity
 import com.met.mainsystem.ui.services.UniversityServicesActivity
+import com.met.mainsystem.ui.learningcenter.LearningCenterActivity
 
 class MidtermGradesActivity : AppCompatActivity() {
 
@@ -170,7 +171,7 @@ class MidtermGradesActivity : AppCompatActivity() {
         binding.navHome.setOnClickListener { navigate(DashboardActivity::class.java) }
         binding.navSchedule.setOnClickListener { navigate(WeeklyScheduleActivity::class.java) }
         binding.navServices.setOnClickListener { navigate(UniversityServicesActivity::class.java) }
-        binding.navLearning.setOnClickListener { navigate(LecturesSectionsActivity::class.java) }
+        binding.navLearning.setOnClickListener { navigate(LearningCenterActivity::class.java) }
         binding.navAccount.setOnClickListener { showMessage(R.string.nav_account) }
     }
 

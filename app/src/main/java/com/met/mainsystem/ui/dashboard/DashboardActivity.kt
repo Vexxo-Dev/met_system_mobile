@@ -16,6 +16,7 @@ import com.met.mainsystem.ui.services.UniversityServicesActivity
 import com.met.mainsystem.ui.learning.LecturesSectionsActivity
 import com.met.mainsystem.ui.grades.MidtermGradesActivity
 import com.met.mainsystem.ui.attendance.AttendanceTrackerActivity
+import com.met.mainsystem.ui.learningcenter.LearningCenterActivity
 
 class DashboardActivity : AppCompatActivity() {
 
@@ -84,7 +85,7 @@ class DashboardActivity : AppCompatActivity() {
     }
 
     private fun openLearning() {
-        startActivity(android.content.Intent(this, LecturesSectionsActivity::class.java))
+        startActivity(android.content.Intent(this, LearningCenterActivity::class.java))
     }
 
     private fun openGrades() {

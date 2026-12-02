@@ -25,6 +25,7 @@ import com.met.mainsystem.ui.schedule.WeeklyScheduleActivity
 import com.met.mainsystem.ui.learning.LecturesSectionsActivity
 import com.met.mainsystem.ui.grades.MidtermGradesActivity
 import com.met.mainsystem.ui.attendance.AttendanceTrackerActivity
+import com.met.mainsystem.ui.learningcenter.LearningCenterActivity
 
 class UniversityServicesActivity : AppCompatActivity() {
 
@@ -134,7 +135,7 @@ class UniversityServicesActivity : AppCompatActivity() {
         binding.navHome.setOnClickListener { navigate(DashboardActivity::class.java) }
         binding.navSchedule.setOnClickListener { navigate(WeeklyScheduleActivity::class.java) }
         binding.navServices.setOnClickListener { binding.servicesScroll.smoothScrollTo(0, 0) }
-        binding.navLearning.setOnClickListener { navigate(LecturesSectionsActivity::class.java) }
+        binding.navLearning.setOnClickListener { navigate(LearningCenterActivity::class.java) }
         binding.navAccount.setOnClickListener { showMessage(R.string.nav_account) }
     }
 

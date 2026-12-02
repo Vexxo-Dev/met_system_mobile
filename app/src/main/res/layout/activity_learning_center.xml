@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/academic_canvas"
+    tools:context=".ui.learningcenter.LearningCenterActivity">
+    <LinearLayout android:id="@+id/headerContent" android:layout_width="0dp" android:layout_height="72dp" android:background="@color/academic_canvas" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="16dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent">
+        <FrameLayout android:layout_width="48dp" android:layout_height="48dp" android:background="@drawable/bg_dashboard_primary"><ImageView android:layout_width="28dp" android:layout_height="28dp" android:layout_gravity="center" android:contentDescription="@null" android:src="@drawable/ic_school" app:tint="@color/academic_blue_light" /></FrameLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:orientation="vertical">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="UniMate" android:textColor="@color/academic_navy" android:textSize="22sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/nav_learning" android:textColor="@color/academic_muted" android:textSize="14sp" />
+        </LinearLayout>
+        <ImageButton android:id="@+id/buttonNotifications" android:layout_width="44dp" android:layout_height="44dp" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="@string/schedule_notification_count" android:padding="10dp" android:src="@drawable/ic_dashboard_notice" app:tint="@color/academic_navy" />
+        <ImageButton android:id="@+id/buttonAccount" android:layout_width="44dp" android:layout_height="44dp" android:layout_marginStart="6dp" android:background="@drawable/bg_dashboard_primary" android:contentDescription="@string/nav_account" android:padding="11dp" android:src="@drawable/ic_dashboard_account" app:tint="@color/white" />
+    </LinearLayout>
+    <androidx.core.widget.NestedScrollView android:id="@+id/learningScroll" android:layout_width="0dp" android:layout_height="0dp" android:clipToPadding="false" android:fillViewport="true" app:layout_constraintBottom_toTopOf="@id/bottomNavigation" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/headerContent">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="16dp" android:paddingBottom="24dp">
+            <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" app:cardBackgroundColor="@color/academic_navy" app:cardCornerRadius="22dp" app:cardElevation="2dp" app:strokeWidth="0dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/learning_center_kicker" android:textColor="@color/academic_blue_light" android:textSize="12sp" android:textStyle="bold" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/bg_dashboard_icon_blue" android:paddingHorizontal="9dp" android:paddingVertical="6dp" android:text="@string/learning_current_term" android:textColor="@color/academic_navy" android:textSize="11sp" />
+                    </LinearLayout>
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="13dp" android:text="@string/learning_center_hero_title" android:textColor="@color/white" android:textSize="24sp" android:textStyle="bold" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="@string/learning_center_hero_body" android:textColor="@color/academic_blue_light" android:textSize="13sp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView android:id="@+id/liveLectureCard" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" app:cardBackgroundColor="@color/white" app:cardCornerRadius="22dp" app:cardElevation="1dp" app:strokeWidth="0dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/learning_live_title" android:textColor="@color/academic_navy" android:textSize="18sp" android:textStyle="bold" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/bg_dashboard_icon_amber" android:paddingHorizontal="9dp" android:paddingVertical="6dp" android:text="@string/learning_live_badge" android:textColor="@color/academic_navy" android:textSize="11sp" android:textStyle="bold" />
+                    </LinearLayout>
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="@string/learning_live_course" android:textColor="@color/academic_blue" android:textSize="15sp" android:textStyle="bold" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/learning_live_meta" android:textColor="@color/academic_muted" android:textSize="13sp" />
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:orientation="horizontal">
+                        <com.google.android.material.button.MaterialButton android:id="@+id/buttonJoinLecture" android:layout_width="0dp" android:layout_height="48dp" android:layout_marginEnd="5dp" android:layout_weight="1" android:text="@string/learning_join_now" android:textAllCaps="false" android:textColor="@color/white" app:backgroundTint="@color/academic_blue" app:cornerRadius="24dp" />
+                        <com.google.android.material.button.MaterialButton android:id="@+id/buttonRemind" android:layout_width="wrap_content" android:layout_height="48dp" android:layout_marginStart="5dp" android:text="@string/learning_remind" android:textAllCaps="false" android:textColor="@color/academic_blue" app:backgroundTint="@color/academic_tonal" app:cornerRadius="24dp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView android:id="@+id/quickQuizCard" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" app:cardBackgroundColor="@color/academic_tonal" app:cardCornerRadius="20dp" app:cardElevation="0dp" app:strokeWidth="0dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:padding="15dp">
+                    <ImageView android:layout_width="44dp" android:layout_height="44dp" android:background="@drawable/bg_dashboard_icon_amber" android:contentDescription="@null" android:padding="10dp" android:src="@drawable/ic_dashboard_grid" app:tint="@color/academic_navy" />
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/learning_quick_quiz_title" android:textColor="@color/academic_navy" android:textSize="16sp" android:textStyle="bold" />
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/learning_quick_quiz_body" android:textColor="@color/academic_muted" android:textSize="12sp" />
+                    </LinearLayout>
+                    <com.google.android.material.button.MaterialButton android:id="@+id/buttonQuickQuiz" android:layout_width="wrap_content" android:layout_height="42dp" android:text="@string/learning_start_quiz" android:textAllCaps="false" android:textColor="@color/academic_navy" app:backgroundTint="@color/white" app:cornerRadius="21dp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:scrollbars="none">
+                <LinearLayout android:id="@+id/learningTabs" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" />
+            </HorizontalScrollView>
+
+            <LinearLayout android:id="@+id/libraryContent" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="54dp" android:layout_marginTop="14dp" app:cardBackgroundColor="@color/white" app:cardCornerRadius="27dp" app:cardElevation="1dp" app:strokeWidth="0dp">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="14dp">
+                        <ImageView android:layout_width="22dp" android:layout_height="22dp" android:contentDescription="@null" android:src="@drawable/ic_search" app:tint="@color/academic_blue" />
+                        <EditText android:id="@+id/editLearningSearch" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="10dp" android:layout_weight="1" android:background="@android:color/transparent" android:hint="@string/learning_search_hint" android:imeOptions="actionSearch" android:inputType="text" android:singleLine="true" android:textColor="@color/academic_navy" android:textSize="14sp" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+                <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:scrollbars="none"><LinearLayout android:id="@+id/courseFilters" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" /></HorizontalScrollView>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:gravity="center_vertical" android:orientation="horizontal">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/learning_materials_title" android:textColor="@color/academic_navy" android:textSize="19sp" android:textStyle="bold" />
+                    <TextView android:id="@+id/buttonShowAllMaterials" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="?attr/selectableItemBackground" android:padding="6dp" android:text="@string/learning_show_all" android:textColor="@color/academic_blue" android:textSize="13sp" />
+                </LinearLayout>
+                <LinearLayout android:id="@+id/materialList" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="vertical" />
+                <LinearLayout android:id="@+id/emptyResourcesState" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:background="@drawable/bg_dashboard_muted" android:gravity="center" android:orientation="vertical" android:padding="24dp" android:visibility="gone">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/learning_empty_title" android:textColor="@color/academic_navy" android:textSize="17sp" android:textStyle="bold" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:gravity="center" android:text="@string/learning_empty_body" android:textColor="@color/academic_muted" android:textSize="13sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/lecturesContent" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:text="@string/learning_recent_lectures" android:textColor="@color/academic_navy" android:textSize="19sp" android:textStyle="bold" />
+                <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" app:cardBackgroundColor="@color/academic_navy" app:cardCornerRadius="22dp" app:cardElevation="1dp" app:strokeWidth="0dp">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/bg_dashboard_icon_blue" android:paddingHorizontal="9dp" android:paddingVertical="5dp" android:text="@string/learning_new_lectures" android:textColor="@color/academic_navy" android:textSize="12sp" android:textStyle="bold" />
+                        <ImageView android:layout_width="match_parent" android:layout_height="150dp" android:layout_marginTop="12dp" android:background="@drawable/bg_dashboard_muted" android:contentDescription="@string/learning_featured_recording" android:padding="50dp" android:src="@drawable/ic_dashboard_book" app:tint="@color/academic_blue_light" />
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="@string/learning_featured_recording" android:textColor="@color/white" android:textSize="18sp" android:textStyle="bold" />
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/learning_recording_meta" android:textColor="@color/academic_blue_light" android:textSize="13sp" />
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/learning_instructor" android:textColor="@color/white" android:textSize="14sp" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+                <com.google.android.material.card.MaterialCardView android:id="@+id/secondaryRecordingCard" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" app:cardBackgroundColor="@color/white" app:cardCornerRadius="20dp" app:cardElevation="1dp" app:strokeWidth="0dp">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp"><TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/learning_recording_secondary" android:textColor="@color/academic_navy" android:textSize="17sp" android:textStyle="bold" /><TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/learning_recording_secondary_meta" android:textColor="@color/academic_muted" android:textSize="13sp" /></LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/quizzesContent" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:text="@string/learning_tab_quizzes" android:textColor="@color/academic_navy" android:textSize="19sp" android:textStyle="bold" />
+                <include layout="@layout/item_learning_quiz" android:id="@+id/completedQuiz" android:layout_marginTop="10dp" />
+                <include layout="@layout/item_learning_quiz" android:id="@+id/practiceQuiz" android:layout_marginTop="10dp" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/progressContent" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:text="@string/learning_weekly_progress" android:textColor="@color/academic_navy" android:textSize="19sp" android:textStyle="bold" />
+                <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" app:cardBackgroundColor="@color/academic_tonal" app:cardCornerRadius="22dp" app:cardElevation="0dp" app:strokeWidth="0dp"><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:padding="18dp"><ImageView android:layout_width="46dp" android:layout_height="46dp" android:background="@drawable/bg_dashboard_primary" android:contentDescription="@null" android:padding="11dp" android:src="@drawable/ic_dashboard_grid" app:tint="@color/white" /><TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:text="@string/learning_weekly_progress_meta" android:textColor="@color/academic_navy" android:textSize="15sp" /><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/learning_weekly_progress_value" android:textColor="@color/academic_blue" android:textSize="22sp" android:textStyle="bold" /></LinearLayout></com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton android:id="@+id/buttonAskQuestion" android:layout_width="wrap_content" android:layout_height="52dp" android:layout_gravity="end" android:layout_marginTop="18dp" android:text="@string/learning_ask_question" android:textAllCaps="false" android:textColor="@color/white" app:backgroundTint="@color/academic_blue" app:cornerRadius="26dp" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+    <LinearLayout android:id="@+id/bottomNavigation" android:layout_width="0dp" android:layout_height="80dp" android:background="@color/white" android:elevation="8dp" android:gravity="center" android:orientation="horizontal" android:paddingHorizontal="8dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent">
+        <LinearLayout android:id="@+id/navHome" style="@style/Widget.MET.DashboardNavItem" android:contentDescription="@string/nav_home"><ImageView style="@style/Widget.MET.DashboardNavIcon" android:src="@drawable/ic_dashboard_home" /><TextView style="@style/Widget.MET.DashboardNavLabel" android:text="@string/nav_home" /></LinearLayout>
+        <LinearLayout android:id="@+id/navSchedule" style="@style/Widget.MET.DashboardNavItem" android:contentDescription="@string/nav_schedule"><ImageView style="@style/Widget.MET.DashboardNavIcon" android:src="@drawable/ic_dashboard_calendar" /><TextView style="@style/Widget.MET.DashboardNavLabel" android:text="@string/nav_schedule" /></LinearLayout>
+        <LinearLayout android:id="@+id/navServices" style="@style/Widget.MET.DashboardNavItem" android:contentDescription="@string/nav_services"><ImageView style="@style/Widget.MET.DashboardNavIcon" android:src="@drawable/ic_dashboard_grid" /><TextView style="@style/Widget.MET.DashboardNavLabel" android:text="@string/nav_services" /></LinearLayout>
+        <LinearLayout android:id="@+id/navLearning" style="@style/Widget.MET.DashboardNavItem" android:contentDescription="@string/nav_learning"><ImageView style="@style/Widget.MET.DashboardNavIcon" android:src="@drawable/ic_dashboard_book" /><TextView style="@style/Widget.MET.DashboardNavLabel" android:text="@string/nav_learning" /></LinearLayout>
+        <LinearLayout android:id="@+id/navAccount" style="@style/Widget.MET.DashboardNavItem" android:contentDescription="@string/nav_account"><ImageView style="@style/Widget.MET.DashboardNavIcon" android:src="@drawable/ic_dashboard_account" /><TextView style="@style/Widget.MET.DashboardNavLabel" android:text="@string/nav_account" /></LinearLayout>
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

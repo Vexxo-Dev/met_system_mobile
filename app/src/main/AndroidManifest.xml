@@ -43,6 +43,9 @@
         <activity
             android:name=".ui.attendance.AttendanceTrackerActivity"
             android:exported="false" />
+        <activity
+            android:name=".ui.learningcenter.LearningCenterActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

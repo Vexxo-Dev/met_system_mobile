@@ -17,6 +17,7 @@ import com.met.mainsystem.R
 import com.met.mainsystem.databinding.ActivityWeeklyScheduleBinding
 import com.met.mainsystem.ui.common.applyEdgeToEdge
 import com.met.mainsystem.ui.dashboard.DashboardActivity
+import com.met.mainsystem.ui.learningcenter.LearningCenterActivity
 
 class WeeklyScheduleActivity : AppCompatActivity() {
 
@@ -150,7 +151,7 @@ class WeeklyScheduleActivity : AppCompatActivity() {
         }
         binding.navSchedule.setOnClickListener { binding.scheduleScroll.smoothScrollTo(0, 0) }
         binding.navServices.setOnClickListener { showMessage(R.string.schedule_soon) }
-        binding.navLearning.setOnClickListener { showMessage(R.string.schedule_soon) }
+        binding.navLearning.setOnClickListener { navigate(LearningCenterActivity::class.java) }
         binding.navAccount.setOnClickListener { showMessage(R.string.nav_account) }
     }
 
@@ -193,6 +194,11 @@ class WeeklyScheduleActivity : AppCompatActivity() {
 
     private fun showMessage(messageId: Int) {
         Snackbar.make(binding.root, messageId, Snackbar.LENGTH_SHORT).show()
+    }
+
+    private fun navigate(activityClass: Class<out AppCompatActivity>) {
+        startActivity(Intent(this, activityClass))
+        finish()
     }
 
     private data class ScheduleDay(

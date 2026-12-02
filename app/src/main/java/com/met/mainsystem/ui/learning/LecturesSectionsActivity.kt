@@ -18,6 +18,7 @@ import com.met.mainsystem.ui.common.applyEdgeToEdge
 import com.met.mainsystem.ui.dashboard.DashboardActivity
 import com.met.mainsystem.ui.schedule.WeeklyScheduleActivity
 import com.met.mainsystem.ui.services.UniversityServicesActivity
+import com.met.mainsystem.ui.learningcenter.LearningCenterActivity
 
 class LecturesSectionsActivity : AppCompatActivity() {
 
@@ -155,7 +156,7 @@ class LecturesSectionsActivity : AppCompatActivity() {
         binding.navHome.setOnClickListener { navigate(DashboardActivity::class.java) }
         binding.navSchedule.setOnClickListener { navigate(WeeklyScheduleActivity::class.java) }
         binding.navServices.setOnClickListener { navigate(UniversityServicesActivity::class.java) }
-        binding.navLearning.setOnClickListener { binding.lecturesScroll.smoothScrollTo(0, 0) }
+        binding.navLearning.setOnClickListener { navigate(LearningCenterActivity::class.java) }
         binding.navAccount.setOnClickListener { showMessage(R.string.nav_account) }
     }
 
