@@ -31,6 +31,9 @@
         <activity
             android:name=".ui.schedule.WeeklyScheduleActivity"
             android:exported="false" />
+        <activity
+            android:name=".ui.services.UniversityServicesActivity"
+            android:exported="false" />
     </application>
 
 </manifest>
