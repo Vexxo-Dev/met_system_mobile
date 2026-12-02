@@ -28,6 +28,7 @@ import com.met.mainsystem.ui.attendance.AttendanceTrackerActivity
 import com.met.mainsystem.ui.learningcenter.LearningCenterActivity
 import com.met.mainsystem.ui.exams.ElectronicExamsActivity
 import com.met.mainsystem.ui.faculty.FacultyDashboardActivity
+import com.met.mainsystem.ui.fees.FeePaymentActivity
 
 class UniversityServicesActivity : AppCompatActivity() {
 
@@ -52,7 +53,7 @@ class UniversityServicesActivity : AppCompatActivity() {
             service(ServiceCategory.EXAMS, R.string.service_attendance_system, R.string.service_attendance_system_ar, R.string.service_attendance_system_desc, R.drawable.ic_person, R.string.service_badge_safe, action = ServiceAction.ATTENDANCE),
 
             service(ServiceCategory.ADMIN, R.string.service_profile, R.string.service_profile_ar, R.string.service_profile_desc, R.drawable.ic_id_card),
-            service(ServiceCategory.ADMIN, R.string.service_fee_payment, R.string.service_fee_payment_ar, R.string.service_fee_payment_desc, R.drawable.ic_dashboard_notice, R.string.service_badge_installment),
+            service(ServiceCategory.ADMIN, R.string.service_fee_payment, R.string.service_fee_payment_ar, R.string.service_fee_payment_desc, R.drawable.ic_dashboard_notice, R.string.service_badge_installment, action = ServiceAction.FEE_PAYMENT),
             service(ServiceCategory.ADMIN, R.string.service_security, R.string.service_security_ar, R.string.service_security_desc, R.drawable.ic_lock),
 
             service(ServiceCategory.COMMUNITY, R.string.service_system_mail, R.string.service_system_mail_ar, R.string.service_system_mail_desc, R.drawable.ic_email, R.string.service_badge_unread),
@@ -234,6 +235,7 @@ class UniversityServicesActivity : AppCompatActivity() {
             ServiceAction.ATTENDANCE -> navigate(AttendanceTrackerActivity::class.java)
             ServiceAction.ELECTRONIC_EXAMS -> navigate(ElectronicExamsActivity::class.java)
             ServiceAction.FACULTY_DASHBOARD -> navigate(FacultyDashboardActivity::class.java)
+            ServiceAction.FEE_PAYMENT -> navigate(FeePaymentActivity::class.java)
             ServiceAction.NONE -> showMessage(R.string.service_not_available)
         }
     }
@@ -282,7 +284,7 @@ class UniversityServicesActivity : AppCompatActivity() {
         COMMUNITY(R.string.services_filter_community, R.string.services_community_group, R.string.services_community_group_ar),
     }
 
-    private enum class ServiceAction { NONE, WEEKLY_SCHEDULE, LECTURES, GRADES, ATTENDANCE, ELECTRONIC_EXAMS, FACULTY_DASHBOARD, LOGOUT }
+    private enum class ServiceAction { NONE, WEEKLY_SCHEDULE, LECTURES, GRADES, ATTENDANCE, ELECTRONIC_EXAMS, FACULTY_DASHBOARD, FEE_PAYMENT, LOGOUT }
 
     private companion object {
         const val KEY_CATEGORY = "selected_category"
