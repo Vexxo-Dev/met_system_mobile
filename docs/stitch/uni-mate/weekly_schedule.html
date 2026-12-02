@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "background": "#fbf9f9", "primary": "#001833", "secondary": "#2a609c", "surface-container": "#efeded", "surface-tint": "#476083", "surface": "#fbf9f9", "on-error": "#ffffff", "on-tertiary-container": "#d67f00", "inverse-surface": "#303031", "tertiary-fixed-dim": "#ffb870", "on-primary-fixed": "#001c3a", "on-secondary-fixed-variant": "#004882", "on-error-container": "#93000a", "secondary-fixed": "#d3e3ff", "surface-variant": "#e4e2e2", "on-tertiary": "#ffffff", "outline-variant": "#c4c6cf", "on-surface-variant": "#43474e", "primary-fixed": "#d4e3ff", "surface-container-low": "#f5f3f3", "on-background": "#1b1c1c", "on-tertiary-fixed-variant": "#693c00", "tertiary": "#271300", "on-primary-container": "#7c95bc", "inverse-primary": "#afc8f1", "on-primary-fixed-variant": "#2f486a", "secondary-fixed-dim": "#a3c9ff", "primary-fixed-dim": "#afc8f1", "surface-bright": "#fbf9f9", "tertiary-container": "#442500", "on-tertiary-fixed": "#2c1600", "surface-container-lowest": "#ffffff", "error-container": "#ffdad6", "on-secondary-container": "#064a85", "on-secondary-fixed": "#001c39", "inverse-on-surface": "#f2f0f0", "on-surface": "#1b1c1c", "surface-container-high": "#e9e8e8", "secondary-container": "#8bbbfd", "on-primary": "#ffffff", "on-secondary": "#ffffff", "primary-container": "#112d4e", "surface-dim": "#dbdada", "surface-container-highest": "#e4e2e2", "outline": "#74777f", "tertiary-fixed": "#ffdcbe", "error": "#ba1a1a" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-xs": "0.25rem", "space-sm": "0.5rem", "gutter-tablet": "1.5rem", "space-lg": "1.5rem", "space-md": "1rem", "margin": "1rem", "margin-tablet": "2rem", "space-xl": "2rem", "gutter": "1rem" }, "fontFamily": { "headline-sm": ["Inter"], "title-lg": ["Inter"], "body-lg": ["Inter"], "label-md": ["Inter"], "label-lg": ["Inter"], "body-sm": ["Inter"], "headline-lg": ["Inter"], "body-md": ["Inter"], "headline-md": ["Inter"], "headline-lg-mobile": ["Inter"], "display-lg": ["Inter"], "label-sm": ["Inter"] }, "fontSize": { "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }], "title-lg": ["16px", { "lineHeight": "24px", "fontWeight": "600" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }], "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }], "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }], "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "headline-md": ["22px", { "lineHeight": "28px", "fontWeight": "600" }], "headline-lg-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }] } } } }</script><style>@layer base{html,body{width:100%;margin:0;padding:0;background-color:#fbf9f9;color:#1b1c1c;}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}}::-webkit-scrollbar{display:none;}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased selection:bg-secondary-container selection:text-on-secondary-container"><header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="w-full h-6 px-margin flex items-center justify-between text-on-surface-variant"><span class="font-label-sm text-label-sm font-semibold tracking-tight">9:41</span><div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[15px]">signal_cellular_alt</span><span class="material-symbols-outlined text-[15px]">wifi</span><span class="material-symbols-outlined text-[17px]">battery_full</span></div></div><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="w-10 h-10 rounded-xl bg-primary-container flex items-center justify-center relative overflow-hidden shadow-[0_2px_8px_rgba(17,45,78,0.08)]"><span class="material-symbols-outlined text-secondary-container text-[22px]">school</span><span class="material-symbols-outlined text-on-tertiary-container text-[14px] absolute bottom-1 right-1">menu_book</span></div><div class="flex flex-col justify-center text-left"><div class="flex items-center gap-1.5"><span class="font-headline-sm text-headline-sm text-primary tracking-tight">UniMate</span><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span></div><span class="font-label-sm text-label-sm text-on-surface-variant line-clamp-1">Schedule</span></div></div><div class="flex items-center gap-space-xs"><button aria-label="Notifications" class="w-11 h-11 rounded-full flex items-center justify-center text-on-surface hover:bg-surface-container relative transition-colors"><span class="material-symbols-outlined text-[24px]">notifications</span><span class="absolute top-2 right-2 w-4 h-4 rounded-full bg-error text-on-error font-label-sm text-[10px] flex items-center justify-center font-bold">3</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ml-1 shadow-[0_2px_6px_rgba(0,24,51,0.15)]"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full pt-[88px] pb-[104px] bg-surface min-h-screen"><div class="flex flex-col w-full pb-8 px-margin gap-space-md">
+<!-- Interactive Alert Banner for Schedule Update -->
+<div class="w-full bg-secondary-fixed/50 rounded-xl p-space-md shadow-sm relative overflow-hidden flex items-start gap-3">
+<div class="w-9 h-9 rounded-lg bg-secondary flex items-center justify-center shrink-0 text-on-secondary shadow-sm">
+<span class="material-symbols-outlined text-[20px]">campaign</span>
+</div>
+<div class="flex flex-col min-w-0 pr-6">
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-label-lg text-primary font-bold">تنبيه القاعات الدراسيّة</span>
+<span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-container animate-pulse"></span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 leading-relaxed">
+        تنبيه: تم نقل محاضرة <span class="font-semibold text-primary">نظم قواعد البيانات</span> المقررة يوم الأربعاء إلى <span class="font-semibold text-primary">مدرج ١٢ (Hall 12)</span>.
+      </p>
+</div>
+<button aria-label="Dismiss Alert" class="absolute top-2.5 right-2.5 w-7 h-7 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container transition-colors" onclick="this.parentElement.remove()">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<!-- Semester Info & View Toggle Strip -->
+<div class="flex items-center justify-between gap-2 mt-1">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-secondary font-semibold uppercase tracking-wider">الفصل الدراسي الأول</span>
+<h2 class="font-headline-sm text-headline-sm text-primary flex items-center gap-1.5">
+<span>الأسبوع الثامن</span>
+<span class="text-on-surface-variant text-[13px] font-normal">(Week 8)</span>
+</h2>
+</div>
+<!-- Toggle View Pills -->
+<div class="bg-surface-container p-1 rounded-full flex items-center shadow-inner">
+<button class="px-3.5 py-1.5 rounded-full font-label-md text-label-md transition-all flex items-center gap-1.5 bg-primary text-on-primary shadow-sm font-semibold" id="btnDaily" onclick="switchView('daily')">
+<span class="material-symbols-outlined text-[16px]">view_day</span>
+<span>يومي</span>
+</button>
+<button class="px-3.5 py-1.5 rounded-full font-label-md text-label-md transition-all flex items-center gap-1.5 text-on-surface-variant hover:text-on-surface font-medium" id="btnWeekly" onclick="switchView('weekly')">
+<span class="material-symbols-outlined text-[16px]">calendar_view_week</span>
+<span>أسبوعي</span>
+</button>
+</div>
+</div>
+<!-- Horizontal Scrollable Calendar Day Ribbon -->
+<div class="w-full -mx-margin px-margin overflow-x-auto no-scrollbar py-1">
+<div class="flex items-center gap-2.5 min-w-max">
+<!-- Day Pill: Sun 15 -->
+<button class="day-chip flex flex-col items-center justify-center w-14 py-2.5 rounded-2xl bg-surface-container-low text-on-surface-variant hover:bg-surface-container transition-all" onclick="selectDay(this)">
+<span class="font-label-sm text-label-sm">الأحد</span>
+<span class="font-headline-sm text-headline-sm mt-0.5">15</span>
+<span class="text-[10px] text-outline font-medium">Sun</span>
+</button>
+<!-- Day Pill: Mon 16 (Active State) -->
+<button class="day-chip flex flex-col items-center justify-center w-14 py-2.5 rounded-2xl bg-primary text-on-primary shadow-md transition-all scale-[1.03]" onclick="selectDay(this)">
+<span class="font-label-sm text-label-sm text-primary-fixed">الإثنين</span>
+<span class="font-headline-sm text-headline-sm mt-0.5">16</span>
+<span class="text-[10px] text-primary-fixed font-medium">Mon</span>
+</button>
+<!-- Day Pill: Tue 17 -->
+<button class="day-chip flex flex-col items-center justify-center w-14 py-2.5 rounded-2xl bg-surface-container-low text-on-surface-variant hover:bg-surface-container transition-all" onclick="selectDay(this)">
+<span class="font-label-sm text-label-sm">الثلاثاء</span>
+<span class="font-headline-sm text-headline-sm mt-0.5">17</span>
+<span class="text-[10px] text-outline font-medium">Tue</span>
+</button>
+<!-- Day Pill: Wed 18 -->
+<button class="day-chip flex flex-col items-center justify-center w-14 py-2.5 rounded-2xl bg-surface-container-low text-on-surface-variant hover:bg-surface-container relative transition-all" onclick="selectDay(this)">
+<span class="font-label-sm text-label-sm">الأربعاء</span>
+<span class="font-headline-sm text-headline-sm mt-0.5">18</span>
+<span class="text-[10px] text-outline font-medium">Wed</span>
+<span class="absolute top-1.5 right-2 w-1.5 h-1.5 rounded-full bg-on-tertiary-container"></span>
+</button>
+<!-- Day Pill: Thu 19 -->
+<button class="day-chip flex flex-col items-center justify-center w-14 py-2.5 rounded-2xl bg-surface-container-low text-on-surface-variant hover:bg-surface-container transition-all" onclick="selectDay(this)">
+<span class="font-label-sm text-label-sm">الخميس</span>
+<span class="font-headline-sm text-headline-sm mt-0.5">19</span>
+<span class="text-[10px] text-outline font-medium">Thu</span>
+</button>
+<!-- Day Pill: Fri 20 (Off) -->
+<button class="day-chip flex flex-col items-center justify-center w-14 py-2.5 rounded-2xl bg-surface-container-low opacity-60 text-on-surface-variant hover:bg-surface-container transition-all" onclick="selectDay(this)">
+<span class="font-label-sm text-label-sm">الجمعة</span>
+<span class="font-headline-sm text-headline-sm mt-0.5">20</span>
+<span class="text-[10px] text-outline font-medium">Fri</span>
+</button>
+</div>
+</div>
+<!-- Day Highlights & Quick Stats Widget -->
+<div class="w-full bg-surface-container-lowest rounded-2xl p-space-md shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-11 h-11 rounded-xl bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed-variant">
+<span class="material-symbols-outlined text-[24px]">school</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-lg text-title-lg text-primary">٤ محاضرات اليوم</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">إجمالي الساعات: ٥ ساعات ونصف</span>
+</div>
+</div>
+<div class="flex items-center gap-1.5 bg-surface-container px-2.5 py-1 rounded-full">
+<span class="material-symbols-outlined text-secondary text-[16px]">schedule</span>
+<span class="font-label-sm text-label-sm font-semibold text-secondary">ينتهي 04:00 PM</span>
+</div>
+</div>
+<!-- Timeline Section -->
+<div class="flex flex-col gap-3 mt-1">
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+<h3 class="font-title-lg text-title-lg text-primary">جدول اليوم (الإثنين)</h3>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">التوقيت المحلي (GMT+3)</span>
+</div>
+<!-- Timeline Class 1: Algorithms -->
+<div class="w-full bg-surface-container-lowest rounded-2xl p-space-md shadow-sm relative overflow-hidden transition-all hover:shadow-md flex flex-col gap-3">
+<div class="absolute top-0 right-0 w-1.5 h-full bg-secondary"></div>
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="px-2 py-0.5 rounded-md bg-secondary-fixed text-on-secondary-fixed-variant font-label-sm text-label-sm font-bold tracking-wide">CS301</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+            مؤكدة
+          </span>
+</div>
+<div class="flex items-center gap-1 text-secondary font-label-md text-label-md font-semibold bg-secondary-container/30 px-2.5 py-1 rounded-full">
+<span class="material-symbols-outlined text-[16px]">alarm</span>
+<span dir="ltr">08:30 - 10:00 AM</span>
+</div>
+</div>
+<div class="flex flex-col">
+<h4 class="font-headline-sm text-headline-sm text-primary tracking-tight">Algorithms &amp; Complexities</h4>
+<div class="flex items-center gap-1.5 text-on-surface-variant font-body-sm text-body-sm mt-0.5">
+<span class="material-symbols-outlined text-[17px] text-secondary">person</span>
+<span>د. عمرو خالد (Dr. Amr Khaled)</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 bg-surface-container-low/60 -mx-space-md -mb-space-md px-space-md py-2.5 rounded-b-2xl">
+<div class="flex items-center gap-1.5 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[18px] text-secondary">apartment</span>
+<span>مبنى C - مدرج المحاضرات ١</span>
+</div>
+<button class="w-8 h-8 rounded-full bg-surface-container-highest hover:bg-secondary-fixed flex items-center justify-center text-primary transition-colors" title="تفاصيل القاعة">
+<span class="material-symbols-outlined text-[18px]">navigation</span>
+</button>
+</div>
+</div>
+<!-- Timeline Class 2: Computer Networks (Classroom Change Alert) -->
+<div class="w-full bg-surface-container-lowest rounded-2xl p-space-md shadow-sm relative overflow-hidden transition-all hover:shadow-md flex flex-col gap-3">
+<div class="absolute top-0 right-0 w-1.5 h-full bg-on-tertiary-container"></div>
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="px-2 py-0.5 rounded-md bg-secondary-fixed text-on-secondary-fixed-variant font-label-sm text-label-sm font-bold tracking-wide">IT204</span>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-on-tertiary-container">sync_alt</span>
+            تم تغيير القاعة
+          </span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant font-label-md text-label-md font-medium bg-surface-container px-2.5 py-1 rounded-full">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span dir="ltr">10:15 - 11:45 AM</span>
+</div>
+</div>
+<div class="flex flex-col">
+<h4 class="font-headline-sm text-headline-sm text-primary tracking-tight">Computer Networks</h4>
+<div class="flex items-center gap-1.5 text-on-surface-variant font-body-sm text-body-sm mt-0.5">
+<span class="material-symbols-outlined text-[17px] text-secondary">person</span>
+<span>د. نبيلة شريف (Dr. Nabila Sherif)</span>
+</div>
+</div>
+<div class="bg-tertiary-fixed/30 p-2.5 rounded-xl flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-tertiary-container text-[20px]">meeting_room</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant line-through">مبنى B - مدرج 3</span>
+<span class="font-label-lg text-label-lg text-on-tertiary-fixed font-bold">القاعة الجديدة: غرفة 302 (Room 302)</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-tertiary-container text-[20px]">info</span>
+</div>
+</div>
+<!-- Timeline Class 3: Networks Practical Lab -->
+<div class="w-full bg-surface-container-lowest rounded-2xl p-space-md shadow-sm relative overflow-hidden transition-all hover:shadow-md flex flex-col gap-3">
+<div class="absolute top-0 right-0 w-1.5 h-full bg-surface-tint"></div>
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="px-2 py-0.5 rounded-md bg-secondary-fixed text-on-secondary-fixed-variant font-label-sm text-label-sm font-bold tracking-wide">IT204L</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed/60 text-secondary font-label-sm text-label-sm font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">laptop_mac</span>
+            إحضار اللابتوب مطلوب
+          </span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant font-label-md text-label-md font-medium bg-surface-container px-2.5 py-1 rounded-full">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span dir="ltr">12:15 - 02:00 PM</span>
+</div>
+</div>
+<div class="flex flex-col">
+<h4 class="font-headline-sm text-headline-sm text-primary tracking-tight">Networks Practical Lab</h4>
+<div class="flex items-center gap-1.5 text-on-surface-variant font-body-sm text-body-sm mt-0.5">
+<span class="material-symbols-outlined text-[17px] text-secondary">badge</span>
+<span>م. تامر ياسين (Eng. Tamer Yassin)</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 bg-surface-container-low/60 -mx-space-md -mb-space-md px-space-md py-2.5 rounded-b-2xl">
+<div class="flex items-center gap-1.5 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[18px] text-secondary">computer</span>
+<span>معمل الحاسبات المركزي - معمل 5</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-semibold">حضور عملي</span>
+</div>
+</div>
+<!-- Timeline Class 4: Technical Writing (Online via Zoom) -->
+<div class="w-full bg-surface-container-lowest rounded-2xl p-space-md shadow-sm relative overflow-hidden transition-all hover:shadow-md flex flex-col gap-3">
+<div class="absolute top-0 right-0 w-1.5 h-full bg-secondary-container"></div>
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="px-2 py-0.5 rounded-md bg-secondary-fixed text-on-secondary-fixed-variant font-label-sm text-label-sm font-bold tracking-wide">HU102</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container/40 text-on-secondary-container font-label-sm text-label-sm font-semibold flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-secondary animate-ping"></span>
+            محاضرة عن بُعد (Online)
+          </span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant font-label-md text-label-md font-medium bg-surface-container px-2.5 py-1 rounded-full">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span dir="ltr">02:30 - 04:00 PM</span>
+</div>
+</div>
+<div class="flex flex-col">
+<h4 class="font-headline-sm text-headline-sm text-primary tracking-tight">Technical Writing &amp; Ethics</h4>
+<div class="flex items-center gap-1.5 text-on-surface-variant font-body-sm text-body-sm mt-0.5">
+<span class="material-symbols-outlined text-[17px] text-secondary">person</span>
+<span>د. هدى منصور (Dr. Hoda Mansour)</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2">
+<div class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span class="w-7 h-7 rounded-lg bg-blue-100 flex items-center justify-center text-blue-700">
+<span class="material-symbols-outlined text-[18px]">videocam</span>
+</span>
+<span>عبر منصة Zoom الجامعية</span>
+</div>
+<button class="px-4 py-2 rounded-full bg-secondary text-on-secondary font-label-md text-label-md font-semibold flex items-center gap-1.5 shadow-sm hover:brightness-110 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[18px]">login</span>
+<span>انضمام للمحاضرة</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Quick Utility Actions Strip -->
+<div class="grid grid-cols-2 gap-3 mt-1">
+<button class="w-full bg-surface-container-lowest hover:bg-surface-container-low p-3.5 rounded-2xl shadow-sm flex items-center justify-center gap-2 text-primary font-label-lg text-label-lg transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined text-secondary text-[22px]">download</span>
+<span>تحميل الجدول PDF</span>
+</button>
+<button class="w-full bg-surface-container-lowest hover:bg-surface-container-low p-3.5 rounded-2xl shadow-sm flex items-center justify-center gap-2 text-primary font-label-lg text-label-lg transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined text-secondary text-[22px]">sync</span>
+<span>مزامنة مع Google</span>
+</button>
+</div>
+<!-- Faculty Office Hours Card -->
+<div class="w-full bg-primary-container text-on-primary rounded-2xl p-space-md shadow-md flex flex-col gap-3 relative overflow-hidden">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-10 h-10 rounded-xl bg-secondary flex items-center justify-center text-on-secondary">
+<span class="material-symbols-outlined text-[22px]">support_agent</span>
+</div>
+<div class="flex flex-col">
+<h4 class="font-title-lg text-title-lg text-white font-bold">الساعات المكتبية للأساتذة</h4>
+<span class="font-body-sm text-body-sm text-on-primary-container">Office Hours Schedule</span>
+</div>
+</div>
+<span class="px-2 py-1 rounded-full bg-surface-tint/30 text-white font-label-sm text-label-sm font-semibold">متاح اليوم</span>
+</div>
+<p class="font-body-sm text-body-sm text-primary-fixed leading-relaxed">
+      د. عمرو خالد متاح للاستفسارات الأكاديمية ومراجعة المشاريع اليوم من الساعة <span class="font-bold text-white">10:00 AM</span> حتى <span class="font-bold text-white">11:30 AM</span> بمكتب 412.
+    </p>
+<div class="flex items-center gap-2 pt-1">
+<button class="flex-1 py-2 rounded-xl bg-surface-container-lowest/15 hover:bg-surface-container-lowest/25 text-white font-label-md text-label-md font-medium flex items-center justify-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[17px]">mail</span>
+<span>إرسال بريد سريع</span>
+</button>
+<button class="flex-1 py-2 rounded-xl bg-secondary hover:brightness-110 text-on-secondary font-label-md text-label-md font-semibold flex items-center justify-center gap-1.5 transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[17px]">calendar_month</span>
+<span>حجز موعد مقابلة</span>
+</button>
+</div>
+</div>
+<!-- Visual Campus Showcase Thumbnail -->
+<div class="w-full bg-surface-container-lowest rounded-2xl p-3 shadow-sm flex items-center gap-3">
+<div class="w-16 h-16 rounded-xl overflow-hidden shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Modern high-tech university campus with architectural glass buildings, clean stone pathways, lush green trees, bright natural sunlight, academic collegiate atmosphere, realistic cinematic photography in deep navy and warm tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD24Ylcf7QXOJP94nzgRLqWaQCD0eu8LgbfdGlKMcgDewLTfe4RRemUN4Euz-ANGCp0suRpWiCyvM-IQYFMdU8VrjKlC_JDVyKdQkODU5ggwhW6Cww0K80hJ3-3TvCbCszrib1FL3STNKwuGf3QgFIVFVnbBTDATfAkM_Xege5B7j2AWlGaEuP3btrHVxK3R9bmvZlQRLJJ0r6MfRzIJxPpZP5qlOieb-w60BunNPzt"/>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<span class="font-label-sm text-label-sm text-secondary font-semibold">دليل الحرم الجامعي</span>
+<h5 class="font-title-lg text-title-lg text-primary truncate">خريطة مباني الكلية التفاعلية</h5>
+<span class="font-body-sm text-body-sm text-on-surface-variant">تعرّف على موقع القاعات والمعامل بسهولة</span>
+</div>
+<button class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-primary shrink-0 hover:bg-secondary-fixed transition-colors">
+<span class="material-symbols-outlined text-[20px]">chevron_left</span>
+</button>
+</div>
+</div>
+<script>
+  function selectDay(element) {
+    const chips = document.querySelectorAll('.day-chip');
+    chips.forEach(chip => {
+      chip.className = 'day-chip flex flex-col items-center justify-center w-14 py-2.5 rounded-2xl bg-surface-container-low text-on-surface-variant hover:bg-surface-container transition-all';
+      const spans = chip.querySelectorAll('span');
+      if (spans.length >= 3) {
+        spans[0].className = 'font-label-sm text-label-sm';
+        spans[1].className = 'font-headline-sm text-headline-sm mt-0.5';
+        spans[2].className = 'text-[10px] text-outline font-medium';
+      }
+    });
+
+    element.className = 'day-chip flex flex-col items-center justify-center w-14 py-2.5 rounded-2xl bg-primary text-on-primary shadow-md transition-all scale-[1.03]';
+    const activeSpans = element.querySelectorAll('span');
+    if (activeSpans.length >= 3) {
+      activeSpans[0].className = 'font-label-sm text-label-sm text-primary-fixed';
+      activeSpans[1].className = 'font-headline-sm text-headline-sm mt-0.5';
+      activeSpans[2].className = 'text-[10px] text-primary-fixed font-medium';
+    }
+  }
+
+  function switchView(mode) {
+    const btnDaily = document.getElementById('btnDaily');
+    const btnWeekly = document.getElementById('btnWeekly');
+
+    if (mode === 'daily') {
+      btnDaily.className = 'px-3.5 py-1.5 rounded-full font-label-md text-label-md transition-all flex items-center gap-1.5 bg-primary text-on-primary shadow-sm font-semibold';
+      btnWeekly.className = 'px-3.5 py-1.5 rounded-full font-label-md text-label-md transition-all flex items-center gap-1.5 text-on-surface-variant hover:text-on-surface font-medium';
+    } else {
+      btnWeekly.className = 'px-3.5 py-1.5 rounded-full font-label-md text-label-md transition-all flex items-center gap-1.5 bg-primary text-on-primary shadow-sm font-semibold';
+      btnDaily.className = 'px-3.5 py-1.5 rounded-full font-label-md text-label-md transition-all flex items-center gap-1.5 text-on-surface-variant hover:text-on-surface font-medium';
+    }
+  }
+</script></main><nav class="fixed bottom-0 w-full z-50 bg-surface/95 backdrop-blur-xl shadow-[0_-2px_12px_rgba(17,45,78,0.06)] pb-safe" data-active-classes="[&amp;_.nav-pill]:bg-secondary-container text-on-secondary-container [&amp;_.nav-pill]:text-on-secondary-container font-semibold"><div class="h-20 px-2 flex items-center justify-around"><a class="flex flex-col items-center justify-center w-16 min-h-[44px] text-on-surface-variant hover:text-on-surface transition-all group" data-path="home" href="#"><div class="nav-pill w-12 h-8 rounded-full flex items-center justify-center transition-colors"><span class="material-symbols-outlined text-[22px]">home</span></div><span class="font-label-sm text-[11px] leading-tight mt-0.5 text-center">الرئيسية</span></a><a aria-current="page" class="flex flex-col items-center justify-center w-16 min-h-[44px] transition-all group [&amp;_.nav-pill]:bg-secondary-container text-on-secondary-container [&amp;_.nav-pill]:text-on-secondary-container font-semibold" data-path="schedule" href="#"><div class="nav-pill w-12 h-8 rounded-full flex items-center justify-center transition-colors"><span class="material-symbols-outlined text-[22px]">calendar_today</span></div><span class="font-label-sm text-[11px] leading-tight mt-0.5 text-center">الجدول</span></a><a class="flex flex-col items-center justify-center w-16 min-h-[44px] text-on-surface-variant hover:text-on-surface transition-all group" data-path="services" href="#"><div class="nav-pill w-12 h-8 rounded-full flex items-center justify-center transition-colors"><span class="material-symbols-outlined text-[22px]">grid_view</span></div><span class="font-label-sm text-[11px] leading-tight mt-0.5 text-center">الخدمات</span></a><a class="flex flex-col items-center justify-center w-16 min-h-[44px] text-on-surface-variant hover:text-on-surface transition-all group" data-path="learning" href="#"><div class="nav-pill w-12 h-8 rounded-full flex items-center justify-center transition-colors"><span class="material-symbols-outlined text-[22px]">local_library</span></div><span class="font-label-sm text-[11px] leading-tight mt-0.5 text-center">التعليم</span></a><a class="flex flex-col items-center justify-center w-16 min-h-[44px] text-on-surface-variant hover:text-on-surface transition-all group" data-path="profile" href="#"><div class="nav-pill w-12 h-8 rounded-full flex items-center justify-center transition-colors"><span class="material-symbols-outlined text-[22px]">badge</span></div><span class="font-label-sm text-[11px] leading-tight mt-0.5 text-center">حسابي</span></a></div><div class="w-full flex justify-center pb-2 pt-0.5"><div class="w-32 h-1 bg-on-surface-variant/30 rounded-full"></div></div></nav></body></html>

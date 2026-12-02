@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "background": "#fbf9f9", "primary": "#001833", "secondary": "#2a609c", "surface-container": "#efeded", "surface-tint": "#476083", "surface": "#fbf9f9", "on-error": "#ffffff", "on-tertiary-container": "#d67f00", "inverse-surface": "#303031", "tertiary-fixed-dim": "#ffb870", "on-primary-fixed": "#001c3a", "on-secondary-fixed-variant": "#004882", "on-error-container": "#93000a", "secondary-fixed": "#d3e3ff", "surface-variant": "#e4e2e2", "on-tertiary": "#ffffff", "outline-variant": "#c4c6cf", "on-surface-variant": "#43474e", "primary-fixed": "#d4e3ff", "surface-container-low": "#f5f3f3", "on-background": "#1b1c1c", "on-tertiary-fixed-variant": "#693c00", "tertiary": "#271300", "on-primary-container": "#7c95bc", "inverse-primary": "#afc8f1", "on-primary-fixed-variant": "#2f486a", "secondary-fixed-dim": "#a3c9ff", "primary-fixed-dim": "#afc8f1", "surface-bright": "#fbf9f9", "tertiary-container": "#442500", "on-tertiary-fixed": "#2c1600", "surface-container-lowest": "#ffffff", "error-container": "#ffdad6", "on-secondary-container": "#064a85", "on-secondary-fixed": "#001c39", "inverse-on-surface": "#f2f0f0", "on-surface": "#1b1c1c", "surface-container-high": "#e9e8e8", "secondary-container": "#8bbbfd", "on-primary": "#ffffff", "on-secondary": "#ffffff", "primary-container": "#112d4e", "surface-dim": "#dbdada", "surface-container-highest": "#e4e2e2", "outline": "#74777f", "tertiary-fixed": "#ffdcbe", "error": "#ba1a1a" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-xs": "0.25rem", "space-sm": "0.5rem", "gutter-tablet": "1.5rem", "space-lg": "1.5rem", "space-md": "1rem", "margin": "1rem", "margin-tablet": "2rem", "space-xl": "2rem", "gutter": "1rem" }, "fontFamily": { "headline-sm": ["Inter"], "title-lg": ["Inter"], "body-lg": ["Inter"], "label-md": ["Inter"], "label-lg": ["Inter"], "body-sm": ["Inter"], "headline-lg": ["Inter"], "body-md": ["Inter"], "headline-md": ["Inter"], "headline-lg-mobile": ["Inter"], "display-lg": ["Inter"], "label-sm": ["Inter"] }, "fontSize": { "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }], "title-lg": ["16px", { "lineHeight": "24px", "fontWeight": "600" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }], "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }], "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }], "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "headline-md": ["22px", { "lineHeight": "28px", "fontWeight": "600" }], "headline-lg-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }] } } } }</script><style>@layer base{html,body{width:100%;margin:0;padding:0;background-color:#fbf9f9;color:#1b1c1c;}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}}::-webkit-scrollbar{display:none;}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased selection:bg-secondary-container selection:text-on-secondary-container"><header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="w-full h-6 px-margin flex items-center justify-between text-on-surface-variant"><span class="font-label-sm text-label-sm font-semibold tracking-tight">9:41</span><div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[15px]">signal_cellular_alt</span><span class="material-symbols-outlined text-[15px]">wifi</span><span class="material-symbols-outlined text-[17px]">battery_full</span></div></div><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="w-10 h-10 rounded-xl bg-primary-container flex items-center justify-center relative overflow-hidden shadow-[0_2px_8px_rgba(17,45,78,0.08)]"><span class="material-symbols-outlined text-secondary-container text-[22px]">school</span><span class="material-symbols-outlined text-on-tertiary-container text-[14px] absolute bottom-1 right-1">menu_book</span></div><div class="flex flex-col justify-center text-left"><div class="flex items-center gap-1.5"><span class="font-headline-sm text-headline-sm text-primary tracking-tight">UniMate</span><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span></div><span class="font-label-sm text-label-sm text-on-surface-variant line-clamp-1">Services</span></div></div><div class="flex items-center gap-space-xs"><button aria-label="Notifications" class="w-11 h-11 rounded-full flex items-center justify-center text-on-surface hover:bg-surface-container relative transition-colors"><span class="material-symbols-outlined text-[24px]">notifications</span><span class="absolute top-2 right-2 w-4 h-4 rounded-full bg-error text-on-error font-label-sm text-[10px] flex items-center justify-center font-bold">3</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ml-1 shadow-[0_2px_6px_rgba(0,24,51,0.15)]"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full pt-[88px] pb-[104px] bg-surface min-h-screen"><div class="flex flex-col w-full px-margin pb-6 gap-space-md">
+<!-- Interactive Search Bar -->
+<div class="relative w-full shadow-[0_2px_12px_rgba(17,45,78,0.06)] rounded-full">
+<div class="flex items-center w-full h-14 bg-surface-container-lowest rounded-full px-space-md gap-3">
+<span class="material-symbols-outlined text-secondary text-[24px]">search</span>
+<input class="w-full bg-transparent text-on-surface font-body-md text-body-md placeholder:text-outline focus:outline-none" id="service-search" placeholder="Search university services, grades, forms..." type="search"/>
+<button aria-label="Clear search" class="hidden w-7 h-7 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant transition-transform active:scale-95" id="clear-search">
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+</div>
+</div>
+<!-- Category Filter Chips -->
+<div class="w-full -mx-margin px-margin overflow-x-auto no-scrollbar py-0.5">
+<div class="flex items-center gap-2 min-w-max" id="category-chips">
+<button class="chip-filter h-9 px-4 rounded-full bg-primary-container text-on-primary font-label-md text-label-md flex items-center gap-1.5 shadow-[0_2px_6px_rgba(17,45,78,0.15)] transition-all" data-cat="all">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">apps</span>
+<span>All (21)</span>
+</button>
+<button class="chip-filter h-9 px-4 rounded-full bg-surface-container-high text-on-surface font-label-md text-label-md flex items-center gap-1.5 transition-all" data-cat="academic">
+<span>أكاديمي • Academic</span>
+</button>
+<button class="chip-filter h-9 px-4 rounded-full bg-surface-container-high text-on-surface font-label-md text-label-md flex items-center gap-1.5 transition-all" data-cat="exams">
+<span>الامتحانات • Exams</span>
+</button>
+<button class="chip-filter h-9 px-4 rounded-full bg-surface-container-high text-on-surface font-label-md text-label-md flex items-center gap-1.5 transition-all" data-cat="affairs">
+<span>شؤون الطلاب • Affairs</span>
+</button>
+<button class="chip-filter h-9 px-4 rounded-full bg-surface-container-high text-on-surface font-label-md text-label-md flex items-center gap-1.5 transition-all" data-cat="comm">
+<span>التواصل • Community</span>
+</button>
+</div>
+</div>
+<!-- Quick Status Banner: Term 2 Hub Status -->
+<div class="w-full bg-secondary-fixed/50 rounded-xl p-3.5 flex items-center justify-between shadow-[0_1px_4px_rgba(17,45,78,0.04)]">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-lowest flex items-center justify-center text-secondary shadow-[0_1px_4px_rgba(17,45,78,0.08)]">
+<span class="material-symbols-outlined text-[22px]">auto_stories</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-primary font-bold">Fall Semester 2024/25</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">B.Sc. Information Technology • Year 3</span>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-lowest font-label-sm text-label-sm text-secondary font-semibold">Active</span>
+</div>
+<!-- SECTION 1: Academic & Study (6 Services) -->
+<section class="flex flex-col gap-space-sm section-block" data-section="academic">
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-4 rounded-full bg-secondary"></span>
+<h2 class="font-title-lg text-title-lg text-primary">Academic &amp; Study</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">(المواد والمحاضرات)</span>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant">6 Tools</span>
+</div>
+<div class="grid grid-cols-1 gap-2.5">
+<!-- 1. Study Materials -->
+<a class="service-card flex items-center justify-between p-3.5 bg-surface-container-lowest rounded-xl shadow-[0_2px_8px_rgba(17,45,78,0.04)] hover:shadow-[0_4px_12px_rgba(17,45,78,0.08)] transition-all group" data-keywords="materials study كتب مقررات مواد" href="#">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-11 h-11 rounded-lg bg-primary-fixed/60 flex items-center justify-center text-primary transition-transform group-hover:scale-105">
+<span class="material-symbols-outlined text-[24px]">folder_special</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-lg text-label-lg text-primary font-bold">Study Materials</span>
+<span class="font-label-sm text-label-sm text-secondary">المواد الدراسية</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Syllabus, slides, reference e-books and course outlines</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px] ml-2 shrink-0 group-hover:text-primary transition-colors">arrow_forward</span>
+</a>
+<!-- 2. Lectures & Sections -->
+<a class="service-card flex items-center justify-between p-3.5 bg-surface-container-lowest rounded-xl shadow-[0_2px_8px_rgba(17,45,78,0.04)] hover:shadow-[0_4px_12px_rgba(17,45,78,0.08)] transition-all group" data-keywords="lectures sections محاضرات سكاشن فيديو recordings" href="#">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-11 h-11 rounded-lg bg-secondary-fixed/50 flex items-center justify-center text-secondary transition-transform group-hover:scale-105">
+<span class="material-symbols-outlined text-[24px]">ondemand_video</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-lg text-label-lg text-primary font-bold">Lectures &amp; Sections</span>
+<span class="font-label-sm text-label-sm text-secondary">المحاضرات</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Live stream links, auditorium maps &amp; recorded clips</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px] ml-2 shrink-0 group-hover:text-primary transition-colors">arrow_forward</span>
+</a>
+<!-- 3. Exercises & Sheets -->
+<a class="service-card flex items-center justify-between p-3.5 bg-surface-container-lowest rounded-xl shadow-[0_2px_8px_rgba(17,45,78,0.04)] hover:shadow-[0_4px_12px_rgba(17,45,78,0.08)] transition-all group" data-keywords="exercises sheets تمارين شيتات واجب lab" href="#">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-11 h-11 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface transition-transform group-hover:scale-105">
+<span class="material-symbols-outlined text-[24px]">assignment_turned_in</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-lg text-label-lg text-primary font-bold">Exercises &amp; Sheets</span>
+<span class="font-label-sm text-label-sm text-secondary">التمارين</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Download weekly problem sheets and practical questions</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px] ml-2 shrink-0 group-hover:text-primary transition-colors">arrow_forward</span>
+</a>
+<!-- 4. Course Requirements -->
+<a class="service-card flex items-center justify-between p-3.5 bg-surface-container-lowest rounded-xl shadow-[0_2px_8px_rgba(17,45,78,0.04)] hover:shadow-[0_4px_12px_rgba(17,45,78,0.08)] transition-all group" data-keywords="prerequisites requirements شروط متطلبات المقررات credit" href="#">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-11 h-11 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface transition-transform group-hover:scale-105">
+<span class="material-symbols-outlined text-[24px]">fact_check</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-lg text-label-lg text-primary font-bold">Course Requirements</span>
+<span class="font-label-sm text-label-sm text-secondary">متطلبات المقررات</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Prerequisites, grading schemas and credit distribution</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px] ml-2 shrink-0 group-hover:text-primary transition-colors">arrow_forward</span>
+</a>
+<!-- 5. Weekly Schedule -->
+<a class="service-card flex items-center justify-between p-3.5 bg-surface-container-lowest rounded-xl shadow-[0_2px_8px_rgba(17,45,78,0.04)] hover:shadow-[0_4px_12px_rgba(17,45,78,0.08)] transition-all group" data-keywords="weekly schedule جدول اسبوعي classes time" href="#">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-11 h-11 rounded-lg bg-primary-fixed/60 flex items-center justify-center text-primary transition-transform group-hover:scale-105">
+<span class="material-symbols-outlined text-[24px]">calendar_view_week</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-lg text-label-lg text-primary font-bold">Weekly Schedule</span>
+<span class="font-label-sm text-label-sm text-secondary">جدولي الأسبوعي</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Synchronized daily slots, room codes and professor names</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px] ml-2 shrink-0 group-hover:text-primary transition-colors">arrow_forward</span>
+</a>
+<!-- 6. Timetables -->
+<a class="service-card flex items-center justify-between p-3.5 bg-surface-container-lowest rounded-xl shadow-[0_2px_8px_rgba(17,45,78,0.04)] hover:shadow-[0_4px_12px_rgba(17,45,78,0.08)] transition-all group" data-keywords="timetables pdf الجداول العامة faculty calendar" href="#">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-11 h-11 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface transition-transform group-hover:scale-105">
+<span class="material-symbols-outlined text-[24px]">table_chart</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-lg text-label-lg text-primary font-bold">Timetables</span>
+<span class="font-label-sm text-label-sm text-secondary">الجداول</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Official faculty-wide general semester PDF schedules</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px] ml-2 shrink-0 group-hover:text-primary transition-colors">arrow_forward</span>
+</a>
+</div>
+</section>
+<!-- SECTION 2: Exams & Results (4 Services) -->
+<section class="flex flex-col gap-space-sm pt-2 section-block" data-section="exams">
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-4 rounded-full bg-on-tertiary-container"></span>
+<h2 class="font-title-lg text-title-lg text-primary">Exams &amp; Results</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">(الامتحانات والنتائج)</span>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant">4 Tools</span>
+</div>
+<div class="grid grid-cols-1 gap-2.5">
+<!-- 7. Midterm Grades -->
+<a class="service-card flex items-center justify-between p-3.5 bg-surface-container-lowest rounded-xl shadow-[0_2px_8px_rgba(17,45,78,0.04)] hover:shadow-[0_4px_12px_rgba(17,45,78,0.08)] transition-all group" data-keywords="midterm grades درجات الميد تيرم نتائج marks" href="#">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-11 h-11 rounded-lg bg-tertiary-fixed flex items-center justify-center text-on-tertiary-container transition-transform group-hover:scale-105">
+<span class="material-symbols-outlined text-[24px]">grade</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-label-lg text-label-lg text-primary font-bold">Midterm Grades</span>
+<span class="font-label-sm text-label-sm text-secondary">درجات الميد تيرم</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-[10px] font-bold">Updated</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Official scores published by IT department registrar</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px] ml-2 shrink-0 group-hover:text-primary transition-colors">arrow_forward</span>
+</a>
+<!-- 8. Electronic Exams -->
+<a class="service-card flex items-center justify-between p-3.5 bg-surface-container-lowest rounded-xl shadow-[0_2px_8px_rgba(17,45,78,0.04)] hover:shadow-[0_4px_12px_rgba(17,45,78,0.08)] transition-all group" data-keywords="electronic exams امتحانات الكترونية quiz online test" href="#">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-11 h-11 rounded-lg bg-error-container flex items-center justify-center text-on-error-container transition-transform group-hover:scale-105">
+<span class="material-symbols-outlined text-[24px]">devices</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-label-lg text-label-lg text-primary font-bold">Electronic Exams</span>
+<span class="font-label-sm text-label-sm text-secondary">الامتحانات الإلكترونية</span>
+<span class="px-2 py-0.5 rounded-full bg-error text-on-error font-label-sm text-[10px] font-bold">1 Upcoming</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Cisco Lab 4: Networks Quiz scheduled on Sunday 10:00 AM</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px] ml-2 shrink-0 group-hover:text-primary transition-colors">arrow_forward</span>
+</a>
+<!-- 9. Make-up Exams Schedule -->
+<a class="service-card flex items-center justify-between p-3.5 bg-surface-container-lowest rounded-xl shadow-[0_2px_8px_rgba(17,45,78,0.04)] hover:shadow-[0_4px_12px_rgba(17,45,78,0.08)] transition-all group" data-keywords="makeup make-up exams جدول التخلفات دور ثان اعادة" href="#">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-11 h-11 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface transition-transform group-hover:scale-105">
+<span class="material-symbols-outlined text-[24px]">history_edu</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-lg text-label-lg text-primary font-bold">Make-up Exams Schedule</span>
+<span class="font-label-sm text-label-sm text-secondary">جدول التخلفات</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Dates, eligible IDs and seating halls for retake tests</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px] ml-2 shrink-0 group-hover:text-primary transition-colors">arrow_forward</span>
+</a>
+<!-- 10. Attendance System -->
+<a class="service-card flex items-center justify-between p-3.5 bg-surface-container-lowest rounded-xl shadow-[0_2px_8px_rgba(17,45,78,0.04)] hover:shadow-[0_4px_12px_rgba(17,45,78,0.08)] transition-all group" data-keywords="attendance system نظام الغياب حضور حرمان warning" href="#">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-11 h-11 rounded-lg bg-secondary-fixed/50 flex items-center justify-center text-secondary transition-transform group-hover:scale-105">
+<span class="material-symbols-outlined text-[24px]">co_present</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-label-lg text-label-lg text-primary font-bold">Attendance System</span>
+<span class="font-label-sm text-label-sm text-secondary">نظام الغياب</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-[10px] font-bold">94% Safe</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">QR check-in logs and deprivation risk indicators</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px] ml-2 shrink-0 group-hover:text-primary transition-colors">arrow_forward</span>
+</a>
+</div>
+</section>
+<!-- SECTION 3: Administrative & Fees (3 Services) -->
+<section class="flex flex-col gap-space-sm pt-2 section-block" data-section="affairs">
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-4 rounded-full bg-primary"></span>
+<h2 class="font-title-lg text-title-lg text-primary">Administrative &amp; Fees</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">(شؤون الطلاب والمصروفات)</span>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant">3 Tools</span>
+</div>
+<div class="grid grid-cols-1 gap-2.5">
+<!-- 11. Basic Information & Profile -->
+<a class="service-card flex items-center justify-between p-3.5 bg-surface-container-lowest rounded-xl shadow-[0_2px_8px_rgba(17,45,78,0.04)] hover:shadow-[0_4px_12px_rgba(17,45,78,0.08)] transition-all group" data-keywords="profile information البيانات الاساسية طالب بيانات id" href="#">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-11 h-11 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface transition-transform group-hover:scale-105">
+<span class="material-symbols-outlined text-[24px]">badge</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-lg text-label-lg text-primary font-bold">Basic Information &amp; Profile</span>
+<span class="font-label-sm text-label-sm text-secondary">البيانات الأساسية</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">National ID, registration number, address &amp; military service</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px] ml-2 shrink-0 group-hover:text-primary transition-colors">arrow_forward</span>
+</a>
+<!-- 12. Application & Fee Payment Dates -->
+<a class="service-card flex items-center justify-between p-3.5 bg-surface-container-lowest rounded-xl shadow-[0_2px_8px_rgba(17,45,78,0.04)] hover:shadow-[0_4px_12px_rgba(17,45,78,0.08)] transition-all group" data-keywords="fees payment مصاريف سداد رسوم تقديم tuition invoice" href="#">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-11 h-11 rounded-lg bg-secondary-fixed/60 flex items-center justify-center text-primary transition-transform group-hover:scale-105">
+<span class="material-symbols-outlined text-[24px]">payments</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-label-lg text-label-lg text-primary font-bold">Fee Payment &amp; Dates</span>
+<span class="font-label-sm text-label-sm text-secondary">سداد الرسوم</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-[10px] font-medium">Installment 2 Due</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">E-pay via Fawry, Visa, and official deadline calendars</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px] ml-2 shrink-0 group-hover:text-primary transition-colors">arrow_forward</span>
+</a>
+<!-- 13. Change Password & Security -->
+<a class="service-card flex items-center justify-between p-3.5 bg-surface-container-lowest rounded-xl shadow-[0_2px_8px_rgba(17,45,78,0.04)] hover:shadow-[0_4px_12px_rgba(17,45,78,0.08)] transition-all group" data-keywords="password security تغيير كلمة المرور امان حساب login" href="#">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-11 h-11 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface transition-transform group-hover:scale-105">
+<span class="material-symbols-outlined text-[24px]">lock_reset</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-lg text-label-lg text-primary font-bold">Change Password &amp; Security</span>
+<span class="font-label-sm text-label-sm text-secondary">تغيير كلمة المرور</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Multi-factor auth, portal password and connected devices</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px] ml-2 shrink-0 group-hover:text-primary transition-colors">arrow_forward</span>
+</a>
+</div>
+</section>
+<!-- SECTION 4: Community, Activities & Contact (8 Services) -->
+<section class="flex flex-col gap-space-sm pt-2 section-block" data-section="comm">
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-4 rounded-full bg-secondary"></span>
+<h2 class="font-title-lg text-title-lg text-primary">Community &amp; University Life</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">(التواصل والأنشطة)</span>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant">8 Tools</span>
+</div>
+<div class="grid grid-cols-1 gap-2.5">
+<!-- 14. System Mail -->
+<a class="service-card flex items-center justify-between p-3.5 bg-surface-container-lowest rounded-xl shadow-[0_2px_8px_rgba(17,45,78,0.04)] hover:shadow-[0_4px_12px_rgba(17,45,78,0.08)] transition-all group" data-keywords="mail email بريد النظام رسائل inbox messages" href="#">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-11 h-11 rounded-lg bg-secondary-fixed/60 flex items-center justify-center text-secondary transition-transform group-hover:scale-105">
+<span class="material-symbols-outlined text-[24px]">mark_email_unread</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-label-lg text-label-lg text-primary font-bold">System Mail</span>
+<span class="font-label-sm text-label-sm text-secondary">بريد النظام</span>
+<span class="px-2 py-0.5 rounded-full bg-error text-on-error font-label-sm text-[10px] font-bold">2 Unread</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Institutional student inbox for dean announcements</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px] ml-2 shrink-0 group-hover:text-primary transition-colors">arrow_forward</span>
+</a>
+<!-- 15. Student Activities -->
+<a class="service-card flex items-center justify-between p-3.5 bg-surface-container-lowest rounded-xl shadow-[0_2px_8px_rgba(17,45,78,0.04)] hover:shadow-[0_4px_12px_rgba(17,45,78,0.08)] transition-all group" data-keywords="activities الانشطة الطلابية clubs sports union" href="#">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-11 h-11 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface transition-transform group-hover:scale-105">
+<span class="material-symbols-outlined text-[24px]">sports_soccer</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-lg text-label-lg text-primary font-bold">Student Activities</span>
+<span class="font-label-sm text-label-sm text-secondary">الأنشطة الطلابية</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Clubs, athletics, cultural competitions &amp; student union</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px] ml-2 shrink-0 group-hover:text-primary transition-colors">arrow_forward</span>
+</a>
+<!-- 16. University News -->
+<a class="service-card flex items-center justify-between p-3.5 bg-surface-container-lowest rounded-xl shadow-[0_2px_8px_rgba(17,45,78,0.04)] hover:shadow-[0_4px_12px_rgba(17,45,78,0.08)] transition-all group" data-keywords="news اخبار الكلية اعلانات updates press" href="#">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-11 h-11 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface transition-transform group-hover:scale-105">
+<span class="material-symbols-outlined text-[24px]">newspaper</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-lg text-label-lg text-primary font-bold">University News</span>
+<span class="font-label-sm text-label-sm text-secondary">الأخبار</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Official council decisions, holidays &amp; events timeline</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px] ml-2 shrink-0 group-hover:text-primary transition-colors">arrow_forward</span>
+</a>
+<!-- 17. Assignments & Submissions -->
+<a class="service-card flex items-center justify-between p-3.5 bg-surface-container-lowest rounded-xl shadow-[0_2px_8px_rgba(17,45,78,0.04)] hover:shadow-[0_4px_12px_rgba(17,45,78,0.08)] transition-all group" data-keywords="assignments تسليم المهام الواجبات upload projects" href="#">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-11 h-11 rounded-lg bg-primary-fixed/60 flex items-center justify-center text-primary transition-transform group-hover:scale-105">
+<span class="material-symbols-outlined text-[24px]">cloud_upload</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-lg text-label-lg text-primary font-bold">Assignments &amp; Submissions</span>
+<span class="font-label-sm text-label-sm text-secondary">المهام</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Submit project code, essays, and monitor grading deadlines</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px] ml-2 shrink-0 group-hover:text-primary transition-colors">arrow_forward</span>
+</a>
+<!-- 18. Official College Website -->
+<a class="service-card flex items-center justify-between p-3.5 bg-surface-container-lowest rounded-xl shadow-[0_2px_8px_rgba(17,45,78,0.04)] hover:shadow-[0_4px_12px_rgba(17,45,78,0.08)] transition-all group" data-keywords="official website موقع الكلية portal link" href="#" rel="noopener" target="_blank">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-11 h-11 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface transition-transform group-hover:scale-105">
+<span class="material-symbols-outlined text-[24px]">language</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-lg text-label-lg text-primary font-bold">Official College Website</span>
+<span class="font-label-sm text-label-sm text-secondary">موقع الكلية</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Main university web portal and faculty directory</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px] ml-2 shrink-0 group-hover:text-primary transition-colors">open_in_new</span>
+</a>
+<!-- 19. Official Facebook Group -->
+<a class="service-card flex items-center justify-between p-3.5 bg-surface-container-lowest rounded-xl shadow-[0_2px_8px_rgba(17,45,78,0.04)] hover:shadow-[0_4px_12px_rgba(17,45,78,0.08)] transition-all group" data-keywords="facebook group جروب الكلية فيسبوك social media" href="#" rel="noopener" target="_blank">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-11 h-11 rounded-lg bg-secondary-fixed/50 flex items-center justify-center text-secondary transition-transform group-hover:scale-105">
+<span class="material-symbols-outlined text-[24px]">groups</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-lg text-label-lg text-primary font-bold">Official Facebook Group</span>
+<span class="font-label-sm text-label-sm text-secondary">جروب الكلية</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Peer discussions, student union updates &amp; community aid</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px] ml-2 shrink-0 group-hover:text-primary transition-colors">open_in_new</span>
+</a>
+<!-- 20. University Support & Contact -->
+<a class="service-card flex items-center justify-between p-3.5 bg-surface-container-lowest rounded-xl shadow-[0_2px_8px_rgba(17,45,78,0.04)] hover:shadow-[0_4px_12px_rgba(17,45,78,0.08)] transition-all group" data-keywords="support contact الدعم الفني تواصل help it desk" href="#">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-11 h-11 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface transition-transform group-hover:scale-105">
+<span class="material-symbols-outlined text-[24px]">support_agent</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-lg text-label-lg text-primary font-bold">University Support &amp; Contact</span>
+<span class="font-label-sm text-label-sm text-secondary">الدعم والتواصل</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">IT Helpdesk, ticket submission and department hotlines</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px] ml-2 shrink-0 group-hover:text-primary transition-colors">arrow_forward</span>
+</a>
+<!-- 21. Logout -->
+<button class="service-card w-full flex items-center justify-between p-3.5 bg-error-container/30 hover:bg-error-container/60 rounded-xl transition-all group text-left" data-keywords="logout sign out خروج تسجيل الخروج exit" type="button">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-11 h-11 rounded-lg bg-error-container flex items-center justify-center text-error transition-transform group-hover:scale-105">
+<span class="material-symbols-outlined text-[24px]">logout</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-lg text-label-lg text-error font-bold">Logout</span>
+<span class="font-label-sm text-label-sm text-error/80">تسجيل الخروج</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Securely terminate UniMate active student session</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-error text-[20px] ml-2 shrink-0">power_settings_new</span>
+</button>
+</div>
+</section>
+<!-- Empty Search Feedback State -->
+<div class="hidden flex-col items-center justify-center py-12 px-4 text-center" id="no-results">
+<div class="w-16 h-16 rounded-full bg-surface-container-high flex items-center justify-center text-outline mb-3">
+<span class="material-symbols-outlined text-[32px]">manage_search</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-primary">No university service found</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-xs mt-1">
+      Try searching by code, Arabic keyword (e.g. "درجات"), or English term (e.g. "Exams").
+    </p>
+</div>
+</div>
+<script>
+  (function initUniMateHub() {
+    const searchInput = document.getElementById('service-search');
+    const clearBtn = document.getElementById('clear-search');
+    const cards = Array.from(document.querySelectorAll('.service-card'));
+    const sections = Array.from(document.querySelectorAll('.section-block'));
+    const chips = Array.from(document.querySelectorAll('.chip-filter'));
+    const noResults = document.getElementById('no-results');
+
+    let currentFilter = 'all';
+
+    function filterServices() {
+      const query = (searchInput.value || '').trim().toLowerCase();
+      
+      if (query.length > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+
+      let visibleCount = 0;
+
+      sections.forEach(sec => {
+        const secCat = sec.getAttribute('data-section');
+        const matchesCategory = (currentFilter === 'all' || currentFilter === secCat);
+
+        if (!matchesCategory && query.length === 0) {
+          sec.classList.add('hidden');
+          return;
+        }
+
+        let sectionMatches = 0;
+        const secCards = sec.querySelectorAll('.service-card');
+        
+        secCards.forEach(card => {
+          const cardText = (card.textContent + ' ' + (card.getAttribute('data-keywords') || '')).toLowerCase();
+          const matchesQuery = !query || cardText.includes(query);
+          const shouldShow = (currentFilter === 'all' || currentFilter === secCat) && matchesQuery;
+
+          if (shouldShow) {
+            card.classList.remove('hidden');
+            sectionMatches++;
+            visibleCount++;
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+
+        if (sectionMatches > 0) {
+          sec.classList.remove('hidden');
+        } else {
+          sec.classList.add('hidden');
+        }
+      });
+
+      if (visibleCount === 0) {
+        noResults.classList.remove('hidden');
+        noResults.classList.add('flex');
+      } else {
+        noResults.classList.add('hidden');
+        noResults.classList.remove('flex');
+      }
+    }
+
+    // Category button click handling
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        chips.forEach(c => {
+          c.classList.remove('bg-primary-container', 'text-on-primary', 'shadow-[0_2px_6px_rgba(17,45,78,0.15)]');
+          c.classList.add('bg-surface-container-high', 'text-on-surface');
+        });
+        chip.classList.add('bg-primary-container', 'text-on-primary', 'shadow-[0_2px_6px_rgba(17,45,78,0.15)]');
+        chip.classList.remove('bg-surface-container-high', 'text-on-surface');
+        
+        currentFilter = chip.getAttribute('data-cat');
+        filterServices();
+      });
+    });
+
+    // Search events
+    searchInput.addEventListener('input', filterServices);
+    clearBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      searchInput.focus();
+      filterServices();
+    });
+  })();
+</script></main><nav class="fixed bottom-0 w-full z-50 bg-surface/95 backdrop-blur-xl shadow-[0_-2px_12px_rgba(17,45,78,0.06)] pb-safe" data-active-classes="[&amp;_.nav-pill]:bg-secondary-container text-on-secondary-container [&amp;_.nav-pill]:text-on-secondary-container font-semibold"><div class="h-20 px-2 flex items-center justify-around"><a class="flex flex-col items-center justify-center w-16 min-h-[44px] text-on-surface-variant hover:text-on-surface transition-all group" data-path="home" href="#"><div class="nav-pill w-12 h-8 rounded-full flex items-center justify-center transition-colors"><span class="material-symbols-outlined text-[22px]">home</span></div><span class="font-label-sm text-[11px] leading-tight mt-0.5 text-center">الرئيسية</span></a><a class="flex flex-col items-center justify-center w-16 min-h-[44px] text-on-surface-variant hover:text-on-surface transition-all group" data-path="schedule" href="#"><div class="nav-pill w-12 h-8 rounded-full flex items-center justify-center transition-colors"><span class="material-symbols-outlined text-[22px]">calendar_today</span></div><span class="font-label-sm text-[11px] leading-tight mt-0.5 text-center">الجدول</span></a><a aria-current="page" class="flex flex-col items-center justify-center w-16 min-h-[44px] transition-all group [&amp;_.nav-pill]:bg-secondary-container text-on-secondary-container [&amp;_.nav-pill]:text-on-secondary-container font-semibold" data-path="services" href="#"><div class="nav-pill w-12 h-8 rounded-full flex items-center justify-center transition-colors"><span class="material-symbols-outlined text-[22px]">grid_view</span></div><span class="font-label-sm text-[11px] leading-tight mt-0.5 text-center">الخدمات</span></a><a class="flex flex-col items-center justify-center w-16 min-h-[44px] text-on-surface-variant hover:text-on-surface transition-all group" data-path="learning" href="#"><div class="nav-pill w-12 h-8 rounded-full flex items-center justify-center transition-colors"><span class="material-symbols-outlined text-[22px]">local_library</span></div><span class="font-label-sm text-[11px] leading-tight mt-0.5 text-center">التعليم</span></a><a class="flex flex-col items-center justify-center w-16 min-h-[44px] text-on-surface-variant hover:text-on-surface transition-all group" data-path="profile" href="#"><div class="nav-pill w-12 h-8 rounded-full flex items-center justify-center transition-colors"><span class="material-symbols-outlined text-[22px]">badge</span></div><span class="font-label-sm text-[11px] leading-tight mt-0.5 text-center">حسابي</span></a></div><div class="w-full flex justify-center pb-2 pt-0.5"><div class="w-32 h-1 bg-on-surface-variant/30 rounded-full"></div></div></nav></body></html>
