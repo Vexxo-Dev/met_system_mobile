@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/roomRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/academic_canvas">
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/roomScroll"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:fillViewport="false"
+        app:layout_constraintBottom_toTopOf="@id/callControls"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:id="@+id/roomHeader"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/academic_navy"
+                android:orientation="vertical"
+                android:paddingHorizontal="16dp"
+                android:paddingTop="12dp"
+                android:paddingBottom="14dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/liveStatus"
+                        android:layout_width="wrap_content"
+                        android:layout_height="34dp"
+                        android:background="@drawable/bg_dashboard_icon_amber"
+                        android:gravity="center"
+                        android:paddingHorizontal="12dp"
+                        android:text="@string/live_lecture_live_time"
+                        android:textColor="@color/academic_navy"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/networkStatus"
+                        android:layout_width="wrap_content"
+                        android:layout_height="34dp"
+                        android:layout_marginStart="8dp"
+                        android:background="@drawable/bg_dashboard_muted"
+                        android:gravity="center"
+                        android:paddingHorizontal="12dp"
+                        android:text="@string/live_lecture_hd"
+                        android:textColor="@color/academic_blue"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <View android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/buttonLeave"
+                        android:layout_width="wrap_content"
+                        android:layout_height="40dp"
+                        android:text="@string/live_lecture_leave"
+                        android:textAllCaps="false"
+                        android:textColor="@color/white"
+                        android:textSize="12sp"
+                        app:backgroundTint="@color/met_error"
+                        app:cornerRadius="20dp"
+                        android:insetBottom="0dp"
+                        android:insetTop="0dp" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/live_lecture_course"
+                    android:textColor="@color/white"
+                    android:textSize="19sp"
+                    android:textStyle="bold"
+                    android:maxLines="1"
+                    android:ellipsize="end" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/live_lecture_professor"
+                        android:textColor="@color/academic_blue_light"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/participantCount"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_dashboard_muted"
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="6dp"
+                        android:text="@string/live_lecture_enrolled"
+                        android:textColor="@color/white"
+                        android:textSize="12sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="248dp"
+                android:background="@color/academic_navy">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@color/academic_navy"
+                    android:gravity="center_vertical"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="18dp"
+                    android:paddingTop="38dp"
+                    android:paddingBottom="86dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/live_lecture_shared_file" android:textColor="@color/academic_blue_light" android:textSize="11sp" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:fontFamily="monospace" android:text="@string/live_lecture_code" android:textColor="@color/white" android:textSize="12sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="top|start"
+                    android:layout_margin="10dp"
+                    android:background="@drawable/bg_dashboard_muted"
+                    android:paddingHorizontal="9dp"
+                    android:paddingVertical="6dp"
+                    android:text="@string/live_lecture_sharing"
+                    android:textColor="@color/white"
+                    android:textSize="10sp" />
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/speakerPip"
+                    android:layout_width="78dp"
+                    android:layout_height="96dp"
+                    android:layout_gravity="top|end"
+                    android:layout_margin="10dp"
+                    app:cardBackgroundColor="@color/academic_blue"
+                    app:cardCornerRadius="14dp"
+                    app:cardElevation="4dp">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:orientation="vertical" android:padding="6dp">
+                        <ImageView android:layout_width="42dp" android:layout_height="42dp" android:contentDescription="@string/live_lecture_speaker" android:src="@drawable/ic_doctor" app:tint="@color/white" />
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:gravity="center" android:text="@string/live_lecture_speaker" android:textColor="@color/white" android:textSize="10sp" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/pollCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom"
+                    android:layout_marginHorizontal="12dp"
+                    android:layout_marginBottom="-54dp"
+                    app:cardBackgroundColor="@color/white"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="4dp">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="14dp">
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+                            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/live_lecture_poll" android:textColor="@color/academic_blue" android:textSize="13sp" android:textStyle="bold" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/bg_dashboard_muted" android:paddingHorizontal="9dp" android:paddingVertical="5dp" android:text="@string/live_lecture_poll_time" android:textColor="@color/academic_navy" android:textSize="11sp" />
+                        </LinearLayout>
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="9dp" android:text="@string/live_lecture_poll_question" android:textColor="@color/academic_navy" android:textSize="17sp" android:textStyle="bold" />
+                        <com.google.android.material.button.MaterialButton android:id="@+id/pollAnswerA" style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="match_parent" android:layout_height="36dp" android:layout_marginTop="8dp" android:gravity="start|center_vertical" android:insetBottom="0dp" android:insetTop="0dp" android:text="@string/live_lecture_poll_a" android:textAllCaps="false" android:textColor="@color/academic_navy" android:textSize="12sp" app:cornerRadius="10dp" app:strokeColor="@color/academic_tonal" />
+                        <com.google.android.material.button.MaterialButton android:id="@+id/pollAnswerB" android:layout_width="match_parent" android:layout_height="36dp" android:layout_marginTop="5dp" android:gravity="start|center_vertical" android:insetBottom="0dp" android:insetTop="0dp" android:text="@string/live_lecture_poll_b" android:textAllCaps="false" android:textColor="@color/academic_navy" android:textSize="12sp" app:backgroundTint="@color/academic_blue_light" app:cornerRadius="10dp" />
+                        <com.google.android.material.button.MaterialButton android:id="@+id/pollAnswerC" style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="match_parent" android:layout_height="36dp" android:layout_marginTop="5dp" android:gravity="start|center_vertical" android:insetBottom="0dp" android:insetTop="0dp" android:text="@string/live_lecture_poll_c" android:textAllCaps="false" android:textColor="@color/academic_navy" android:textSize="12sp" app:cornerRadius="10dp" app:strokeColor="@color/academic_tonal" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </FrameLayout>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="62dp" android:background="@color/academic_tonal" android:orientation="horizontal" android:paddingHorizontal="12dp" android:paddingVertical="8dp">
+                <com.google.android.material.button.MaterialButton android:id="@+id/tabChat" android:layout_width="0dp" android:layout_height="42dp" android:layout_weight="1" android:text="@string/live_lecture_tab_chat" android:textAllCaps="false" android:textSize="12sp" app:backgroundTint="@color/academic_blue" app:cornerRadius="21dp" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/tabQuestions" android:layout_width="0dp" android:layout_height="42dp" android:layout_marginStart="7dp" android:layout_weight="1" android:text="@string/live_lecture_tab_questions" android:textAllCaps="false" android:textColor="@color/academic_navy" android:textSize="12sp" app:backgroundTint="@color/academic_canvas" app:cornerRadius="21dp" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/tabParticipants" android:layout_width="0dp" android:layout_height="42dp" android:layout_marginStart="7dp" android:layout_weight="1" android:text="@string/live_lecture_tab_people" android:textAllCaps="false" android:textColor="@color/academic_navy" android:textSize="12sp" app:backgroundTint="@color/academic_canvas" app:cornerRadius="21dp" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/messageList" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="16dp" android:paddingTop="8dp" android:paddingBottom="6dp">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="7dp" android:background="@drawable/bg_dashboard_muted" android:padding="12dp" android:text="@string/live_lecture_message_one" android:textColor="@color/academic_navy" android:textSize="13sp" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="7dp" android:background="@drawable/bg_dashboard_muted" android:padding="12dp" android:text="@string/live_lecture_message_two" android:textColor="@color/academic_navy" android:textSize="13sp" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_dashboard_muted" android:padding="12dp" android:text="@string/live_lecture_message_three" android:textColor="@color/academic_navy" android:textSize="13sp" />
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="16dp" android:paddingTop="8dp" android:paddingBottom="4dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/live_lecture_quick_react" android:textColor="@color/academic_muted" android:textSize="12sp" />
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:layout_weight="1" android:gravity="end" android:orientation="horizontal">
+                    <TextView android:id="@+id/reactionThumb" android:layout_width="38dp" android:layout_height="38dp" android:gravity="center" android:text="👍" android:textSize="20sp" />
+                    <TextView android:id="@+id/reactionClap" android:layout_width="38dp" android:layout_height="38dp" android:gravity="center" android:text="👏" android:textSize="20sp" />
+                    <TextView android:id="@+id/reactionHeart" android:layout_width="38dp" android:layout_height="38dp" android:gravity="center" android:text="❤️" android:textSize="20sp" />
+                    <TextView android:id="@+id/reactionIdea" android:layout_width="38dp" android:layout_height="38dp" android:gravity="center" android:text="💡" android:textSize="20sp" />
+                    <TextView android:id="@+id/reactionHand" android:layout_width="38dp" android:layout_height="38dp" android:gravity="center" android:text="🙋" android:textSize="20sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="16dp" android:paddingTop="4dp" android:paddingBottom="12dp">
+                <EditText android:id="@+id/editMessage" android:layout_width="0dp" android:layout_height="52dp" android:layout_weight="1" android:background="@drawable/bg_dashboard_muted" android:hint="@string/live_lecture_message_hint" android:imeOptions="actionSend" android:inputType="textCapSentences|textMultiLine" android:maxLines="3" android:paddingHorizontal="14dp" android:textColor="@color/academic_navy" android:textSize="14sp" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/buttonSend" android:layout_width="50dp" android:layout_height="50dp" android:layout_marginStart="8dp" android:contentDescription="@string/live_lecture_send" android:text="➤" android:textColor="@color/white" android:textSize="19sp" app:backgroundTint="@color/academic_blue" app:cornerRadius="25dp" android:insetBottom="0dp" android:insetTop="0dp" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <LinearLayout
+        android:id="@+id/callControls"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@color/academic_navy"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingHorizontal="12dp"
+        android:paddingTop="9dp"
+        android:paddingBottom="12dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+        <LinearLayout android:id="@+id/buttonMic" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical" android:paddingVertical="3dp"><TextView android:id="@+id/micIcon" android:layout_width="48dp" android:layout_height="48dp" android:background="@drawable/bg_dashboard_icon_amber" android:gravity="center" android:text="♫" android:textColor="@color/met_error" android:textSize="23sp" /><TextView android:id="@+id/micLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/live_lecture_muted" android:textColor="@color/academic_blue_light" android:textSize="10sp" /></LinearLayout>
+        <LinearLayout android:id="@+id/buttonCamera" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical" android:paddingVertical="3dp"><TextView android:id="@+id/cameraIcon" android:layout_width="48dp" android:layout_height="48dp" android:background="@drawable/bg_dashboard_muted" android:gravity="center" android:text="▣" android:textColor="@color/white" android:textSize="22sp" /><TextView android:id="@+id/cameraLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/live_lecture_video_off" android:textColor="@color/academic_blue_light" android:textSize="10sp" /></LinearLayout>
+        <LinearLayout android:id="@+id/buttonRaiseHand" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical" android:paddingVertical="3dp"><TextView android:id="@+id/handIcon" android:layout_width="48dp" android:layout_height="48dp" android:background="@drawable/bg_dashboard_icon_amber" android:gravity="center" android:text="✋" android:textColor="@color/academic_navy" android:textSize="23sp" /><TextView android:id="@+id/handLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/live_lecture_hand_raised" android:textColor="@color/academic_amber" android:textSize="10sp" /></LinearLayout>
+        <LinearLayout android:id="@+id/buttonBoard" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical" android:paddingVertical="3dp"><TextView android:layout_width="48dp" android:layout_height="48dp" android:background="@drawable/bg_dashboard_muted" android:gravity="center" android:text="✎" android:textColor="@color/white" android:textSize="23sp" /><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/live_lecture_board" android:textColor="@color/academic_blue_light" android:textSize="10sp" /></LinearLayout>
+        <LinearLayout android:id="@+id/buttonSpeaker" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical" android:paddingVertical="3dp"><TextView android:id="@+id/speakerIcon" android:layout_width="48dp" android:layout_height="48dp" android:background="@drawable/bg_dashboard_muted" android:gravity="center" android:text="◖))" android:textColor="@color/white" android:textSize="16sp" /><TextView android:id="@+id/speakerLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/live_lecture_speaker_on" android:textColor="@color/academic_blue_light" android:textSize="10sp" /></LinearLayout>
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

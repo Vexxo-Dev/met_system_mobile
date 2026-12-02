@@ -939,4 +939,53 @@
     <string name="reader_audio_play">Play voice note</string>
     <string name="reader_audio_pause">Pause voice note</string>
     <string name="reader_action_soon">This reader action is not available yet.</string>
+
+    <!-- Live lecture classroom -->
+    <string name="live_lecture_live_time">LIVE 42:18</string>
+    <string name="live_lecture_hd">▮ HD</string>
+    <string name="live_lecture_leave">Leave</string>
+    <string name="live_lecture_course">CS301 • Advanced Algorithms</string>
+    <string name="live_lecture_professor">Prof. Amr Khaled (أ.د. عمرو خالد)</string>
+    <string name="live_lecture_enrolled">84 Enrolled</string>
+    <string name="live_lecture_shared_file">Prof. Amr Khaled’s Screen: Dijkstra_Heap.cpp</string>
+    <string name="live_lecture_code">void dijkstra(int src, int V) {\n  priority_queue&lt;iPair&gt; pq;\n  vector&lt;int&gt; dist(V, INF);\n  pq.push(make_pair(0, src));\n  while (!pq.empty()) {\n    int u = pq.top().second; pq.pop();\n    for (auto&amp; edge : adj[u]) {\n      if (dist[v] &gt; dist[u] + weight) { ... }\n    }\n  }\n}</string>
+    <string name="live_lecture_sharing">SCREEN SHARE • Dijkstra_Heap.cpp</string>
+    <string name="live_lecture_speaker">Dr. Amr</string>
+    <string name="live_lecture_poll">● Live Poll • سؤال فوري</string>
+    <string name="live_lecture_poll_time">Ends in 0:45</string>
+    <string name="live_lecture_poll_question">Time complexity of Dijkstra with Fibonacci Heap?</string>
+    <string name="live_lecture_poll_a">A) O(V²)     12%</string>
+    <string name="live_lecture_poll_b">✓ B) O(E + V log V)     78% • Your Answer</string>
+    <string name="live_lecture_poll_c">C) O(V • E)     10%</string>
+    <string name="live_lecture_tab_chat">Chat 34</string>
+    <string name="live_lecture_tab_questions">Q&amp;A 5</string>
+    <string name="live_lecture_tab_people">People 84</string>
+    <string name="live_lecture_message_one">Eng. Tamer Yassin • 10:41 AM\nI uploaded the starter C++ code on the Learning Center files tab. Check the repository before the lab.</string>
+    <string name="live_lecture_message_two">Youssef Ahmed • 10:42 AM\nDoctor, will the Fibonacci heap implementation be required in the final project?</string>
+    <string name="live_lecture_message_three">Mariam Tarek • 10:43 AM\nClear explanation, thank you Dr. Amr! The visual trace made the decrease-key step intuitive.</string>
+    <string name="live_lecture_quick_react">Quick React:</string>
+    <string name="live_lecture_message_hint">Ask a question or comment…</string>
+    <string name="live_lecture_send">Send message</string>
+    <string name="live_lecture_muted">Muted</string>
+    <string name="live_lecture_unmute">Unmute</string>
+    <string name="live_lecture_video_off">Video Off</string>
+    <string name="live_lecture_video_on">Video On</string>
+    <string name="live_lecture_hand_raised">Raised (#3)</string>
+    <string name="live_lecture_raise_hand">Raise hand</string>
+    <string name="live_lecture_lower_hand">Lower hand</string>
+    <string name="live_lecture_board">Board</string>
+    <string name="live_lecture_board_open">Board Open</string>
+    <string name="live_lecture_speaker_on">Speaker</string>
+    <string name="live_lecture_speaker_off">Speaker Off</string>
+    <string name="live_lecture_leave_title">Leave this lecture?</string>
+    <string name="live_lecture_leave_body">You can rejoin while the lecture is still live.</string>
+    <string name="live_lecture_stay">Stay</string>
+    <string name="live_lecture_left">You left the live lecture.</string>
+    <string name="live_lecture_message_sent">Message sent.</string>
+    <string name="live_lecture_sent_message">You • %1$s</string>
+    <string name="live_lecture_empty_message">Write a message first.</string>
+    <string name="live_lecture_reaction_sent">Reaction sent: %1$s</string>
+    <string name="live_lecture_poll_answered">Poll answer recorded.</string>
+    <string name="live_lecture_question_tab">Questions from students</string>
+    <string name="live_lecture_people_tab">84 participants are in this lecture.</string>
 </resources>

@@ -14,6 +14,7 @@ import com.met.mainsystem.databinding.ItemFacultyReviewBinding
 import com.met.mainsystem.ui.common.applyEdgeToEdge
 import com.met.mainsystem.ui.dashboard.DashboardActivity
 import com.met.mainsystem.ui.learningcenter.LearningCenterActivity
+import com.met.mainsystem.ui.livelecture.LiveLectureActivity
 import com.met.mainsystem.ui.schedule.WeeklyScheduleActivity
 import com.met.mainsystem.ui.services.UniversityServicesActivity
 
@@ -72,13 +73,13 @@ class FacultyDashboardActivity : AppCompatActivity() {
         binding.buttonNotifications.setOnClickListener { showMessage(R.string.schedule_notification_count) }
         binding.buttonAccount.setOnClickListener { showMessage(R.string.nav_account) }
         binding.buttonFacultyQr.setOnClickListener { showMessage(R.string.dashboard_qr) }
-        binding.buttonStartZoom.setOnClickListener { showMessage(R.string.faculty_action_soon) }
+        binding.buttonStartZoom.setOnClickListener { startActivity(Intent(this, LiveLectureActivity::class.java)) }
         binding.buttonFacultyNotice.setOnClickListener { showMessage(R.string.faculty_action_soon) }
         binding.buttonCreateAssignment.setOnClickListener { showMessage(R.string.faculty_action_soon) }
         binding.buttonUploadSlides.setOnClickListener { showMessage(R.string.faculty_action_soon) }
         binding.buttonCloseAttendance.setOnClickListener { showMessage(R.string.faculty_action_soon) }
         binding.buttonRefreshAttendance.setOnClickListener { showMessage(R.string.faculty_action_soon) }
-        binding.currentLectureCard.setOnClickListener { showMessage(R.string.faculty_action_soon) }
+        binding.currentLectureCard.setOnClickListener { startActivity(Intent(this, LiveLectureActivity::class.java)) }
         binding.navHome.setOnClickListener { navigate(DashboardActivity::class.java) }
         binding.navSchedule.setOnClickListener { navigate(WeeklyScheduleActivity::class.java) }
         binding.navServices.setOnClickListener { navigate(UniversityServicesActivity::class.java) }

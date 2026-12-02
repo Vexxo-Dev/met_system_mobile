@@ -64,6 +64,10 @@
         <activity
             android:name=".ui.reader.SlideReaderActivity"
             android:exported="false" />
+        <activity
+            android:name=".ui.livelecture.LiveLectureActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

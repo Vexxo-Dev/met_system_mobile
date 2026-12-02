@@ -23,6 +23,7 @@ import com.met.mainsystem.databinding.ItemLearningQuizBinding
 import com.met.mainsystem.ui.attendance.AttendanceTrackerActivity
 import com.met.mainsystem.ui.common.applyEdgeToEdge
 import com.met.mainsystem.ui.dashboard.DashboardActivity
+import com.met.mainsystem.ui.livelecture.LiveLectureActivity
 import com.met.mainsystem.ui.schedule.WeeklyScheduleActivity
 import com.met.mainsystem.ui.services.UniversityServicesActivity
 
@@ -201,8 +202,8 @@ class LearningCenterActivity : AppCompatActivity() {
         })
         binding.buttonNotifications.setOnClickListener { showMessage(R.string.schedule_notification_count) }
         binding.buttonAccount.setOnClickListener { showMessage(R.string.nav_account) }
-        binding.buttonJoinLecture.setOnClickListener { showMessage(R.string.learning_action_soon) }
-        binding.liveLectureCard.setOnClickListener { showMessage(R.string.learning_action_soon) }
+        binding.buttonJoinLecture.setOnClickListener { openLiveLecture() }
+        binding.liveLectureCard.setOnClickListener { openLiveLecture() }
         binding.buttonRemind.setOnClickListener { showMessage(R.string.learning_action_soon) }
         binding.buttonQuickQuiz.setOnClickListener {
             selectedTab = LearningTab.QUIZZES
@@ -229,6 +230,10 @@ class LearningCenterActivity : AppCompatActivity() {
     private fun navigate(activityClass: Class<out AppCompatActivity>) {
         startActivity(Intent(this, activityClass))
         finish()
+    }
+
+    private fun openLiveLecture() {
+        startActivity(Intent(this, LiveLectureActivity::class.java))
     }
 
     private fun showMessage(messageId: Int) {
