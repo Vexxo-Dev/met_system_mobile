@@ -853,4 +853,50 @@
     <string name="library_action_soon">This library action is not available yet.</string>
     <string name="library_downloaded">Downloaded</string>
     <string name="library_download_complete">Material downloaded for offline reading.</string>
+
+    <!-- Active exam session -->
+    <string name="active_exam_title">CS302 • Midterm Quiz 3</string>
+    <string name="active_exam_proctored">Proctored</string>
+    <string name="active_exam_time_label">Time Remaining</string>
+    <string name="active_exam_time">28:42</string>
+    <string name="active_exam_time_format" formatted="false">%1$02d:%2$02d</string>
+    <string name="active_exam_progress">Question Progress</string>
+    <string name="active_exam_switch_warning">Switching apps will flag a proctoring violation</string>
+    <string name="active_exam_flags" formatted="false">%1$d Flags</string>
+    <string name="active_exam_navigator">QUESTION NAVIGATOR</string>
+    <string name="active_exam_tap_jump">Tap to jump</string>
+    <string name="active_exam_mcq">Multiple Choice (MCQ)</string>
+    <string name="active_exam_marks">2.0 Marks</string>
+    <string name="active_exam_mark_review">Mark for Review</string>
+    <string name="active_exam_unmark_review">Remove Review Flag</string>
+    <string name="active_exam_question">Which page replacement algorithm suffers from Belady’s Anomaly, where increasing the number of allocated page frames can paradoxically increase page faults?</string>
+    <string name="active_exam_question_ar">أي من خوارزميات استبدال الصفحات التالية تعاني من ظاهرة بيلاي، حيث يؤدي تخصيص عدد أكبر من إطارات الذاكرة أحياناً إلى زيادة معدل أخطاء الصفحات؟</string>
+    <string name="active_exam_memory_reference">Memory Frame Allocation Reference String: 1, 2, 3, 4, 1, 2…</string>
+    <string name="active_exam_three_frames">3 Frames → 9 Faults</string>
+    <string name="active_exam_four_frames">4 Frames (Anomaly) → 10 Faults ↑</string>
+    <string name="active_exam_option_a">LRU (Least Recently Used)</string>
+    <string name="active_exam_option_a_ar">الأقل استخداماً في الآونة الأخيرة</string>
+    <string name="active_exam_option_b">FIFO (First-In, First-Out)</string>
+    <string name="active_exam_option_b_ar">الوارد أولاً يخرج أولاً</string>
+    <string name="active_exam_option_c">Optimal Page Replacement (OPT)</string>
+    <string name="active_exam_option_c_ar">الاستبدال الأمثل للصفحات</string>
+    <string name="active_exam_option_d">LFU (Least Frequently Used)</string>
+    <string name="active_exam_option_d_ar">الأقل تكراراً أو استخداماً</string>
+    <string name="active_exam_clear">Clear Selection</string>
+    <string name="active_exam_scratchpad">Scratchpad (مسودة)</string>
+    <string name="active_exam_previous">Previous (السابق)</string>
+    <string name="active_exam_next">Next (التالي)</string>
+    <string name="active_exam_ready">Ready to Finish?</string>
+    <string name="active_exam_summary" formatted="false">%1$d answered • %2$d flagged • %3$d left</string>
+    <string name="active_exam_question_position" formatted="false">%1$d / 25</string>
+    <string name="active_exam_submit">Submit (تسليم)</string>
+    <string name="active_exam_other_question">This question is not included in the local preview.</string>
+    <string name="active_exam_submit_title">Submit your exam?</string>
+    <string name="active_exam_submit_body">You have answered %1$d of 25 questions and flagged %2$d for review. Submit now?</string>
+    <string name="active_exam_cancel">Continue Exam</string>
+    <string name="active_exam_confirm_submit">Submit Exam</string>
+    <string name="active_exam_submitted">Exam submitted.</string>
+    <string name="active_exam_scratchpad_title">Scratchpad</string>
+    <string name="active_exam_scratchpad_hint">Work through your notes here. Scratchpad text stays on this device.</string>
+    <string name="active_exam_action_soon">This exam action is not available in the preview.</string>
 </resources>

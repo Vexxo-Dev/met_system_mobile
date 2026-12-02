@@ -58,6 +58,9 @@
         <activity
             android:name=".ui.library.MaterialLibraryActivity"
             android:exported="false" />
+        <activity
+            android:name=".ui.activeexam.ActiveExamActivity"
+            android:exported="false" />
     </application>
 
 </manifest>
