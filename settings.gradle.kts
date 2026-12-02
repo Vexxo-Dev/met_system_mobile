@@ -24,3 +24,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "MET"
 include(":app")
+include(":wear")

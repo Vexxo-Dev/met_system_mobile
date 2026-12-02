@@ -63,6 +63,9 @@
     <string name="dashboard_qr_error">Could not create the student QR code.</string>
     <string name="dashboard_qr_close">Close</string>
     <string name="cd_student_qr">QR code for student ID %1$s</string>
+    <string name="attendance_notification_channel">Attendance updates</string>
+    <string name="attendance_notification_title">Attendance successful</string>
+    <string name="attendance_notification_body">Your attendance was recorded for %1$s.</string>
     <string name="dashboard_midterm">Midterm Tomorrow</string>
     <string name="dashboard_exam_time">10:00 AM</string>
     <string name="dashboard_exam_course">Data Structures (CS301)</string>

@@ -1,0 +1,11 @@
+<resources>
+    <string name="watch_app_name">M.E.T Student ID</string>
+    <string name="watch_brand">M.E.T</string>
+    <string name="watch_connect_title">Connect your phone</string>
+    <string name="watch_connect_body">Open M.E.T on your Android phone to sync your student ID and QR.</string>
+    <string name="watch_student_id">Student ID</string>
+    <string name="watch_attendance_title">Attendance</string>
+    <string name="watch_attendance_empty">No new attendance record yet.</string>
+    <string name="watch_attendance_confirmed">Attendance recorded</string>
+    <string name="watch_qr_content_description">Student QR code</string>
+</resources>
