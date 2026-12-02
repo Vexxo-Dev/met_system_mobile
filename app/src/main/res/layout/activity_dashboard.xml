@@ -507,7 +507,7 @@
                     app:strokeWidth="0dp">
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
                         <View android:layout_width="5dp" android:layout_height="match_parent" android:background="@color/academic_blue" />
-                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:padding="16dp">
                             <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
                                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/bg_dashboard_icon_blue" android:paddingHorizontal="10dp" android:paddingVertical="6dp" android:text="@string/schedule_live_time" android:textColor="@color/academic_blue" android:textSize="12sp" android:textStyle="bold" />
                                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:background="@drawable/bg_dashboard_icon_green" android:paddingHorizontal="10dp" android:paddingVertical="6dp" android:text="@string/schedule_live_badge" android:textColor="@color/academic_success" android:textSize="12sp" android:textStyle="bold" />
