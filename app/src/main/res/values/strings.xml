@@ -21,7 +21,7 @@
     <string name="signup_title">Create Your Account</string>
     <string name="signup_subtitle">Join us and get the best university services</string>
     <string name="role_student">Student</string>
-    <string name="role_instructor">Instructor</string>
+    <string name="role_instructor">Teaching Assistant</string>
     <string name="role_doctor">Doctor</string>
     <string name="role_admin">Admin</string>
     <string name="hint_full_name">Full Name</string>
@@ -748,11 +748,11 @@
     <string name="service_faculty_dashboard_desc">Manage courses, lectures, attendance and review requests.</string>
 
     <!-- Instructor dashboard from Stitch -->
-    <string name="instructor_header">بوابة عضو هيئة التدريس</string>
-    <string name="instructor_drawer_open">فتح قائمة عضو هيئة التدريس</string>
+    <string name="instructor_header">بوابة المعيدة</string>
+    <string name="instructor_drawer_open">فتح القائمة</string>
     <string name="instructor_notifications">الإشعارات</string>
-    <string name="instructor_profile_name">د. شروق مصطفى تويج</string>
-    <string name="instructor_role_department">عضو هيئة التدريس • كلية الحاسبات والذكاء الاصطناعي</string>
+    <string name="instructor_profile_name">شروق مصطفى تويج</string>
+    <string name="instructor_role_department">معيدة • كلية الحاسبات والذكاء الاصطناعي</string>
     <string name="instructor_id">INS-2048</string>
     <string name="instructor_available">متاح الآن</string>
     <string name="instructor_courses_count">4</string>
@@ -780,7 +780,7 @@
     <string name="instructor_student_14">عبد الله مصطفى عبد الله</string>
     <string name="instructor_save_attendance">حفظ واعتماد رصد الغياب</string>
     <string name="instructor_attendance_saved">تم حفظ الحضور: %1$d من %2$d طلاب.</string>
-    <string name="instructor_services_title">خدمات عضو هيئة التدريس</string>
+    <string name="instructor_services_title">خدمات المعيدة</string>
     <string name="instructor_exams">الامتحانات الإلكترونية</string>
     <string name="instructor_exams_meta">الاختبارات وحالة المراجعة</string>
     <string name="instructor_lectures_meta">المحاضرات وتجهيزها</string>
@@ -802,7 +802,7 @@
     <string name="instructor_news_title">الأخبار والتنبيهات</string>
     <string name="instructor_news_new">جديد</string>
     <string name="instructor_news_headline">فتح باب تسجيل المراقبات لامتحانات منتصف الفصل</string>
-    <string name="instructor_news_body">يرجى من السادة أعضاء هيئة التدريس اختيار المواعيد المناسبة قبل نهاية الأسبوع الحالي.</string>
+    <string name="instructor_news_body">يرجى اختيار المواعيد المناسبة للمراقبة قبل نهاية الأسبوع الحالي.</string>
     <string name="instructor_home">الرئيسية</string>
     <string name="instructor_schedule">الجدول</string>
     <string name="instructor_services">الخدمات</string>
@@ -830,7 +830,6 @@
     <string name="doctor_live_meta">بدء محاضرة مباشرة</string>
     <string name="doctor_review_meta">طلبات مراجعة الدرجات</string>
     <string name="staff_dashboard">لوحة التحكم</string>
-    <string name="staff_instructor_portal">بوابة المعيد</string>
     <string name="staff_back">رجوع</string>
     <string name="staff_demo_data">بيانات تجريبية • تُحفظ التغييرات على هذا الجهاز</string>
     <string name="staff_doctor_morning_slot">الإثنين • 08:30–10:00 ص • القاعة 1</string>

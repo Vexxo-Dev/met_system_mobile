@@ -248,7 +248,15 @@ private fun RoleSelector(role: Int, onRoleSelected: (Int) -> Unit) {
                 verticalArrangement = Arrangement.Center,
             ) {
                 Icon(icon, null, tint = if (selected) Color.White else colorResource(R.color.met_navy), modifier = Modifier.size(22.dp))
-                Text(stringResource(label), color = if (selected) Color.White else colorResource(R.color.met_navy), fontSize = 13.sp, fontWeight = FontWeight.Medium, modifier = Modifier.padding(top = 3.dp))
+                Text(
+                    stringResource(label),
+                    color = if (selected) Color.White else colorResource(R.color.met_navy),
+                    fontSize = 13.sp,
+                    lineHeight = 15.sp,
+                    fontWeight = FontWeight.Medium,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.padding(top = 3.dp),
+                )
             }
         }
     }

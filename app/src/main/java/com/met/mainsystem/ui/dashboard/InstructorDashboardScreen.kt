@@ -37,7 +37,6 @@ import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.LockReset
 import androidx.compose.material.icons.filled.Menu
-import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.NotificationsNone
 import androidx.compose.material.icons.filled.QrCodeScanner
 import androidx.compose.material.icons.filled.School
@@ -350,7 +349,6 @@ private fun InstructorProfileCard(isDoctor: Boolean, performanceLabel: String) {
                         Text(stringResource(R.string.instructor_available), color = blue, fontSize = 10.sp, fontWeight = FontWeight.Medium)
                     }
                 }
-                Icon(Icons.Default.MoreVert, contentDescription = null, tint = navy)
             }
             Surface(color = colorResource(R.color.academic_canvas), shape = RoundedCornerShape(12.dp)) {
                 Row(modifier = Modifier.fillMaxWidth().padding(vertical = 10.dp, horizontal = 2.dp)) {

@@ -107,7 +107,7 @@ internal fun StaffServiceScreen(section: StaffSection, isDoctor: Boolean, onBack
     val role = if (isDoctor) "doctor" else "instructor"
     BackHandler(onBack = onBack)
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
-        PortalPage(title, if (isDoctor) R.string.doctor_header else R.string.staff_instructor_portal, Icons.Default.Apps) {
+        PortalPage(title, if (isDoctor) R.string.doctor_header else R.string.instructor_header, Icons.Default.Apps) {
             TextButton(onClick = onBack) { Text(stringResource(R.string.staff_back)) }
             Text(
                 stringResource(R.string.staff_demo_data),

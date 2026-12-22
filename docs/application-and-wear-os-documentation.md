@@ -63,7 +63,7 @@ Authentication is deliberately local. **No password is validated** beyond a mini
 |---|---|---|---|
 | **Student** | `20210489` | `MetDemo123` (any 6+ characters) | Student Home: Youssef Ahmed, GPA 3.78, attendance 94% |
 | **Student** | any other ID or email, e.g. `STU-1001` | any 6+ characters | Student Home (default role for unknown identifiers) |
-| **Instructor** | `INS-2048` (case-insensitive) | any 6+ characters | Instructor dashboard: د. شروق مصطفى تويج |
+| **Teaching Assistant** | `INS-2048` (case-insensitive) | any 6+ characters | Teaching assistant dashboard: شروق مصطفى تويج |
 | **Doctor** | `DOC-1094` (case-insensitive) | any 6+ characters | Doctor dashboard: أ.د. عمرو خالد |
 | **Admin** | any ID, **registered through Sign Up with the Admin role** | any 6+ characters | Student Home (Admin has no separate portal) |
 
@@ -82,7 +82,7 @@ Sign Up stores `role:<id>` and `role:<email>` for the selected role, so a newly 
 ### 2.3 Adding a demo account by hand
 
 1. On the login screen tap **Sign Up**.
-2. Choose one of **Student / Instructor / Doctor / Admin**.
+2. Choose one of **Student / Teaching Assistant / Doctor / Admin**.
 3. Fill in full name, ID, a valid-looking email, and a password of 6+ characters.
 4. Submit. The role is saved to the device, and the matching portal opens.
 
@@ -222,7 +222,7 @@ LoginActivity (launcher)
 
 ### 5.2 Sign-up screen
 
-- Role selector: Student, Instructor, Doctor, Admin.
+- Role selector: Student, Teaching Assistant, Doctor, Admin.
 - Full name, role-specific ID label (Student ID / Staff ID / Admin ID), email, password.
 - Validation on submit: name non-blank, ID non-blank, email matches the platform pattern, password 6+ characters. Errors appear inline under the field.
 - On success the role is saved under the ID and email, and the user is taken directly to that role’s portal.
@@ -363,7 +363,7 @@ Tapping any session opens **Lectures & Sections**.
 
 ### 7.2 Instructor dashboard (`INS-2048`)
 
-- Profile: د. شروق مصطفى تويج, “عضو هيئة التدريس • كلية الحاسبات والذكاء الاصطناعي”, INS-2048, “متاح الآن”.
+- Profile: شروق مصطفى تويج, “معيدة • كلية الحاسبات والذكاء الاصطناعي”, INS-2048, “متاح الآن”.
 - Metrics: 4 courses, 342 students, 6 lectures, 94% performance.
 - **Attendance card** — CS301 • Data Structures, مدرج 1ج, 10:00–12:00, Sunday 22 November 2026. Five students listed, initial state present/present/present/absent/absent.
   - **Scan student QR** opens Google Code Scanner. Values must match `[A-Za-z0-9_-]{4,32}`; valid new IDs are stored locally, duplicates and invalid codes show dedicated messages. The scanner itself must be available in Google Play services.
@@ -415,7 +415,7 @@ All values are compiled into `strings.xml` / Kotlin lists and are identical for 
 
 | Role | Name | ID | Courses | Students | Lectures | Performance |
 |---|---|---|---|---|---|---|
-| Instructor | د. شروق مصطفى تويج | INS-2048 | 4 | 342 | 6 | 94% |
+| Teaching Assistant | شروق مصطفى تويج | INS-2048 | 4 | 342 | 6 | 94% |
 | Doctor | أ.د. عمرو خالد | DOC-1094 | 3 | — | 4 | 93.6% |
 
 ### Fees

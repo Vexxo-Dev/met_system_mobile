@@ -26,7 +26,7 @@ All data is compiled into the app. Nothing is fetched from a server, and no pass
 | Role | Identifier | Password | Lands on |
 |---|---|---|---|
 | Student | `20210489` | any 6+ characters | Student Home |
-| Instructor | `INS-2048` | any 6+ characters | Instructor dashboard |
+| Teaching Assistant | `INS-2048` | any 6+ characters | Teaching assistant dashboard |
 | Doctor | `DOC-1094` | any 6+ characters | Doctor dashboard |
 | Admin | register via **Sign Up** with the Admin role | any 6+ characters | Student Home |
 
