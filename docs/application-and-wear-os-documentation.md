@@ -359,7 +359,7 @@ Tapping any session opens **Lectures & Sections**.
 - Arabic, **RTL** composition (`LocalLayoutDirection = Rtl`) and Arabic bottom navigation: **لوحة التحكم** (Dashboard) and **الخدمات** (Services).
 - Top bar: menu (drawer), M.E.T mark, portal title, notifications (unavailable message).
 - Drawer: profile header, portal-specific items, account row.
-- Staff attendance opens the dashboard. The doctor can open the local classroom from “المحاضرة المباشرة” and return to the originating screen on leaving. Other mapped staff services open the Services tab.
+- The dashboard, drawer, and Services tab open the corresponding staff screens. Attendance has a dedicated view of the roster and scanner. Leaving a service returns to its originating tab.
 
 ### 7.2 Instructor dashboard (`INS-2048`)
 
@@ -369,7 +369,7 @@ Tapping any session opens **Lectures & Sections**.
   - **Scan student QR** opens Google Code Scanner. Values must match `[A-Za-z0-9_-]{4,32}`; valid new IDs are stored locally, duplicates and invalid codes show dedicated messages. The scanner itself must be available in Google Play services.
   - Scanned IDs appear under “الحضور المسجل بالمسح”.
   - **Save attendance** shows a snackbar with the present/total count; nothing is written to a backend.
-- Services: Electronic exams (→ Services), Lectures (→ Services), Tasks (unavailable), Materials (→ Services), Invigilation (unavailable), Graduation projects (unavailable).
+- Services: attendance, teaching schedule, electronic exams, lectures, tasks, materials, invigilation, and graduation projects. Review, preparation, registration, and follow-up flags are saved on the device.
 - Daily schedule card (CS402, Hall 204, 01:00–03:00 PM), performance 94%, and a news card about midterm invigilation registration.
 
 ### 7.3 Doctor dashboard (`DOC-1094`)
@@ -577,7 +577,7 @@ The portal `MaterialTheme` is a `lightColorScheme(primary = academic_blue, secon
 2. The RTL staff dashboard opens with the attendance card.
 3. **مسح QR الطالب** → scan a student QR shown on a second device (the paired watch is ideal), or any QR encoding a 4–32 character ID → the ID is added and a success message appears. Scan again to see the duplicate message. A phone cannot scan its own on-screen code.
 4. **حفظ واعتماد رصد الغياب** → snackbar reports present/total.
-5. Open **الخدمات** and notice unmapped services report that they are unavailable.
+5. Open **الخدمات**, register for a sample invigilation shift, and reopen the service to verify that the registration is saved on the device.
 
 ### C. Doctor (30 seconds)
 
@@ -614,8 +614,8 @@ Sign in screen → **Sign Up** → choose **Admin** → any name, e.g. `ADM-5001
 
 ### Staff portal
 
-9. The staff portal has Dashboard and Services tabs. The doctor can also open the local classroom.
-10. Several instructor actions (tasks, invigilation, projects) are explicitly unavailable.
+9. The staff portal has Dashboard and Services tabs. The doctor can also open the local classroom with a code preview, chat, a poll, and a local board.
+10. Staff services use sample university data. Changes are stored locally by role.
 11. Saved attendance and scanned IDs are device-local and do not change any attendance percentage.
 
 ### Wear OS

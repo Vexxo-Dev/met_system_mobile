@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -84,6 +85,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
@@ -579,7 +581,7 @@ internal fun ReaderScreen(documentTitle: Int, documentSubtitle: Int, onShowMessa
 }
 
 @Composable
-internal fun LiveLectureScreen(onShowMessage: (String) -> Unit, onLeave: () -> Unit) {
+internal fun LiveLectureScreen(isDoctor: Boolean, onShowMessage: (String) -> Unit, onLeave: () -> Unit) {
     var micOn by rememberSaveable { mutableStateOf(false) }
     var cameraOn by rememberSaveable { mutableStateOf(false) }
     var handRaised by rememberSaveable { mutableStateOf(false) }
@@ -589,87 +591,130 @@ internal fun LiveLectureScreen(onShowMessage: (String) -> Unit, onLeave: () -> U
     var message by rememberSaveable { mutableStateOf("") }
     var sentMessages by rememberSaveable { mutableStateOf(arrayListOf<String>()) }
     var showLeave by rememberSaveable { mutableStateOf(false) }
+    var showBoard by rememberSaveable { mutableStateOf(false) }
+    var board by rememberSaveable { mutableStateOf("") }
     val messageSent = stringResource(R.string.live_lecture_message_sent)
     val emptyMessage = stringResource(R.string.live_lecture_empty_message)
     val leftMessage = stringResource(R.string.live_lecture_left)
     BackHandler(enabled = !showLeave) { showLeave = true }
-    PortalPage(R.string.live_lecture_course, R.string.live_lecture_professor, Icons.Default.LiveTv) {
-        Surface(color = colorResource(R.color.academic_navy), shape = RoundedCornerShape(20.dp), modifier = Modifier.fillMaxWidth()) {
-            Column(Modifier.padding(16.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Surface(color = colorResource(R.color.academic_success), shape = CircleShape) { Text(stringResource(R.string.live_lecture_live_time), color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)) }
-                    Spacer(Modifier.weight(1f))
-                    Text(stringResource(R.string.live_lecture_hd), color = Color.White, fontSize = 12.sp)
-                    IconButton(onClick = { showLeave = true }) { Icon(Icons.Default.Close, stringResource(R.string.live_lecture_leave), tint = Color.White) }
+    val controls: @Composable () -> Unit = {
+        val labelColor = if (isDoctor) Color.White else colorResource(R.color.academic_muted)
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+            LectureControl(if (micOn) Icons.Default.Mic else Icons.Default.MicOff, stringResource(if (micOn) R.string.live_lecture_mic_on else R.string.live_lecture_muted), labelColor) { micOn = !micOn }
+            LectureControl(if (cameraOn) Icons.Default.Videocam else Icons.Default.VideocamOff, stringResource(if (cameraOn) R.string.live_lecture_video_on else R.string.live_lecture_video_off), labelColor) { cameraOn = !cameraOn }
+            LectureControl(Icons.Default.WavingHand, stringResource(if (handRaised) R.string.live_lecture_lower_hand else R.string.live_lecture_raise_hand), labelColor) { handRaised = !handRaised }
+            if (isDoctor) LectureControl(Icons.Default.Slideshow, stringResource(R.string.live_lecture_board), labelColor) { showBoard = true }
+            LectureControl(Icons.Default.Speaker, stringResource(if (speakerOn) R.string.live_lecture_speaker_on else R.string.live_lecture_speaker_off), labelColor) { speakerOn = !speakerOn }
+        }
+    }
+    val classroom: @Composable () -> Unit = {
+        PortalPage(R.string.live_lecture_course, R.string.live_lecture_professor, Icons.Default.LiveTv, showHeader = !isDoctor) {
+            Surface(color = colorResource(R.color.academic_navy), shape = RoundedCornerShape(20.dp), modifier = Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(16.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Surface(color = colorResource(R.color.academic_success), shape = CircleShape) { Text(stringResource(R.string.live_lecture_live_time), color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)) }
+                        Spacer(Modifier.weight(1f))
+                        Text(stringResource(R.string.live_lecture_hd), color = Color.White, fontSize = 12.sp)
+                        IconButton(onClick = { showLeave = true }) { Icon(Icons.Default.Close, stringResource(R.string.live_lecture_leave), tint = Color.White) }
+                    }
+                    if (isDoctor) {
+                        Text(stringResource(R.string.live_lecture_course), color = Color.White, fontWeight = FontWeight.Bold, fontSize = 19.sp)
+                        Text(stringResource(R.string.live_lecture_professor), color = colorResource(R.color.academic_blue_light), fontSize = 13.sp)
+                    }
+                    Spacer(Modifier.height(14.dp))
+                    Surface(color = Color(0xFF223B5C), shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth().height(190.dp)) {
+                        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
+                            if (isDoctor) {
+                                Text(stringResource(R.string.live_lecture_code_title), color = Color.White, fontWeight = FontWeight.Bold, modifier = Modifier.fillMaxWidth())
+                                Text(stringResource(R.string.live_lecture_code_example), color = colorResource(R.color.academic_blue_light), fontFamily = FontFamily.Monospace, fontSize = 12.sp, modifier = Modifier.fillMaxWidth().padding(top = 12.dp))
+                            } else {
+                            Icon(Icons.Default.Slideshow, null, tint = colorResource(R.color.academic_blue_light), modifier = Modifier.size(42.dp))
+                            Text(stringResource(R.string.live_lecture_sharing), color = Color.White, fontWeight = FontWeight.Bold, fontSize = 12.sp, modifier = Modifier.padding(top = 8.dp))
+                            Text(stringResource(R.string.live_lecture_shared_file), color = colorResource(R.color.academic_blue_light), fontSize = 11.sp)
+                            }
+                        }
+                    }
+                    Text(stringResource(R.string.live_lecture_enrolled), color = colorResource(R.color.academic_blue_light), fontSize = 12.sp, modifier = Modifier.padding(top = 12.dp))
                 }
-                Spacer(Modifier.height(14.dp))
-                Surface(color = Color(0xFF223B5C), shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth().height(190.dp)) {
-                    Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
-                        Icon(Icons.Default.Slideshow, null, tint = colorResource(R.color.academic_blue_light), modifier = Modifier.size(42.dp))
-                        Text(stringResource(R.string.live_lecture_sharing), color = Color.White, fontWeight = FontWeight.Bold, fontSize = 12.sp, modifier = Modifier.padding(top = 8.dp))
-                        Text(stringResource(R.string.live_lecture_shared_file), color = colorResource(R.color.academic_blue_light), fontSize = 11.sp)
+            }
+            if (!isDoctor) controls()
+            Surface(color = colorResource(R.color.academic_blue_light), shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
+                Column(Modifier.padding(14.dp)) {
+                    Text(stringResource(R.string.live_lecture_poll), color = colorResource(R.color.academic_blue), fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                    Text(stringResource(R.string.live_lecture_poll_question), color = colorResource(R.color.academic_navy), fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(vertical = 7.dp))
+                    listOf(R.string.live_lecture_poll_a, R.string.live_lecture_poll_b, R.string.live_lecture_poll_c).forEachIndexed { index, id ->
+                        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.clickable { selectedPoll = index }) { RadioButton(selected = selectedPoll == index, onClick = { selectedPoll = index }); Text(stringResource(id), color = colorResource(R.color.academic_navy), fontSize = 12.sp) }
                     }
                 }
-                Text(stringResource(R.string.live_lecture_enrolled), color = colorResource(R.color.academic_blue_light), fontSize = 12.sp, modifier = Modifier.padding(top = 12.dp))
+            }
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf(R.string.live_lecture_tab_chat, R.string.live_lecture_tab_questions, R.string.live_lecture_tab_people).forEachIndexed { index, id -> FilterChip(selected = selectedTab == index, onClick = { selectedTab = index }, label = { Text(stringResource(id)) }) }
+            }
+            when (selectedTab) {
+                0 -> {
+                    listOf(R.string.live_lecture_message_one, R.string.live_lecture_message_two, R.string.live_lecture_message_three).forEach {
+                        Text(stringResource(it), color = colorResource(R.color.academic_navy), fontSize = 12.sp, modifier = Modifier.fillMaxWidth().padding(vertical = 5.dp))
+                    }
+                    sentMessages.forEach {
+                        Text(stringResource(R.string.live_lecture_sent_message, it), color = colorResource(R.color.academic_blue), fontSize = 12.sp)
+                    }
+                    OutlinedTextField(
+                        value = message,
+                        onValueChange = { message = it },
+                        modifier = Modifier.fillMaxWidth(),
+                        singleLine = true,
+                        placeholder = { Text(stringResource(R.string.live_lecture_message_hint)) },
+                        trailingIcon = {
+                            IconButton(onClick = {
+                                if (message.isBlank()) {
+                                    onShowMessage(emptyMessage)
+                                } else {
+                                    sentMessages = ArrayList(sentMessages).apply { add(message.trim()) }
+                                    message = ""
+                                    onShowMessage(messageSent)
+                                }
+                            }) { Icon(Icons.Default.Send, stringResource(R.string.live_lecture_send)) }
+                        },
+                    )
+                }
+                1 -> Text(stringResource(R.string.live_lecture_question_tab), color = colorResource(R.color.academic_muted))
+                else -> Text(stringResource(R.string.live_lecture_people_tab), color = colorResource(R.color.academic_muted))
             }
         }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-            LectureControl(if (micOn) Icons.Default.Mic else Icons.Default.MicOff, if (micOn) stringResource(R.string.live_lecture_unmute) else stringResource(R.string.live_lecture_muted)) { micOn = !micOn }
-            LectureControl(if (cameraOn) Icons.Default.Videocam else Icons.Default.VideocamOff, if (cameraOn) stringResource(R.string.live_lecture_video_on) else stringResource(R.string.live_lecture_video_off)) { cameraOn = !cameraOn }
-            LectureControl(Icons.Default.WavingHand, stringResource(if (handRaised) R.string.live_lecture_lower_hand else R.string.live_lecture_raise_hand)) { handRaised = !handRaised }
-            LectureControl(Icons.Default.Speaker, stringResource(if (speakerOn) R.string.live_lecture_speaker_on else R.string.live_lecture_speaker_off)) { speakerOn = !speakerOn }
+    }
+    if (isDoctor) {
+        Column(Modifier.fillMaxSize()) {
+            Box(Modifier.weight(1f)) { classroom() }
+            Surface(color = colorResource(R.color.academic_navy), content = controls)
         }
-        Surface(color = colorResource(R.color.academic_blue_light), shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
-            Column(Modifier.padding(14.dp)) {
-                Text(stringResource(R.string.live_lecture_poll), color = colorResource(R.color.academic_blue), fontWeight = FontWeight.Bold, fontSize = 12.sp)
-                Text(stringResource(R.string.live_lecture_poll_question), color = colorResource(R.color.academic_navy), fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(vertical = 7.dp))
-                listOf(R.string.live_lecture_poll_a, R.string.live_lecture_poll_b, R.string.live_lecture_poll_c).forEachIndexed { index, id ->
-                    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.clickable { selectedPoll = index }) { RadioButton(selected = selectedPoll == index, onClick = { selectedPoll = index }); Text(stringResource(id), color = colorResource(R.color.academic_navy), fontSize = 12.sp) }
-                }
-            }
-        }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            listOf(R.string.live_lecture_tab_chat, R.string.live_lecture_tab_questions, R.string.live_lecture_tab_people).forEachIndexed { index, id -> FilterChip(selected = selectedTab == index, onClick = { selectedTab = index }, label = { Text(stringResource(id)) }) }
-        }
-        when (selectedTab) {
-            0 -> {
-                listOf(R.string.live_lecture_message_one, R.string.live_lecture_message_two, R.string.live_lecture_message_three).forEach {
-                    Text(stringResource(it), color = colorResource(R.color.academic_navy), fontSize = 12.sp, modifier = Modifier.fillMaxWidth().padding(vertical = 5.dp))
-                }
-                sentMessages.forEach {
-                    Text(stringResource(R.string.live_lecture_sent_message, it), color = colorResource(R.color.academic_blue), fontSize = 12.sp)
-                }
+    } else {
+        classroom()
+    }
+    if (showBoard) {
+        AlertDialog(
+            onDismissRequest = { showBoard = false },
+            title = { Text(stringResource(R.string.live_lecture_board)) },
+            text = {
                 OutlinedTextField(
-                    value = message,
-                    onValueChange = { message = it },
-                    modifier = Modifier.fillMaxWidth(),
-                    singleLine = true,
-                    placeholder = { Text(stringResource(R.string.live_lecture_message_hint)) },
-                    trailingIcon = {
-                        IconButton(onClick = {
-                            if (message.isBlank()) {
-                                onShowMessage(emptyMessage)
-                            } else {
-                                sentMessages = ArrayList(sentMessages).apply { add(message.trim()) }
-                                message = ""
-                                onShowMessage(messageSent)
-                            }
-                        }) { Icon(Icons.Default.Send, stringResource(R.string.live_lecture_send)) }
-                    },
+                    value = board,
+                    onValueChange = { board = it },
+                    label = { Text(stringResource(R.string.live_lecture_board_notes)) },
+                    minLines = 4,
                 )
-            }
-            1 -> Text(stringResource(R.string.live_lecture_question_tab), color = colorResource(R.color.academic_muted))
-            else -> Text(stringResource(R.string.live_lecture_people_tab), color = colorResource(R.color.academic_muted))
-        }
+            },
+            confirmButton = {
+                TextButton(onClick = { showBoard = false }) { Text(stringResource(android.R.string.ok)) }
+            },
+        )
     }
     if (showLeave) AlertDialog(onDismissRequest = { showLeave = false }, title = { Text(stringResource(R.string.live_lecture_leave_title)) }, text = { Text(stringResource(R.string.live_lecture_leave_body)) }, confirmButton = { TextButton(onClick = { showLeave = false; onShowMessage(leftMessage); onLeave() }) { Text(stringResource(R.string.live_lecture_leave)) } }, dismissButton = { TextButton(onClick = { showLeave = false }) { Text(stringResource(R.string.live_lecture_stay)) } })
 }
 
 @Composable
-private fun LectureControl(icon: ImageVector, label: String, onClick: () -> Unit) {
+private fun LectureControl(icon: ImageVector, label: String, labelColor: Color, onClick: () -> Unit) {
     Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.clickable(onClick = onClick).padding(8.dp)) {
         Surface(color = colorResource(R.color.academic_tonal), shape = CircleShape, modifier = Modifier.size(48.dp)) { Icon(icon, null, tint = colorResource(R.color.academic_navy), modifier = Modifier.padding(13.dp)) }
-        Text(label, color = colorResource(R.color.academic_muted), fontSize = 10.sp, modifier = Modifier.padding(top = 4.dp))
+        Text(label, color = labelColor, fontSize = 10.sp, modifier = Modifier.padding(top = 4.dp))
     }
 }
 

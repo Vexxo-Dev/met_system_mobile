@@ -1,6 +1,7 @@
 ﻿package com.met.mainsystem.ui.dashboard
 
 import android.graphics.Bitmap
+import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -99,6 +100,7 @@ private const val ROUTE_INSTRUCTOR = "instructor"
 private const val ROUTE_DOCTOR = "doctor"
 private const val ROUTE_INSTRUCTOR_SERVICES = "instructor_services"
 private const val ROUTE_DOCTOR_SERVICES = "doctor_services"
+private const val ROUTE_STAFF_ATTENDANCE = "staff/attendance"
 
 private data class PortalDestination(
     val route: String,
@@ -140,13 +142,16 @@ internal fun UniMateTheme(content: @Composable () -> Unit) {
 @Preview
 fun UniMatePortal(startDestination: String = ROUTE_HOME) {
     var currentRoute by rememberSaveable(startDestination) { mutableStateOf(startDestination) }
-    var liveReturnRoute by rememberSaveable(startDestination) { mutableStateOf(ROUTE_LEARNING) }
+    var staffReturnRoute by rememberSaveable(startDestination) { mutableStateOf(startDestination) }
     var documentTitle by rememberSaveable { mutableIntStateOf(R.string.reader_document) }
     var documentSubtitle by rememberSaveable { mutableIntStateOf(R.string.reader_course) }
     val isStaffPortal = startDestination == ROUTE_INSTRUCTOR || startDestination == ROUTE_DOCTOR
     val isDoctorPortal = startDestination == ROUTE_DOCTOR
     val staffDashboardRoute = if (isDoctorPortal) ROUTE_DOCTOR else ROUTE_INSTRUCTOR
     val staffServicesRoute = if (isDoctorPortal) ROUTE_DOCTOR_SERVICES else ROUTE_INSTRUCTOR_SERVICES
+    val staffSection = if (isStaffPortal) StaffSection.entries.firstOrNull { it.route == currentRoute } else null
+    val isStaffDetail = isStaffPortal && currentRoute != staffDashboardRoute && currentRoute != staffServicesRoute
+    val isDoctorClassroom = isDoctorPortal && currentRoute == ROUTE_LIVE_LECTURE
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     val blue = colorResource(R.color.academic_blue)
@@ -164,7 +169,7 @@ fun UniMatePortal(startDestination: String = ROUTE_HOME) {
         val route = staffRouteForFeature(feature, isDoctorPortal)
         if (route == null) scope.launch { snackbarHostState.showSnackbar(unavailableStaffAction) }
         else {
-            if (route == ROUTE_LIVE_LECTURE) liveReturnRoute = currentRoute
+            if (currentRoute == staffDashboardRoute || currentRoute == staffServicesRoute) staffReturnRoute = currentRoute
             currentRoute = route
         }
     }
@@ -174,14 +179,14 @@ fun UniMatePortal(startDestination: String = ROUTE_HOME) {
             containerColor = canvas,
             snackbarHost = { androidx.compose.material3.SnackbarHost(snackbarHostState) },
             bottomBar = {
-                if (isStaffPortal) {
+                if (isStaffPortal && !isDoctorClassroom) {
                     StaffNavigationBar(
-                        currentRoute = if (currentRoute == ROUTE_LIVE_LECTURE) liveReturnRoute else currentRoute,
+                        currentRoute = if (isStaffDetail) staffReturnRoute else currentRoute,
                         dashboardRoute = staffDashboardRoute,
                         servicesRoute = staffServicesRoute,
                         onSelect = { currentRoute = it },
                     )
-                } else {
+                } else if (!isStaffPortal) {
                 NavigationBar(
                     containerColor = Color.White,
                     tonalElevation = 6.dp,
@@ -243,13 +248,21 @@ fun UniMatePortal(startDestination: String = ROUTE_HOME) {
                     ROUTE_INSTRUCTOR_SERVICES -> StaffServicesScreen(
                         isDoctor = false,
                         onOpenFeature = openStaffFeature,
-                        onShowMessage = { scope.launch { snackbarHostState.showSnackbar(it) } },
                     )
                     ROUTE_DOCTOR_SERVICES -> StaffServicesScreen(
                         isDoctor = true,
                         onOpenFeature = openStaffFeature,
-                        onShowMessage = { scope.launch { snackbarHostState.showSnackbar(it) } },
                     )
+                    ROUTE_STAFF_ATTENDANCE -> {
+                        BackHandler { currentRoute = staffReturnRoute }
+                        StaffDashboardScreen(
+                            isDoctor = isDoctorPortal,
+                            onOpenFeature = openStaffFeature,
+                            onOpenTab = openStaffFeature,
+                            onShowMessage = { scope.launch { snackbarHostState.showSnackbar(it) } },
+                            attendanceOnly = true,
+                        )
+                    }
                     ROUTE_HOME -> HomePage(
                         onOpenTab = { currentRoute = it },
                         onOpenFeature = { currentRoute = routeForFeature(it) },
@@ -267,9 +280,15 @@ fun UniMatePortal(startDestination: String = ROUTE_HOME) {
                     ROUTE_LIBRARY -> LibraryScreen(onOpenDocument = openDocument, onShowMessage = { scope.launch { snackbarHostState.showSnackbar(it) } })
                     ROUTE_ACTIVE_EXAM -> ActiveExamScreen(onShowMessage = { scope.launch { snackbarHostState.showSnackbar(it) } })
                     ROUTE_READER -> ReaderScreen(documentTitle, documentSubtitle, onShowMessage = { scope.launch { snackbarHostState.showSnackbar(it) } })
-                    ROUTE_LIVE_LECTURE -> LiveLectureScreen(onShowMessage = { scope.launch { snackbarHostState.showSnackbar(it) } }, onLeave = { currentRoute = liveReturnRoute })
+                    ROUTE_LIVE_LECTURE -> LiveLectureScreen(
+                        isDoctor = isDoctorClassroom,
+                        onShowMessage = { scope.launch { snackbarHostState.showSnackbar(it) } },
+                        onLeave = { currentRoute = if (isDoctorClassroom) staffReturnRoute else ROUTE_LEARNING },
+                    )
                     ROUTE_ACCOUNT -> AccountPage()
-                    else -> HomePage(
+                    else -> if (staffSection != null) {
+                        StaffServiceScreen(staffSection, isDoctorPortal, onBack = { currentRoute = staffReturnRoute })
+                    } else HomePage(
                         onOpenTab = { currentRoute = it },
                         onOpenFeature = { currentRoute = routeForFeature(it) },
                         onShowMessage = { message -> scope.launch { snackbarHostState.showSnackbar(message) } },
@@ -299,11 +318,11 @@ private fun routeForFeature(feature: String): String = when (feature) {
 }
 
 private fun staffRouteForFeature(feature: String, isDoctor: Boolean): String? = when (feature) {
-    "home", "faculty", "attendance", "attendance_scan" -> if (isDoctor) ROUTE_DOCTOR else ROUTE_INSTRUCTOR
+    "home", "faculty" -> if (isDoctor) ROUTE_DOCTOR else ROUTE_INSTRUCTOR
+    "attendance", "attendance_scan" -> ROUTE_STAFF_ATTENDANCE
     "live_lecture" -> if (isDoctor) ROUTE_LIVE_LECTURE else null
-    "services", "schedule", "lectures", "grades", "exams", "reader", "library", "active_exam" ->
-        if (isDoctor) ROUTE_DOCTOR_SERVICES else ROUTE_INSTRUCTOR_SERVICES
-    else -> null
+    "services" -> if (isDoctor) ROUTE_DOCTOR_SERVICES else ROUTE_INSTRUCTOR_SERVICES
+    else -> StaffSection.entries.firstOrNull { it.feature == feature }?.route
 }
 
 private fun tabForRoute(route: String): String = when (route) {
@@ -801,13 +820,16 @@ internal fun PortalPage(
     title: String,
     subtitle: String,
     icon: ImageVector,
+    showHeader: Boolean = true,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Column(
         modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 18.dp),
     ) {
-        PortalHeader(title = title, subtitle = subtitle, icon = icon)
-        Spacer(Modifier.height(14.dp))
+        if (showHeader) {
+            PortalHeader(title = title, subtitle = subtitle, icon = icon)
+            Spacer(Modifier.height(14.dp))
+        }
         content()
     }
 }
@@ -817,11 +839,13 @@ internal fun PortalPage(
     titleId: Int,
     subtitleId: Int,
     icon: ImageVector,
+    showHeader: Boolean = true,
     content: @Composable ColumnScope.() -> Unit,
 ) = PortalPage(
     title = stringResource(titleId),
     subtitle = stringResource(subtitleId),
     icon = icon,
+    showHeader = showHeader,
     content = content,
 )
 

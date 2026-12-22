@@ -92,13 +92,13 @@ private data class InstructorService(
     val title: Int,
     val detail: Int,
     val icon: ImageVector,
-    val route: String?,
+    val route: String,
 )
 
 private data class InstructorDrawerItem(
     val title: Int,
     val icon: ImageVector,
-    val route: String? = null,
+    val route: String,
 )
 
 @Composable
@@ -120,11 +120,12 @@ internal fun DoctorDashboardScreen(
 }
 
 @Composable
-private fun StaffDashboardScreen(
+internal fun StaffDashboardScreen(
     isDoctor: Boolean,
     onOpenFeature: (String) -> Unit,
     onOpenTab: (String) -> Unit,
     onShowMessage: (String) -> Unit,
+    attendanceOnly: Boolean = false,
 ) {
     val drawerState = rememberDrawerState(DrawerValue.Closed)
     val scope = rememberCoroutineScope()
@@ -166,8 +167,7 @@ private fun StaffDashboardScreen(
                     onClose = { scope.launch { drawerState.close() } },
                     onNavigate = { item ->
                         scope.launch { drawerState.close() }
-                        if (item.route != null) onOpenFeature(item.route)
-                        else onShowMessage(unavailableMessage)
+                        onOpenFeature(item.route)
                     },
                 )
             },
@@ -192,7 +192,7 @@ private fun StaffDashboardScreen(
                         .padding(top = 14.dp, bottom = 20.dp),
                     verticalArrangement = Arrangement.spacedBy(14.dp),
                 ) {
-                    InstructorProfileCard(isDoctor, performanceLabel)
+                    if (!attendanceOnly) InstructorProfileCard(isDoctor, performanceLabel)
                     InstructorAttendanceCard(
                         attendance = attendance,
                         scannedStudentIds = scannedStudentIds,
@@ -230,13 +230,11 @@ private fun StaffDashboardScreen(
                             }
                         },
                     )
-                    InstructorServices(
-                        isDoctor = isDoctor,
-                        onOpenFeature = onOpenFeature,
-                        onShowMessage = { onShowMessage(unavailableMessage) },
-                    )
-                    InstructorScheduleAndPerformance(performance, performanceLabel, onOpenTab = { onOpenTab("schedule") })
-                    InstructorNews(onOpenFeature = { onShowMessage(unavailableMessage) })
+                    if (!attendanceOnly) {
+                        InstructorServices(isDoctor, onOpenFeature)
+                        InstructorScheduleAndPerformance(performance, performanceLabel, onOpenTab = { onOpenTab("schedule") })
+                        InstructorNews(onOpenFeature = { onShowMessage(unavailableMessage) })
+                    }
                 }
             }
         }
@@ -274,29 +272,8 @@ private fun InstructorDrawer(isDoctor: Boolean, onClose: () -> Unit, onNavigate:
     val navy = colorResource(R.color.academic_navy)
     val profileName = if (isDoctor) R.string.doctor_profile_name else R.string.instructor_profile_name
     val roleHeader = if (isDoctor) R.string.doctor_header else R.string.instructor_header
-    val items = if (isDoctor) {
-        listOf(
-            InstructorDrawerItem(R.string.staff_dashboard, Icons.Default.Home, "home"),
-            InstructorDrawerItem(R.string.doctor_attendance_service, Icons.Default.FactCheck, "attendance"),
-            InstructorDrawerItem(R.string.doctor_lectures_service, Icons.AutoMirrored.Filled.MenuBook, "lectures"),
-            InstructorDrawerItem(R.string.doctor_exams_service, Icons.Default.School, "exams"),
-            InstructorDrawerItem(R.string.doctor_schedule_service, Icons.Default.CalendarMonth, "schedule"),
-            InstructorDrawerItem(R.string.doctor_live_service, Icons.Default.School, "live_lecture"),
-            InstructorDrawerItem(R.string.doctor_review_service, Icons.Default.CheckCircle, "grades"),
-        )
-    } else {
-        listOf(
-            InstructorDrawerItem(R.string.staff_dashboard, Icons.Default.Home, "home"),
-            InstructorDrawerItem(R.string.instructor_attendance_title, Icons.Default.FactCheck, "attendance"),
-            InstructorDrawerItem(R.string.instructor_exams, Icons.Default.School, "exams"),
-            InstructorDrawerItem(R.string.instructor_schedule, Icons.Default.CalendarMonth, "schedule"),
-            InstructorDrawerItem(R.string.instructor_lectures, Icons.AutoMirrored.Filled.MenuBook, "lectures"),
-            InstructorDrawerItem(R.string.instructor_tasks, Icons.AutoMirrored.Filled.Assignment),
-            InstructorDrawerItem(R.string.instructor_materials, Icons.AutoMirrored.Filled.MenuBook, "lectures"),
-            InstructorDrawerItem(R.string.instructor_invigilation, Icons.Default.AssignmentInd),
-            InstructorDrawerItem(R.string.instructor_projects, Icons.Default.Sell),
-        )
-    }
+    val items = listOf(InstructorDrawerItem(R.string.staff_dashboard, Icons.Default.Home, "home")) +
+        staffServices(isDoctor).map { InstructorDrawerItem(it.title, it.icon, it.route) }
 
     ModalDrawerSheet(
         drawerContainerColor = navy,
@@ -492,34 +469,38 @@ private fun InstructorAttendanceCard(
     }
 }
 
+private fun staffServices(isDoctor: Boolean): List<InstructorService> = if (isDoctor) {
+    listOf(
+        InstructorService(R.string.doctor_attendance_service, R.string.doctor_attendance_meta, Icons.Default.FactCheck, "attendance"),
+        InstructorService(R.string.doctor_lectures_service, R.string.doctor_lectures_meta, Icons.AutoMirrored.Filled.MenuBook, "lectures"),
+        InstructorService(R.string.doctor_exams_service, R.string.doctor_exams_meta, Icons.Default.School, "exams"),
+        InstructorService(R.string.doctor_schedule_service, R.string.doctor_schedule_meta, Icons.Default.CalendarMonth, "schedule"),
+        InstructorService(R.string.doctor_live_service, R.string.doctor_live_meta, Icons.Default.School, "live_lecture"),
+        InstructorService(R.string.doctor_review_service, R.string.doctor_review_meta, Icons.Default.CheckCircle, "grades"),
+    )
+} else {
+    listOf(
+        InstructorService(R.string.instructor_attendance_title, R.string.doctor_attendance_meta, Icons.Default.FactCheck, "attendance"),
+        InstructorService(R.string.instructor_schedule, R.string.doctor_schedule_meta, Icons.Default.CalendarMonth, "schedule"),
+        InstructorService(R.string.instructor_exams, R.string.instructor_exams_meta, Icons.Default.School, "exams"),
+        InstructorService(R.string.instructor_lectures, R.string.instructor_lectures_meta, Icons.AutoMirrored.Filled.MenuBook, "lectures"),
+        InstructorService(R.string.instructor_tasks, R.string.instructor_tasks_meta, Icons.AutoMirrored.Filled.Assignment, "tasks"),
+        InstructorService(R.string.instructor_materials, R.string.instructor_materials_meta, Icons.AutoMirrored.Filled.MenuBook, "materials"),
+        InstructorService(R.string.instructor_invigilation, R.string.instructor_invigilation_meta, Icons.Default.AssignmentInd, "invigilation"),
+        InstructorService(R.string.instructor_projects, R.string.instructor_projects_meta, Icons.Default.Sell, "projects"),
+    )
+}
+
 @Composable
-private fun InstructorServices(isDoctor: Boolean, onOpenFeature: (String) -> Unit, onShowMessage: () -> Unit) {
-    val services = if (isDoctor) {
-        listOf(
-            InstructorService(R.string.doctor_attendance_service, R.string.doctor_attendance_meta, Icons.Default.FactCheck, "attendance"),
-            InstructorService(R.string.doctor_lectures_service, R.string.doctor_lectures_meta, Icons.AutoMirrored.Filled.MenuBook, "lectures"),
-            InstructorService(R.string.doctor_exams_service, R.string.doctor_exams_meta, Icons.Default.School, "exams"),
-            InstructorService(R.string.doctor_schedule_service, R.string.doctor_schedule_meta, Icons.Default.CalendarMonth, "schedule"),
-            InstructorService(R.string.doctor_live_service, R.string.doctor_live_meta, Icons.Default.School, "live_lecture"),
-            InstructorService(R.string.doctor_review_service, R.string.doctor_review_meta, Icons.Default.CheckCircle, "grades"),
-        )
-    } else {
-        listOf(
-            InstructorService(R.string.instructor_exams, R.string.instructor_exams_meta, Icons.Default.School, "exams"),
-            InstructorService(R.string.instructor_lectures, R.string.instructor_lectures_meta, Icons.AutoMirrored.Filled.MenuBook, "lectures"),
-            InstructorService(R.string.instructor_tasks, R.string.instructor_tasks_meta, Icons.AutoMirrored.Filled.Assignment, null),
-            InstructorService(R.string.instructor_materials, R.string.instructor_materials_meta, Icons.AutoMirrored.Filled.MenuBook, "lectures"),
-            InstructorService(R.string.instructor_invigilation, R.string.instructor_invigilation_meta, Icons.Default.AssignmentInd, null),
-            InstructorService(R.string.instructor_projects, R.string.instructor_projects_meta, Icons.Default.Sell, null),
-        )
-    }
+private fun InstructorServices(isDoctor: Boolean, onOpenFeature: (String) -> Unit) {
+    val services = staffServices(isDoctor)
     Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
         Text(stringResource(if (isDoctor) R.string.doctor_services_title else R.string.instructor_services_title), color = colorResource(R.color.academic_navy), fontSize = 16.sp, fontWeight = FontWeight.Bold)
         services.chunked(2).forEach { rowItems ->
             Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
                 rowItems.forEach { service ->
                     Card(
-                        modifier = Modifier.weight(1f).clickable { service.route?.let(onOpenFeature) ?: onShowMessage() },
+                        modifier = Modifier.weight(1f).clickable { onOpenFeature(service.route) },
                         colors = CardDefaults.cardColors(containerColor = Color.White),
                         shape = RoundedCornerShape(14.dp),
                         elevation = CardDefaults.cardElevation(1.dp),
@@ -600,9 +581,7 @@ private fun InstructorNews(onOpenFeature: () -> Unit) {
 internal fun StaffServicesScreen(
     isDoctor: Boolean,
     onOpenFeature: (String) -> Unit,
-    onShowMessage: (String) -> Unit,
 ) {
-    val unavailableMessage = stringResource(R.string.instructor_action_unavailable)
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
         Column(
             modifier = Modifier
@@ -621,7 +600,6 @@ internal fun StaffServicesScreen(
             InstructorServices(
                 isDoctor = isDoctor,
                 onOpenFeature = onOpenFeature,
-                onShowMessage = { onShowMessage(unavailableMessage) },
             )
         }
     }
