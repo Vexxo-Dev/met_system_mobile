@@ -69,7 +69,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -360,28 +359,32 @@ internal fun FeesScreen(onShowMessage: (String) -> Unit) {
     }
 }
 
+private data class LibraryMaterial(val title: Int, val meta: Int, val instructor: Int, val filter: Int? = null)
+
 @Composable
 internal fun LibraryScreen(onOpenFeature: (String) -> Unit, onShowMessage: (String) -> Unit) {
     var query by rememberSaveable { mutableStateOf("") }
     var selectedType by rememberSaveable { mutableIntStateOf(0) }
+    val filters = listOf(R.string.library_filter_all, R.string.library_filter_slides, R.string.library_filter_labs, R.string.library_filter_exams)
     val context = LocalContext.current
     val actionSoon = stringResource(R.string.library_action_soon)
     PortalPage(R.string.library_title, R.string.library_semester_current, Icons.AutoMirrored.Filled.MenuBook) {
         OutlinedTextField(value = query, onValueChange = { query = it }, modifier = Modifier.fillMaxWidth(), singleLine = true, leadingIcon = { Icon(Icons.Default.Search, null) }, placeholder = { Text(stringResource(R.string.library_search_hint)) })
-        FilterRow(listOf(R.string.library_filter_all, R.string.library_filter_slides, R.string.library_filter_labs, R.string.library_filter_exams), selectedType) { selectedType = it }
+        FilterRow(filters, selectedType) { selectedType = it }
         PortalSectionTitle(stringResource(R.string.library_reading_shelf), stringResource(R.string.library_subjects), Icons.Default.MenuBook)
         PortalInfoCard(Icons.Default.MenuBook, stringResource(R.string.library_book_os), stringResource(R.string.library_book_os_meta), stringResource(R.string.library_book_os_file), stringResource(R.string.library_open_reader), onClick = { onOpenFeature("reader") })
         Spacer(Modifier.height(8.dp))
         PortalInfoCard(Icons.Default.MenuBook, stringResource(R.string.library_book_algorithms), stringResource(R.string.library_book_algorithms_meta), stringResource(R.string.library_open_reader), stringResource(R.string.library_read_now), onClick = { onOpenFeature("reader") })
         PortalSectionTitle(stringResource(R.string.library_filter_all), stringResource(R.string.library_semester_current), Icons.Default.Folder)
         val materials = listOf(
-            Triple(R.string.library_material_lecture, R.string.library_material_lecture_meta, R.string.library_instructor_lecture),
-            Triple(R.string.library_material_lab, R.string.library_material_lab_meta, R.string.library_instructor_lab),
-            Triple(R.string.library_material_guide, R.string.library_material_guide_meta, R.string.library_instructor_guide),
-            Triple(R.string.library_material_exam, R.string.library_material_exam_meta, R.string.library_instructor_exam),
-        ).filterIndexed { index, _ -> selectedType == 0 || index == selectedType - 1 }
-        val filteredMaterials = materials.filter { triple ->
-            query.isBlank() || (context.getString(triple.first) + context.getString(triple.second)).contains(query.trim(), true)
+            LibraryMaterial(R.string.library_material_lecture, R.string.library_material_lecture_meta, R.string.library_instructor_lecture, R.string.library_filter_slides),
+            LibraryMaterial(R.string.library_material_lab, R.string.library_material_lab_meta, R.string.library_instructor_lab, R.string.library_filter_labs),
+            LibraryMaterial(R.string.library_material_guide, R.string.library_material_guide_meta, R.string.library_instructor_guide),
+            LibraryMaterial(R.string.library_material_exam, R.string.library_material_exam_meta, R.string.library_instructor_exam, R.string.library_filter_exams),
+        )
+        val filteredMaterials = materials.filter { material ->
+            (selectedType == 0 || material.filter == filters[selectedType]) &&
+                (query.isBlank() || (context.getString(material.title) + context.getString(material.meta)).contains(query.trim(), true))
         }
         if (filteredMaterials.isEmpty()) EmptyState(R.string.library_empty_title, R.string.library_empty_body, Icons.Default.Search)
         filteredMaterials.forEach { (title, meta, instructor) ->
@@ -396,15 +399,16 @@ internal fun LibraryScreen(onOpenFeature: (String) -> Unit, onShowMessage: (Stri
 @Composable
 internal fun ActiveExamScreen(onShowMessage: (String) -> Unit) {
     var question by rememberSaveable { mutableIntStateOf(14) }
-    var answer by rememberSaveable { mutableStateOf("B") }
+    var sampleAnswer by rememberSaveable { mutableStateOf<String?>("B") }
+    var flagged by rememberSaveable { mutableStateOf(intArrayOf(15)) }
     var secondsLeft by rememberSaveable { mutableIntStateOf(28 * 60 + 42) }
     var showSubmit by rememberSaveable { mutableStateOf(false) }
     var showScratchpad by rememberSaveable { mutableStateOf(false) }
     var submitted by rememberSaveable { mutableStateOf(false) }
     val submittedMessage = stringResource(R.string.active_exam_submitted)
     val actionSoon = stringResource(R.string.active_exam_action_soon)
-    val flagged = remember { mutableStateListOf(15) }
-    val answered = remember { mutableStateListOf<Int>().apply { addAll(1..14) } }
+    // Questions 1–13 are already answered in the demo. Only question 14 is editable.
+    val answeredCount = if (sampleAnswer == null) 13 else 14
     LaunchedEffect(submitted) {
         while (!submitted && secondsLeft > 0) { delay(1000); secondsLeft-- }
         if (secondsLeft == 0 && !submitted) showSubmit = true
@@ -421,16 +425,17 @@ internal fun ActiveExamScreen(onShowMessage: (String) -> Unit) {
                 Text(stringResource(R.string.active_exam_time_label), color = colorResource(R.color.academic_blue_light), fontSize = 12.sp)
                 Text(stringResource(R.string.active_exam_time_format, secondsLeft / 60, secondsLeft % 60), color = Color.White, fontSize = 32.sp, fontWeight = FontWeight.Bold)
                 Text(stringResource(R.string.active_exam_switch_warning), color = Color.White.copy(alpha = .85f), fontSize = 12.sp)
-                Text(stringResource(R.string.active_exam_summary, answered.size, flagged.size, 25 - answered.size), color = colorResource(R.color.academic_blue_light), fontSize = 12.sp, modifier = Modifier.padding(top = 8.dp))
+                Text(stringResource(R.string.active_exam_summary, answeredCount, flagged.size, 25 - answeredCount), color = colorResource(R.color.academic_blue_light), fontSize = 12.sp, modifier = Modifier.padding(top = 8.dp))
             }
         }
         PortalSectionTitle(stringResource(R.string.active_exam_navigator), stringResource(R.string.active_exam_tap_jump), Icons.Default.Apps)
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             (1..25).forEach { number ->
                 val active = number == question
-                val bg = when { active -> colorResource(R.color.academic_navy); number in flagged -> colorResource(R.color.academic_amber); number in answered -> colorResource(R.color.academic_blue); else -> Color.White }
+                val answered = number <= answeredCount
+                val bg = when { active -> colorResource(R.color.academic_navy); number in flagged -> colorResource(R.color.academic_amber); answered -> colorResource(R.color.academic_blue); else -> Color.White }
                 Surface(color = bg, shape = CircleShape, modifier = Modifier.size(40.dp).clickable { question = number }) {
-                    Box(contentAlignment = Alignment.Center) { Text(if (number in flagged) "⚑" else number.toString(), color = if (active || number in answered) Color.White else colorResource(R.color.academic_navy), fontWeight = FontWeight.Bold, fontSize = 12.sp) }
+                    Box(contentAlignment = Alignment.Center) { Text(if (number in flagged) "⚑" else number.toString(), color = if (active || answered) Color.White else colorResource(R.color.academic_navy), fontWeight = FontWeight.Bold, fontSize = 12.sp) }
                 }
             }
         }
@@ -445,28 +450,33 @@ internal fun ActiveExamScreen(onShowMessage: (String) -> Unit) {
                 }
             }
             answerLabels.forEach { (key, label) ->
-                Card(modifier = Modifier.fillMaxWidth().padding(top = 8.dp).clickable { answer = key; if (question !in answered) answered.add(question) }, colors = CardDefaults.cardColors(containerColor = if (answer == key) colorResource(R.color.academic_blue_light) else Color.White)) {
+                Card(modifier = Modifier.fillMaxWidth().padding(top = 8.dp).clickable(enabled = !submitted) { sampleAnswer = key }, colors = CardDefaults.cardColors(containerColor = if (sampleAnswer == key) colorResource(R.color.academic_blue_light) else Color.White)) {
                     Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                        RadioButton(selected = answer == key, onClick = { answer = key; if (question !in answered) answered.add(question) })
+                        RadioButton(selected = sampleAnswer == key, enabled = !submitted, onClick = { sampleAnswer = key })
                         Column(Modifier.weight(1f)) { Text(stringResource(label), color = colorResource(R.color.academic_navy), fontWeight = FontWeight.SemiBold, fontSize = 14.sp); Text(stringResource(when (key) { "A" -> R.string.active_exam_option_a_ar; "B" -> R.string.active_exam_option_b_ar; "C" -> R.string.active_exam_option_c_ar; else -> R.string.active_exam_option_d_ar }), color = colorResource(R.color.academic_muted), fontSize = 12.sp) }
                     }
                 }
             }
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            TextButton(onClick = { if (!flagged.remove(question)) flagged.add(question) }) { Text(stringResource(if (question in flagged) R.string.active_exam_unmark_review else R.string.active_exam_mark_review)) }
-            TextButton(onClick = { answer = ""; answered.remove(question) }) { Text(stringResource(R.string.active_exam_clear)) }
+            TextButton(
+                onClick = { flagged = if (question in flagged) flagged.filterNot { it == question }.toIntArray() else flagged + question },
+                enabled = !submitted,
+            ) { Text(stringResource(if (question in flagged) R.string.active_exam_unmark_review else R.string.active_exam_mark_review)) }
+            TextButton(onClick = { sampleAnswer = null }, enabled = !submitted && question == 14 && sampleAnswer != null) {
+                Text(stringResource(R.string.active_exam_clear))
+            }
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             OutlinedButton(onClick = { question = (question - 1).coerceAtLeast(1) }, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.active_exam_previous)) }
             Button(onClick = { question = (question + 1).coerceAtMost(25) }, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.active_exam_next)) }
         }
-        OutlinedButton(onClick = { showScratchpad = true }, modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) { Text(stringResource(R.string.active_exam_scratchpad)) }
-        PortalSectionTitle(stringResource(R.string.active_exam_ready), stringResource(R.string.active_exam_summary, answered.size, flagged.size, 25 - answered.size), Icons.Default.CheckCircle)
+        OutlinedButton(onClick = { showScratchpad = true }, enabled = !submitted, modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) { Text(stringResource(R.string.active_exam_scratchpad)) }
+        PortalSectionTitle(stringResource(R.string.active_exam_ready), stringResource(R.string.active_exam_summary, answeredCount, flagged.size, 25 - answeredCount), Icons.Default.CheckCircle)
         Button(onClick = { showSubmit = true }, enabled = !submitted, modifier = Modifier.fillMaxWidth()) { Text(stringResource(if (submitted) R.string.active_exam_submitted else R.string.active_exam_submit)) }
     }
-    if (showSubmit) AlertDialog(onDismissRequest = { showSubmit = false }, title = { Text(stringResource(R.string.active_exam_submit_title)) }, text = { Text(stringResource(R.string.active_exam_submit_body, answered.size, flagged.size)) }, confirmButton = { TextButton(onClick = { submitted = true; showSubmit = false; onShowMessage(submittedMessage) }) { Text(stringResource(R.string.active_exam_confirm_submit)) } }, dismissButton = { TextButton(onClick = { showSubmit = false }) { Text(stringResource(R.string.active_exam_cancel)) } })
-    if (showScratchpad) ScratchpadDialog(onDismiss = { showScratchpad = false }, onSaved = { showScratchpad = false; onShowMessage(actionSoon) })
+    if (showSubmit) AlertDialog(onDismissRequest = { showSubmit = false }, title = { Text(stringResource(R.string.active_exam_submit_title)) }, text = { Text(stringResource(R.string.active_exam_submit_body, answeredCount, flagged.size)) }, confirmButton = { TextButton(onClick = { submitted = true; showSubmit = false; onShowMessage(submittedMessage) }) { Text(stringResource(R.string.active_exam_confirm_submit)) } }, dismissButton = { TextButton(onClick = { showSubmit = false }) { Text(stringResource(R.string.active_exam_cancel)) } })
+    if (showScratchpad && !submitted) ScratchpadDialog(onDismiss = { showScratchpad = false }, onSaved = { showScratchpad = false; onShowMessage(actionSoon) })
 }
 
 @Composable

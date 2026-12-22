@@ -758,7 +758,6 @@
     <string name="instructor_students">الطلاب</string>
     <string name="instructor_lectures_count">6</string>
     <string name="instructor_lectures">المحاضرات</string>
-    <string name="instructor_performance_count">94%%</string>
     <string name="instructor_performance">أدائي</string>
     <string name="instructor_basic_info">البيانات الأساسية</string>
     <string name="instructor_change_password">تغيير كلمة المرور</string>
@@ -814,7 +813,6 @@
     <string name="doctor_id">DOC-1094</string>
     <string name="doctor_courses_count">3</string>
     <string name="doctor_lectures_count">4</string>
-    <string name="doctor_performance_count">93.6%%</string>
     <string name="doctor_services_title">خدمات الدكتور</string>
     <string name="doctor_attendance_service">رصد حضور الطلاب</string>
     <string name="doctor_lectures_service">إدارة المحاضرات</string>

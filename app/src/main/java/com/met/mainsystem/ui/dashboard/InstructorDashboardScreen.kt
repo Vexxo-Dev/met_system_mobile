@@ -85,6 +85,7 @@ import com.google.mlkit.vision.barcode.common.Barcode
 import com.google.mlkit.vision.codescanner.GmsBarcodeScannerOptions
 import com.google.mlkit.vision.codescanner.GmsBarcodeScanning
 import com.met.mainsystem.ui.attendance.LocalQrAttendanceStore
+import java.text.NumberFormat
 import kotlinx.coroutines.launch
 
 private data class InstructorService(
@@ -136,7 +137,7 @@ private fun StaffDashboardScreen(
             .build()
         GmsBarcodeScanning.getClient(context, options)
     }
-    var attendance by rememberSaveable { mutableStateOf(listOf(true, true, true, false, false)) }
+    var attendance by rememberSaveable { mutableStateOf(attendanceStore.rosterAttendance()) }
     var scannedStudentIds by rememberSaveable { mutableStateOf(attendanceStore.studentIds()) }
     var scannerOpening by rememberSaveable { mutableStateOf(false) }
 
@@ -152,6 +153,9 @@ private fun StaffDashboardScreen(
     val scanErrorMessage = stringResource(R.string.instructor_scan_qr_error)
     val invalidQrMessage = stringResource(R.string.instructor_scan_qr_invalid)
     val duplicateQrMessage = stringResource(R.string.instructor_scan_qr_duplicate)
+    val performance = if (isDoctor) 0.936f else 0.94f
+    val performanceLabel = NumberFormat.getPercentInstance().apply { maximumFractionDigits = 1 }
+        .format(performance.toDouble())
 
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
         ModalNavigationDrawer(
@@ -188,7 +192,7 @@ private fun StaffDashboardScreen(
                         .padding(top = 14.dp, bottom = 20.dp),
                     verticalArrangement = Arrangement.spacedBy(14.dp),
                 ) {
-                    InstructorProfileCard(isDoctor)
+                    InstructorProfileCard(isDoctor, performanceLabel)
                     InstructorAttendanceCard(
                         attendance = attendance,
                         scannedStudentIds = scannedStudentIds,
@@ -196,7 +200,10 @@ private fun StaffDashboardScreen(
                         onAttendanceChange = { index, present ->
                             attendance = attendance.toMutableList().also { it[index] = present }
                         },
-                        onSave = { onShowMessage(attendanceSavedMessage) },
+                        onSave = {
+                            attendanceStore.saveRosterAttendance(attendance)
+                            onShowMessage(attendanceSavedMessage)
+                        },
                         onScan = {
                             if (!scannerOpening) {
                                 scannerOpening = true
@@ -228,7 +235,7 @@ private fun StaffDashboardScreen(
                         onOpenFeature = onOpenFeature,
                         onShowMessage = { onShowMessage(unavailableMessage) },
                     )
-                    InstructorScheduleAndPerformance(onOpenTab = { onOpenTab("schedule") })
+                    InstructorScheduleAndPerformance(performance, performanceLabel, onOpenTab = { onOpenTab("schedule") })
                     InstructorNews(onOpenFeature = { onShowMessage(unavailableMessage) })
                 }
             }
@@ -340,7 +347,7 @@ private fun InstructorDrawer(isDoctor: Boolean, onClose: () -> Unit, onNavigate:
 }
 
 @Composable
-private fun InstructorProfileCard(isDoctor: Boolean) {
+private fun InstructorProfileCard(isDoctor: Boolean, performanceLabel: String) {
     val navy = colorResource(R.color.academic_navy)
     val blue = colorResource(R.color.academic_blue)
     val name = if (isDoctor) R.string.doctor_profile_name else R.string.instructor_profile_name
@@ -348,7 +355,6 @@ private fun InstructorProfileCard(isDoctor: Boolean) {
     val staffId = if (isDoctor) R.string.doctor_id else R.string.instructor_id
     val courseCount = if (isDoctor) R.string.doctor_courses_count else R.string.instructor_courses_count
     val lectureCount = if (isDoctor) R.string.doctor_lectures_count else R.string.instructor_lectures_count
-    val performance = if (isDoctor) R.string.doctor_performance_count else R.string.instructor_performance_count
     Card(
         colors = CardDefaults.cardColors(containerColor = Color.White),
         shape = RoundedCornerShape(18.dp),
@@ -371,10 +377,10 @@ private fun InstructorProfileCard(isDoctor: Boolean) {
             }
             Surface(color = colorResource(R.color.academic_canvas), shape = RoundedCornerShape(12.dp)) {
                 Row(modifier = Modifier.fillMaxWidth().padding(vertical = 10.dp, horizontal = 2.dp)) {
-                    InstructorMetric(courseCount, R.string.instructor_courses, Modifier.weight(1f))
-                    InstructorMetric(R.string.instructor_students_count, R.string.instructor_students, Modifier.weight(1f))
-                    InstructorMetric(lectureCount, R.string.instructor_lectures, Modifier.weight(1f))
-                    InstructorMetric(performance, R.string.instructor_performance, Modifier.weight(1f))
+                    InstructorMetric(stringResource(courseCount), R.string.instructor_courses, Modifier.weight(1f))
+                    InstructorMetric(stringResource(R.string.instructor_students_count), R.string.instructor_students, Modifier.weight(1f))
+                    InstructorMetric(stringResource(lectureCount), R.string.instructor_lectures, Modifier.weight(1f))
+                    InstructorMetric(performanceLabel, R.string.instructor_performance, Modifier.weight(1f))
                 }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -386,9 +392,9 @@ private fun InstructorProfileCard(isDoctor: Boolean) {
 }
 
 @Composable
-private fun InstructorMetric(value: Int, label: Int, modifier: Modifier = Modifier) {
+private fun InstructorMetric(value: String, label: Int, modifier: Modifier = Modifier) {
     Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(stringResource(value), color = colorResource(R.color.academic_navy), fontSize = 15.sp, fontWeight = FontWeight.Bold)
+        Text(value, color = colorResource(R.color.academic_navy), fontSize = 15.sp, fontWeight = FontWeight.Bold)
         Text(stringResource(label), color = colorResource(R.color.academic_muted), fontSize = 9.sp, textAlign = TextAlign.Center, maxLines = 1)
     }
 }
@@ -536,7 +542,7 @@ private fun InstructorServices(isDoctor: Boolean, onOpenFeature: (String) -> Uni
 }
 
 @Composable
-private fun InstructorScheduleAndPerformance(onOpenTab: () -> Unit) {
+private fun InstructorScheduleAndPerformance(performance: Float, performanceLabel: String, onOpenTab: () -> Unit) {
     val navy = colorResource(R.color.academic_navy)
     Card(colors = CardDefaults.cardColors(containerColor = Color.White), shape = RoundedCornerShape(16.dp), elevation = CardDefaults.cardElevation(1.dp), modifier = Modifier.clickable(onClick = onOpenTab)) {
         Column(modifier = Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -563,8 +569,8 @@ private fun InstructorScheduleAndPerformance(onOpenTab: () -> Unit) {
             }
             Text(stringResource(R.string.instructor_lecture_completion), color = colorResource(R.color.academic_muted), fontSize = 11.sp)
             Row(verticalAlignment = Alignment.CenterVertically) {
-                androidx.compose.material3.LinearProgressIndicator(progress = { .94f }, modifier = Modifier.weight(1f).height(7.dp), color = colorResource(R.color.academic_blue), trackColor = colorResource(R.color.academic_tonal))
-                Text(stringResource(R.string.instructor_performance_count), color = navy, fontSize = 11.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(start = 9.dp))
+                androidx.compose.material3.LinearProgressIndicator(progress = { performance }, modifier = Modifier.weight(1f).height(7.dp), color = colorResource(R.color.academic_blue), trackColor = colorResource(R.color.academic_tonal))
+                Text(performanceLabel, color = navy, fontSize = 11.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(start = 9.dp))
             }
         }
     }
