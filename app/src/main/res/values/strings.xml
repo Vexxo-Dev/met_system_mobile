@@ -808,14 +808,14 @@
     <string name="instructor_account">حسابي</string>
     <string name="instructor_action_unavailable">هذه الخدمة غير متاحة حاليًا. اختر خدمة أخرى.</string>
     <string name="instructor_logout_unavailable">تسجيل الخروج غير متاح حاليًا. تواصل مع مسؤول النظام.</string>
-    <string name="doctor_header">بوابة الطبيب</string>
+    <string name="doctor_header">بوابة الدكتور</string>
     <string name="doctor_profile_name">أ.د. عمرو خالد</string>
-    <string name="doctor_role_department">طبيب • كلية الحاسبات والذكاء الاصطناعي</string>
+    <string name="doctor_role_department">أستاذ دكتور • كلية الحاسبات والذكاء الاصطناعي</string>
     <string name="doctor_id">DOC-1094</string>
     <string name="doctor_courses_count">3</string>
     <string name="doctor_lectures_count">4</string>
     <string name="doctor_performance_count">93.6%%</string>
-    <string name="doctor_services_title">خدمات الطبيب</string>
+    <string name="doctor_services_title">خدمات الدكتور</string>
     <string name="doctor_attendance_service">رصد حضور الطلاب</string>
     <string name="doctor_lectures_service">إدارة المحاضرات</string>
     <string name="doctor_exams_service">الامتحانات</string>

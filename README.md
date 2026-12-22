@@ -90,6 +90,13 @@ The Wear OS demo needs an emulator or device with Google Play services paired to
 - [Stitch design exports](docs/stitch/uni-mate/README.md) — 14 portal screen references (HTML + PNG).
 - Design process docs: [design brief](docs/design-brief.md), [design tokens](docs/design-tokens.md), [UX vocabulary](docs/ux-vocabulary.md), [interaction system](docs/interaction-system.md), [flow doc convention](docs/flow-doc-convention.md).
 
+## Contributors
+
+- ياسين أحمد أمين عباس جعفر عباس
+- أبرام هاني أنيس يوسف إبراهيم
+- أحمد البسيوني محمد تعلب
+- ندي السعيد علي العوضي
+
 ## CI
 
 The [Android CI workflow](.github/workflows/android-build.yml) runs on every push, on pull requests to `main`, and on manual dispatch. It runs `testDebugUnitTest`, builds the debug APK, uploads it as an artifact, and attaches it to a GitHub Release for `v*` tags. The Wear OS module is not built by CI yet.

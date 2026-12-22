@@ -374,7 +374,7 @@ Tapping any session opens **Lectures & Sections**.
 
 ### 7.3 Doctor dashboard (`DOC-1094`)
 
-- Profile: أ.د. عمرو خالد, “طبيب • كلية الحاسبات والذكاء الاصطناعي”, DOC-1094.
+- Profile: أ.د. عمرو خالد, “أستاذ دكتور • كلية الحاسبات والذكاء الاصطناعي”, DOC-1094.
 - Metrics: 3 courses, 4 lectures, 93.6% performance.
 - Same attendance card and scanner behaviour.
 - Six services: student attendance, lecture management, exams, schedule, live lecture, grade review — all of which switch to the Services tab.
