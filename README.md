@@ -106,7 +106,7 @@ The [Android CI workflow](.github/workflows/android-build.yml) runs on every pus
 - No backend, authentication, session or database — every student account sees the same demo data.
 - Any password of 6+ characters is accepted; Admin has no dedicated portal.
 - Payments, downloads, PDF export, audio/video playback and sharing are placeholders.
-- The staff portals only have Dashboard and Services tabs; service taps switch to the Services tab.
+- The staff portals have Dashboard and Services tabs. The doctor can open the local live classroom from either tab.
 - The Wear attendance receipt writer exists but is not called by the UI, so the watch normally shows "No new attendance record yet."
 
 See [Known limitations and next steps](docs/application-and-wear-os-documentation.md#13-known-limitations-and-next-steps) for the complete list.

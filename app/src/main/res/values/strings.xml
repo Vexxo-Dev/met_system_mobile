@@ -119,6 +119,7 @@
     <string name="nav_learning">التعليم</string>
     <string name="nav_account">حسابي</string>
     <string name="dashboard_notifications">3 unread notifications</string>
+    <string name="portal_notifications_title">Notifications</string>
     <string name="course_percent">%1$d%%</string>
     <string name="dashboard_semester_chip">●  Fall Semester 2024</string>
     <string name="dashboard_qr_glyph">▦&#10;ID QR</string>
@@ -493,6 +494,7 @@
     <string name="attendance_overall_label">Overall Rate</string>
     <string name="attendance_rate_ar">نسبة الحضور الإجمالية لجميع المساقات</string>
     <string name="attendance_total_sessions">48</string>
+    <string name="attendance_total_sessions_label">Total sessions</string>
     <string name="attendance_attended">45</string>
     <string name="attendance_excused">2</string>
     <string name="attendance_unexcused">1</string>
@@ -632,6 +634,7 @@
     <string name="exams_secure_session">Secure Session</string>
     <string name="exams_monitored">Monitored</string>
     <string name="exams_enter_secure">Enter Secure Exam Browser</string>
+    <string name="exams_upcoming_unavailable">This scheduled exam is not open yet.</string>
     <string name="exams_average_title">Online Testing Average</string>
     <string name="exams_average">91.4%</string>
     <string name="exams_top_class">Top 5% Class</string>
@@ -1008,7 +1011,8 @@
     <string name="reader_course">CS302 • Operating Systems</string>
     <string name="reader_document">Lecture 07: Virtual Memory</string>
     <string name="reader_zoom">100%</string>
-    <string name="reader_page_progress">Page %1$d of 42 • Slide %1$d/42 (%2$d%%)</string>
+    <string name="reader_page_progress">Page %1$d of %2$d • %3$d%%</string>
+    <string name="reader_preview_unavailable">This material does not have an offline preview.</string>
     <string name="reader_audio_title">Dr. Amr’s Voice Note</string>
     <string name="reader_audio_duration">01:42</string>
     <string name="reader_audio_summary">Explains Inverted Hash Lookup logic</string>
@@ -1016,6 +1020,8 @@
     <string name="reader_slide">SLIDE #%1$d</string>
     <string name="reader_slide_title">Inverted Page Tables &amp; Hashing Functions</string>
     <string name="reader_slide_body">Address translation structure for 64-bit systems with high physical memory scaling.</string>
+    <string name="reader_second_slide_title">Handling Hash Collisions</string>
+    <string name="reader_second_slide_body">Different process and page pairs can hash to the same bucket. Compare both identifiers against each candidate entry to find the matching frame. If no entry matches, the system checks whether the page must be loaded into memory.</string>
     <string name="reader_diagram_title">HARDWARE TRANSLATION ARCHITECTURE</string>
     <string name="reader_diagram_labels">PID • p (Page) • d (Offset) → Hash Function → Frame (i)</string>
     <string name="reader_positive_note">Reduces memory overhead significantly needed to track virtual-to-physical address mappings because entries match physical frames rather than vast virtual space.</string>
@@ -1024,7 +1030,7 @@
     <string name="reader_personal_note_author">Tariq (You) • Added Today, 11:20 AM</string>
     <string name="reader_personal_note">Important: Review the hash collision chaining mechanism for Midterm 2. Exam question from Fall 2023 was directly about hash anchors.</string>
     <string name="reader_note_tag">Midterm Review • #Ch09</string>
-    <string name="reader_personal_notes">3 Personal Notes</string>
+    <string name="reader_personal_notes">Personal Notes</string>
     <string name="reader_search_slides">Search in Slides</string>
     <string name="reader_search_action">Search</string>
     <string name="reader_export_pdf">Export PDF</string>

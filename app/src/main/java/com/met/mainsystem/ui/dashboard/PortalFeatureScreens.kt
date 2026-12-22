@@ -1,5 +1,9 @@
 package com.met.mainsystem.ui.dashboard
 
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -96,7 +100,7 @@ private val courseFilterIds = listOf(
 )
 
 @Composable
-internal fun LecturesSectionsScreen(onOpenFeature: (String) -> Unit, onShowMessage: (String) -> Unit) {
+internal fun LecturesSectionsScreen(onOpenDocument: (Int, Int) -> Unit, onShowMessage: (String) -> Unit) {
     var selectedFilter by rememberSaveable { mutableIntStateOf(0) }
     val context = LocalContext.current
     PortalPage(R.string.lectures_title, R.string.lectures_subtitle_ar, Icons.Default.School) {
@@ -113,11 +117,17 @@ internal fun LecturesSectionsScreen(onOpenFeature: (String) -> Unit, onShowMessa
             Triple(R.string.lectures_course_hu102, R.string.lectures_course_hu102_ar, "Math"),
         )
         courses.filter { selectedFilter == 0 || (selectedFilter == 1 && it.third == "CS") || (selectedFilter == 2 && it.third == "IT") || (selectedFilter == 3 && it.third == "Math") }.forEach { (name, arabic, _) ->
-            PortalInfoCard(Icons.Default.MenuBook, stringResource(name), stringResource(arabic), stringResource(R.string.lectures_instructor_name) + " • " + stringResource(R.string.lectures_office), stringResource(R.string.lectures_course_head), onClick = { onOpenFeature("reader") })
+            PortalInfoCard(Icons.Default.MenuBook, stringResource(name), stringResource(arabic), stringResource(R.string.lectures_instructor_name) + " • " + stringResource(R.string.lectures_office), stringResource(R.string.lectures_course_head), onClick = {
+                if (name == R.string.lectures_course_cs302) {
+                    onOpenDocument(R.string.reader_document, R.string.reader_course)
+                } else {
+                    onOpenDocument(name, arabic)
+                }
+            })
             Spacer(Modifier.height(9.dp))
         }
         PortalSectionTitle(stringResource(R.string.lectures_next_title), stringResource(R.string.lectures_next_badge), Icons.Default.CalendarMonth)
-        PortalInfoCard(Icons.Default.CalendarMonth, stringResource(R.string.lectures_next_time), stringResource(R.string.lectures_next_title), stringResource(R.string.lectures_location) + " • " + stringResource(R.string.lectures_duration), stringResource(R.string.lectures_slides_download), onClick = { onOpenFeature("reader") })
+        PortalInfoCard(Icons.Default.CalendarMonth, stringResource(R.string.lectures_next_time), stringResource(R.string.lectures_next_title), stringResource(R.string.lectures_location) + " • " + stringResource(R.string.lectures_duration), stringResource(R.string.lectures_slides_download), onClick = { onOpenDocument(R.string.lectures_next_title, R.string.lectures_course_cs301) })
         Spacer(Modifier.height(12.dp))
         PortalInfoCard(Icons.Default.Groups, stringResource(R.string.lectures_ta_name), stringResource(R.string.lectures_ta_meta), stringResource(R.string.lectures_timeline_title), stringResource(R.string.lectures_reminder), onClick = { onShowMessage(context.getString(R.string.msg_coming_soon)) })
         Spacer(Modifier.height(10.dp))
@@ -180,7 +190,7 @@ internal fun AttendanceScreen(onShowMessage: (String) -> Unit) {
                 Text(stringResource(R.string.attendance_rate_ar), color = colorResource(R.color.academic_blue_light), fontSize = 12.sp, modifier = Modifier.padding(top = 3.dp))
             }
         }
-        MetricRow(R.string.attendance_total_sessions, R.string.attendance_total_sessions, R.string.attendance_attended_label, R.string.attendance_attended)
+        MetricRow(R.string.attendance_total_sessions_label, R.string.attendance_total_sessions, R.string.attendance_attended_label, R.string.attendance_attended)
         PortalSectionTitle(stringResource(R.string.attendance_courses_title), stringResource(R.string.attendance_courses_count), Icons.Default.MenuBook)
         val courses = listOf(
             Triple(R.string.attendance_course_cs301, R.string.attendance_rate_100, R.string.attendance_safe_detail),
@@ -190,7 +200,8 @@ internal fun AttendanceScreen(onShowMessage: (String) -> Unit) {
             Triple(R.string.attendance_course_hu102, R.string.attendance_rate_100, R.string.attendance_perfect_record),
         )
         courses.forEach { (course, rate, status) ->
-            PortalInfoCard(Icons.Default.EventBusy, stringResource(course), stringResource(rate), stringResource(status), stringResource(R.string.attendance_safe))
+            val badge = if (course == R.string.attendance_course_it204) R.string.attendance_warning else R.string.attendance_safe
+            PortalInfoCard(Icons.Default.EventBusy, stringResource(course), stringResource(rate), stringResource(status), stringResource(badge))
             Spacer(Modifier.height(8.dp))
         }
         PortalSectionTitle(stringResource(R.string.attendance_history_title), stringResource(R.string.attendance_history_ar), Icons.Default.CalendarMonth)
@@ -272,7 +283,7 @@ internal fun UniversityServicesScreen(onOpenFeature: (String) -> Unit, onShowMes
 }
 
 @Composable
-internal fun LearningCenterScreen(onOpenFeature: (String) -> Unit) {
+internal fun LearningCenterScreen(onOpenFeature: (String) -> Unit, onOpenDocument: (Int, Int) -> Unit) {
     PortalPage(R.string.learning_center_title, R.string.learning_current_term, Icons.AutoMirrored.Filled.MenuBook) {
         Surface(color = colorResource(R.color.academic_navy), shape = RoundedCornerShape(22.dp), modifier = Modifier.fillMaxWidth()) {
             Column(Modifier.padding(18.dp)) {
@@ -282,12 +293,12 @@ internal fun LearningCenterScreen(onOpenFeature: (String) -> Unit) {
             }
         }
         PortalSectionTitle(stringResource(R.string.learning_live_title), stringResource(R.string.learning_live_badge), Icons.Default.LiveTv)
-        PortalInfoCard(Icons.Default.LiveTv, stringResource(R.string.learning_live_course), stringResource(R.string.learning_live_meta), stringResource(R.string.learning_instructor), stringResource(R.string.learning_join_now), onClick = { onOpenFeature("live_lecture") })
+        PortalInfoCard(Icons.Default.LiveTv, stringResource(R.string.live_lecture_course), stringResource(R.string.learning_live_meta), stringResource(R.string.live_lecture_professor), stringResource(R.string.learning_join_now), onClick = { onOpenFeature("live_lecture") })
         Button(onClick = { onOpenFeature("live_lecture") }, modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) { Text(stringResource(R.string.learning_join_now)) }
         PortalSectionTitle(stringResource(R.string.learning_materials_title), stringResource(R.string.learning_recent_lectures), Icons.AutoMirrored.Filled.MenuBook)
         DestinationRow(Icons.AutoMirrored.Filled.MenuBook, stringResource(R.string.learning_material_algorithms), stringResource(R.string.learning_material_algorithms_meta)) { onOpenFeature("library") }
         Spacer(Modifier.height(8.dp))
-        DestinationRow(Icons.Default.MenuBook, stringResource(R.string.learning_material_database), stringResource(R.string.learning_material_database_meta)) { onOpenFeature("reader") }
+        DestinationRow(Icons.Default.MenuBook, stringResource(R.string.learning_material_database), stringResource(R.string.learning_material_database_meta)) { onOpenDocument(R.string.learning_material_database, R.string.learning_material_database_meta) }
         Spacer(Modifier.height(8.dp))
         DestinationRow(Icons.Default.MenuBook, stringResource(R.string.learning_material_networks), stringResource(R.string.learning_material_networks_meta)) { onOpenFeature("library") }
         PortalSectionTitle(stringResource(R.string.learning_quick_quiz_title), stringResource(R.string.learning_quick_quiz_body), Icons.Default.Quiz)
@@ -298,12 +309,12 @@ internal fun LearningCenterScreen(onOpenFeature: (String) -> Unit) {
 }
 
 @Composable
-internal fun ExamsScreen(onOpenFeature: (String) -> Unit) {
+internal fun ExamsScreen(onOpenFeature: (String) -> Unit, onOpenDocument: (Int, Int) -> Unit) {
     PortalPage(R.string.exams_title, R.string.exams_subtitle, Icons.Default.Quiz) {
         PortalSectionTitle(stringResource(R.string.exams_upcoming_title), stringResource(R.string.exams_upcoming_count), Icons.Default.CalendarMonth)
-        PortalInfoCard(Icons.Default.Timer, stringResource(R.string.dashboard_midterm), stringResource(R.string.dashboard_exam_time), stringResource(R.string.dashboard_exam_course), stringResource(R.string.dashboard_exam_location), onClick = { onOpenFeature("active_exam") })
-        Button(onClick = { onOpenFeature("active_exam") }, modifier = Modifier.fillMaxWidth().padding(top = 10.dp)) { Text(stringResource(R.string.exams_enter_secure)) }
-        PortalInfoCard(Icons.Default.LiveTv, stringResource(R.string.exams_live_title), stringResource(R.string.exams_live_remaining), stringResource(R.string.exams_live_notice), stringResource(R.string.exams_enter_secure), onClick = { onOpenFeature("active_exam") })
+        PortalInfoCard(Icons.Default.Timer, stringResource(R.string.dashboard_midterm), stringResource(R.string.dashboard_exam_time), stringResource(R.string.dashboard_exam_course), stringResource(R.string.dashboard_exam_location))
+        Text(stringResource(R.string.exams_upcoming_unavailable), color = colorResource(R.color.academic_muted), modifier = Modifier.padding(vertical = 10.dp))
+        PortalInfoCard(Icons.Default.LiveTv, stringResource(R.string.exams_live_title), stringResource(R.string.exams_live_now), stringResource(R.string.exams_live_course), stringResource(R.string.exams_enter_secure), onClick = { onOpenFeature("active_exam") })
         PortalSectionTitle(stringResource(R.string.exams_history_title), stringResource(R.string.exams_completed), Icons.Default.CheckCircle)
         val history = listOf(
             Triple(R.string.exams_history_se401, R.string.exams_history_se401_meta, R.string.exams_score_19),
@@ -314,7 +325,7 @@ internal fun ExamsScreen(onOpenFeature: (String) -> Unit) {
             PortalInfoCard(Icons.Default.Quiz, stringResource(title), stringResource(meta), stringResource(R.string.exams_verified), stringResource(badge))
             Spacer(Modifier.height(8.dp))
         }
-        DestinationRow(Icons.AutoMirrored.Filled.MenuBook, stringResource(R.string.library_material_exam), stringResource(R.string.library_material_exam_meta)) { onOpenFeature("reader") }
+        DestinationRow(Icons.AutoMirrored.Filled.MenuBook, stringResource(R.string.library_material_exam), stringResource(R.string.library_material_exam_meta)) { onOpenDocument(R.string.library_material_exam, R.string.library_material_exam_meta) }
     }
 }
 
@@ -329,8 +340,11 @@ internal fun FacultyScreen(onOpenFeature: (String) -> Unit, onShowMessage: (Stri
 
 @Composable
 internal fun FeesScreen(onShowMessage: (String) -> Unit) {
+    val context = LocalContext.current
     val paymentAction = stringResource(R.string.fees_action_soon)
     val copiedMessage = stringResource(R.string.fees_copied)
+    val serviceCodeLabel = stringResource(R.string.fees_service_code)
+    val serviceCode = stringResource(R.string.fees_service_code_value)
     PortalPage(R.string.fees_title, R.string.fees_subtitle, Icons.Default.AccountBalanceWallet) {
         Text(stringResource(R.string.fees_department) + " • " + stringResource(R.string.fees_year), color = colorResource(R.color.academic_muted), fontSize = 12.sp)
         Surface(color = colorResource(R.color.academic_navy), shape = RoundedCornerShape(20.dp), modifier = Modifier.fillMaxWidth().padding(top = 12.dp)) {
@@ -352,7 +366,12 @@ internal fun FeesScreen(onShowMessage: (String) -> Unit) {
             Spacer(Modifier.height(8.dp))
         }
         PortalSectionTitle(stringResource(R.string.fees_payment_channels), stringResource(R.string.fees_secured), Icons.Default.CheckCircle)
-        DestinationRow(Icons.Default.AccountBalanceWallet, stringResource(R.string.fees_fawry), stringResource(R.string.fees_fawry_meta)) { onShowMessage(copiedMessage) }
+        val fawryDetails = "$serviceCodeLabel $serviceCode\n" + stringResource(R.string.fees_fawry_meta)
+        DestinationRow(Icons.Default.AccountBalanceWallet, stringResource(R.string.fees_fawry), fawryDetails) {
+            val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+            clipboard.setPrimaryClip(ClipData.newPlainText(serviceCodeLabel, serviceCode))
+            onShowMessage(copiedMessage)
+        }
         Spacer(Modifier.height(8.dp))
         DestinationRow(Icons.Default.AccountBalanceWallet, stringResource(R.string.fees_cards), stringResource(R.string.fees_meeza)) { onShowMessage(paymentAction) }
         TextButton(onClick = { onShowMessage(paymentAction) }, modifier = Modifier.align(Alignment.CenterHorizontally)) { Text(stringResource(R.string.fees_support)) }
@@ -362,7 +381,7 @@ internal fun FeesScreen(onShowMessage: (String) -> Unit) {
 private data class LibraryMaterial(val title: Int, val meta: Int, val instructor: Int, val filter: Int? = null)
 
 @Composable
-internal fun LibraryScreen(onOpenFeature: (String) -> Unit, onShowMessage: (String) -> Unit) {
+internal fun LibraryScreen(onOpenDocument: (Int, Int) -> Unit, onShowMessage: (String) -> Unit) {
     var query by rememberSaveable { mutableStateOf("") }
     var selectedType by rememberSaveable { mutableIntStateOf(0) }
     val filters = listOf(R.string.library_filter_all, R.string.library_filter_slides, R.string.library_filter_labs, R.string.library_filter_exams)
@@ -372,9 +391,9 @@ internal fun LibraryScreen(onOpenFeature: (String) -> Unit, onShowMessage: (Stri
         OutlinedTextField(value = query, onValueChange = { query = it }, modifier = Modifier.fillMaxWidth(), singleLine = true, leadingIcon = { Icon(Icons.Default.Search, null) }, placeholder = { Text(stringResource(R.string.library_search_hint)) })
         FilterRow(filters, selectedType) { selectedType = it }
         PortalSectionTitle(stringResource(R.string.library_reading_shelf), stringResource(R.string.library_subjects), Icons.Default.MenuBook)
-        PortalInfoCard(Icons.Default.MenuBook, stringResource(R.string.library_book_os), stringResource(R.string.library_book_os_meta), stringResource(R.string.library_book_os_file), stringResource(R.string.library_open_reader), onClick = { onOpenFeature("reader") })
+        PortalInfoCard(Icons.Default.MenuBook, stringResource(R.string.library_book_os), stringResource(R.string.library_book_os_meta), stringResource(R.string.library_book_os_file), stringResource(R.string.library_open_reader), onClick = { onOpenDocument(R.string.library_book_os, R.string.library_book_os_meta) })
         Spacer(Modifier.height(8.dp))
-        PortalInfoCard(Icons.Default.MenuBook, stringResource(R.string.library_book_algorithms), stringResource(R.string.library_book_algorithms_meta), stringResource(R.string.library_open_reader), stringResource(R.string.library_read_now), onClick = { onOpenFeature("reader") })
+        PortalInfoCard(Icons.Default.MenuBook, stringResource(R.string.library_book_algorithms), stringResource(R.string.library_book_algorithms_meta), stringResource(R.string.library_open_reader), stringResource(R.string.library_read_now), onClick = { onOpenDocument(R.string.library_book_algorithms, R.string.library_book_algorithms_meta) })
         PortalSectionTitle(stringResource(R.string.library_filter_all), stringResource(R.string.library_semester_current), Icons.Default.Folder)
         val materials = listOf(
             LibraryMaterial(R.string.library_material_lecture, R.string.library_material_lecture_meta, R.string.library_instructor_lecture, R.string.library_filter_slides),
@@ -388,7 +407,13 @@ internal fun LibraryScreen(onOpenFeature: (String) -> Unit, onShowMessage: (Stri
         }
         if (filteredMaterials.isEmpty()) EmptyState(R.string.library_empty_title, R.string.library_empty_body, Icons.Default.Search)
         filteredMaterials.forEach { (title, meta, instructor) ->
-            PortalInfoCard(Icons.Default.PictureAsPdf, stringResource(title), stringResource(meta), stringResource(instructor), stringResource(R.string.library_read_now), onClick = { onOpenFeature("reader") })
+            PortalInfoCard(Icons.Default.PictureAsPdf, stringResource(title), stringResource(meta), stringResource(instructor), stringResource(R.string.library_read_now), onClick = {
+                if (title == R.string.library_material_lecture) {
+                    onOpenDocument(R.string.reader_document, R.string.reader_course)
+                } else {
+                    onOpenDocument(title, meta)
+                }
+            })
             Spacer(Modifier.height(8.dp))
         }
         PortalSectionTitle(stringResource(R.string.library_offline_storage), stringResource(R.string.library_cached) + " • " + stringResource(R.string.library_quota), Icons.Default.Download)
@@ -479,54 +504,78 @@ internal fun ActiveExamScreen(onShowMessage: (String) -> Unit) {
     if (showScratchpad && !submitted) ScratchpadDialog(onDismiss = { showScratchpad = false }, onSaved = { showScratchpad = false; onShowMessage(actionSoon) })
 }
 
+private val virtualMemorySlides = listOf(
+    R.string.reader_slide_title to R.string.reader_slide_body,
+    R.string.reader_second_slide_title to R.string.reader_second_slide_body,
+)
+
 @Composable
-internal fun ReaderScreen(onShowMessage: (String) -> Unit) {
-    var page by rememberSaveable { mutableIntStateOf(1) }
+internal fun ReaderScreen(documentTitle: Int, documentSubtitle: Int, onShowMessage: (String) -> Unit) {
+    if (documentTitle != R.string.reader_document) {
+        PortalPage(documentTitle, documentSubtitle, Icons.Default.PictureAsPdf) {
+            Text(stringResource(R.string.reader_preview_unavailable), color = colorResource(R.color.academic_muted))
+        }
+        return
+    }
+    var selectedPage by rememberSaveable { mutableIntStateOf(1) }
     var selectedTool by rememberSaveable { mutableIntStateOf(0) }
     var search by rememberSaveable { mutableStateOf("") }
-    var note by rememberSaveable { mutableStateOf("") }
+    var notes by rememberSaveable { mutableStateOf(Array(virtualMemorySlides.size) { "" }) }
     var showNoteDialog by rememberSaveable { mutableStateOf(false) }
     var playing by rememberSaveable { mutableStateOf(false) }
     val tools = listOf(R.string.reader_tool_pan, R.string.reader_tool_pen, R.string.reader_tool_highlight, R.string.reader_tool_note, R.string.reader_tool_text, R.string.reader_tool_erase)
     val context = LocalContext.current
     val noteSavedMessage = stringResource(R.string.reader_note_saved)
-    PortalPage(R.string.reader_document, R.string.reader_course, Icons.Default.PictureAsPdf) {
+    val pageCount = virtualMemorySlides.size
+    val page = selectedPage.coerceIn(1, pageCount)
+    val (slideTitle, slideBody) = virtualMemorySlides[page - 1]
+    val note = notes[page - 1]
+    PortalPage(documentTitle, documentSubtitle, Icons.Default.PictureAsPdf) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(R.string.reader_page_progress, page, page, page * 100 / 42), color = colorResource(R.color.academic_muted), fontSize = 12.sp, modifier = Modifier.weight(1f))
+            Text(stringResource(R.string.reader_page_progress, page, pageCount, page * 100 / pageCount), color = colorResource(R.color.academic_muted), fontSize = 12.sp, modifier = Modifier.weight(1f))
             IconButton(onClick = { onShowMessage(context.getString(R.string.reader_action_soon)) }) { Icon(Icons.Default.Download, stringResource(R.string.reader_export_pdf)) }
         }
         Surface(color = Color.White, shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth()) {
             Column(Modifier.padding(18.dp)) {
                 Text(stringResource(R.string.reader_chapter), color = colorResource(R.color.academic_blue), fontSize = 11.sp, fontWeight = FontWeight.Bold)
                 Text(stringResource(R.string.reader_slide, page), color = colorResource(R.color.academic_muted), fontSize = 10.sp, modifier = Modifier.padding(top = 14.dp))
-                Text(stringResource(R.string.reader_slide_title), color = colorResource(R.color.academic_navy), fontSize = 20.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 6.dp))
-                Text(stringResource(R.string.reader_slide_body), color = colorResource(R.color.academic_muted), fontSize = 13.sp, modifier = Modifier.padding(top = 8.dp))
-                Surface(color = colorResource(R.color.academic_tonal), shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp)) {
-                    Column(Modifier.padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                        Icon(Icons.Default.Slideshow, null, tint = colorResource(R.color.academic_blue), modifier = Modifier.size(42.dp))
-                        Text(stringResource(R.string.reader_diagram_title), color = colorResource(R.color.academic_navy), fontSize = 12.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 8.dp))
-                        Text(stringResource(R.string.reader_diagram_labels), color = colorResource(R.color.academic_muted), fontSize = 12.sp, modifier = Modifier.padding(top = 6.dp))
+                Text(stringResource(slideTitle), color = colorResource(R.color.academic_navy), fontSize = 20.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 6.dp))
+                Text(stringResource(slideBody), color = colorResource(R.color.academic_muted), fontSize = 13.sp, modifier = Modifier.padding(top = 8.dp))
+                if (page == 1) {
+                    Surface(color = colorResource(R.color.academic_tonal), shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp)) {
+                        Column(Modifier.padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                            Icon(Icons.Default.Slideshow, null, tint = colorResource(R.color.academic_blue), modifier = Modifier.size(42.dp))
+                            Text(stringResource(R.string.reader_diagram_title), color = colorResource(R.color.academic_navy), fontSize = 12.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 8.dp))
+                            Text(stringResource(R.string.reader_diagram_labels), color = colorResource(R.color.academic_muted), fontSize = 12.sp, modifier = Modifier.padding(top = 6.dp))
+                        }
                     }
+                    Text(stringResource(R.string.reader_positive_note), color = colorResource(R.color.academic_success), fontSize = 12.sp)
+                    Text(stringResource(R.string.reader_caution_title) + " " + stringResource(R.string.reader_caution_body), color = colorResource(R.color.academic_muted), fontSize = 12.sp, modifier = Modifier.padding(top = 8.dp))
                 }
-                Text(stringResource(R.string.reader_positive_note), color = colorResource(R.color.academic_success), fontSize = 12.sp)
-                Text(stringResource(R.string.reader_caution_title) + " " + stringResource(R.string.reader_caution_body), color = colorResource(R.color.academic_muted), fontSize = 12.sp, modifier = Modifier.padding(top = 8.dp))
             }
         }
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             tools.forEachIndexed { index, tool -> FilterChip(selected = selectedTool == index, onClick = { selectedTool = index; if (tool == R.string.reader_tool_note) showNoteDialog = true }, label = { Text(stringResource(tool)) }) }
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-            TextButton(onClick = { page = (page - 1).coerceAtLeast(1) }) { Text(stringResource(R.string.reader_previous)) }
+            TextButton(onClick = { selectedPage = page - 1 }, enabled = page > 1) { Text(stringResource(R.string.reader_previous)) }
             Text(stringResource(R.string.reader_page_label, page), color = colorResource(R.color.academic_navy), fontWeight = FontWeight.Bold)
-            TextButton(onClick = { page = (page + 1).coerceAtMost(42) }) { Text(stringResource(R.string.reader_next)) }
+            TextButton(onClick = { selectedPage = page + 1; playing = false }, enabled = page < pageCount) { Text(stringResource(R.string.reader_next)) }
         }
         OutlinedTextField(value = search, onValueChange = { search = it }, modifier = Modifier.fillMaxWidth(), singleLine = true, leadingIcon = { Icon(Icons.Default.Search, null) }, placeholder = { Text(stringResource(R.string.reader_search_slides)) }, trailingIcon = { TextButton(onClick = { onShowMessage(context.getString(R.string.reader_search_action)) }) { Text(stringResource(R.string.reader_search_action)) } })
-        PortalInfoCard(Icons.Default.PlayArrow, stringResource(R.string.reader_audio_title), stringResource(R.string.reader_audio_summary), stringResource(R.string.reader_audio_duration), stringResource(if (playing) R.string.reader_audio_pause else R.string.reader_audio_play), onClick = { playing = !playing })
-        PortalSectionTitle(stringResource(R.string.reader_personal_notes), stringResource(R.string.reader_note_tag), Icons.Default.Info)
-        Text(if (note.isBlank()) stringResource(R.string.reader_personal_note) else note, color = colorResource(R.color.academic_muted), fontSize = 13.sp)
+        if (page == 1) {
+            PortalInfoCard(Icons.Default.PlayArrow, stringResource(R.string.reader_audio_title), stringResource(R.string.reader_audio_summary), stringResource(R.string.reader_audio_duration), stringResource(if (playing) R.string.reader_audio_pause else R.string.reader_audio_play), onClick = { playing = !playing })
+        }
+        PortalSectionTitle(stringResource(R.string.reader_personal_notes), stringResource(R.string.reader_page_label, page), Icons.Default.Info)
+        val noteText = if (page == 1 && note.isBlank()) stringResource(R.string.reader_personal_note) else note
+        if (noteText.isNotBlank()) Text(noteText, color = colorResource(R.color.academic_muted), fontSize = 13.sp)
         TextButton(onClick = { showNoteDialog = true }) { Text(stringResource(R.string.reader_tool_note)) }
     }
-    if (showNoteDialog) NoteDialog(initialValue = note, onDismiss = { showNoteDialog = false }, onSave = { note = it; showNoteDialog = false; onShowMessage(noteSavedMessage) })
+    if (showNoteDialog) NoteDialog(initialValue = note, onDismiss = { showNoteDialog = false }, onSave = {
+        notes = notes.copyOf().also { updated -> updated[page - 1] = it }
+        showNoteDialog = false
+        onShowMessage(noteSavedMessage)
+    })
 }
 
 @Composable
@@ -538,13 +587,12 @@ internal fun LiveLectureScreen(onShowMessage: (String) -> Unit, onLeave: () -> U
     var selectedPoll by rememberSaveable { mutableIntStateOf(1) }
     var selectedTab by rememberSaveable { mutableIntStateOf(0) }
     var message by rememberSaveable { mutableStateOf("") }
-    var sentMessage by rememberSaveable { mutableStateOf("") }
+    var sentMessages by rememberSaveable { mutableStateOf(arrayListOf<String>()) }
     var showLeave by rememberSaveable { mutableStateOf(false) }
-    val context = LocalContext.current
     val messageSent = stringResource(R.string.live_lecture_message_sent)
     val emptyMessage = stringResource(R.string.live_lecture_empty_message)
     val leftMessage = stringResource(R.string.live_lecture_left)
-    val liveSentTemplate = stringResource(R.string.live_lecture_sent_message)
+    BackHandler(enabled = !showLeave) { showLeave = true }
     PortalPage(R.string.live_lecture_course, R.string.live_lecture_professor, Icons.Default.LiveTv) {
         Surface(color = colorResource(R.color.academic_navy), shape = RoundedCornerShape(20.dp), modifier = Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp)) {
@@ -584,12 +632,35 @@ internal fun LiveLectureScreen(onShowMessage: (String) -> Unit, onLeave: () -> U
             listOf(R.string.live_lecture_tab_chat, R.string.live_lecture_tab_questions, R.string.live_lecture_tab_people).forEachIndexed { index, id -> FilterChip(selected = selectedTab == index, onClick = { selectedTab = index }, label = { Text(stringResource(id)) }) }
         }
         when (selectedTab) {
-            0 -> listOf(R.string.live_lecture_message_one, R.string.live_lecture_message_two, R.string.live_lecture_message_three).forEach { Text(stringResource(it), color = colorResource(R.color.academic_navy), fontSize = 12.sp, modifier = Modifier.fillMaxWidth().padding(vertical = 5.dp)) }
+            0 -> {
+                listOf(R.string.live_lecture_message_one, R.string.live_lecture_message_two, R.string.live_lecture_message_three).forEach {
+                    Text(stringResource(it), color = colorResource(R.color.academic_navy), fontSize = 12.sp, modifier = Modifier.fillMaxWidth().padding(vertical = 5.dp))
+                }
+                sentMessages.forEach {
+                    Text(stringResource(R.string.live_lecture_sent_message, it), color = colorResource(R.color.academic_blue), fontSize = 12.sp)
+                }
+                OutlinedTextField(
+                    value = message,
+                    onValueChange = { message = it },
+                    modifier = Modifier.fillMaxWidth(),
+                    singleLine = true,
+                    placeholder = { Text(stringResource(R.string.live_lecture_message_hint)) },
+                    trailingIcon = {
+                        IconButton(onClick = {
+                            if (message.isBlank()) {
+                                onShowMessage(emptyMessage)
+                            } else {
+                                sentMessages = ArrayList(sentMessages).apply { add(message.trim()) }
+                                message = ""
+                                onShowMessage(messageSent)
+                            }
+                        }) { Icon(Icons.Default.Send, stringResource(R.string.live_lecture_send)) }
+                    },
+                )
+            }
             1 -> Text(stringResource(R.string.live_lecture_question_tab), color = colorResource(R.color.academic_muted))
             else -> Text(stringResource(R.string.live_lecture_people_tab), color = colorResource(R.color.academic_muted))
         }
-        if (sentMessage.isNotBlank()) Text(sentMessage, color = colorResource(R.color.academic_blue), fontSize = 12.sp)
-        OutlinedTextField(value = message, onValueChange = { message = it }, modifier = Modifier.fillMaxWidth(), singleLine = true, placeholder = { Text(stringResource(R.string.live_lecture_message_hint)) }, trailingIcon = { IconButton(onClick = { if (message.isBlank()) onShowMessage(emptyMessage) else { sentMessage = context.getString(R.string.live_lecture_sent_message, message); message = ""; onShowMessage(messageSent) } }) { Icon(Icons.Default.Send, stringResource(R.string.live_lecture_send)) } })
     }
     if (showLeave) AlertDialog(onDismissRequest = { showLeave = false }, title = { Text(stringResource(R.string.live_lecture_leave_title)) }, text = { Text(stringResource(R.string.live_lecture_leave_body)) }, confirmButton = { TextButton(onClick = { showLeave = false; onShowMessage(leftMessage); onLeave() }) { Text(stringResource(R.string.live_lecture_leave)) } }, dismissButton = { TextButton(onClick = { showLeave = false }) { Text(stringResource(R.string.live_lecture_stay)) } })
 }

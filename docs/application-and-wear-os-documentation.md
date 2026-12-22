@@ -265,7 +265,7 @@ Tapping any session opens **Lectures & Sections**.
 
 - Faculty header, semester “Fall 2024/25”.
 - Filters: All / CS / IT / Math & Sci.
-- Five enrolled courses: CS301 Algorithms, CS302 Operating Systems, CS305 Machine Learning, IT204 Computer Networks, HU102 Technical Writing. Each card opens the **reader**.
+- Five enrolled courses: CS301 Algorithms, CS302 Operating Systems, CS305 Machine Learning, IT204 Computer Networks, HU102 Technical Writing. Each card opens the selected course in the reader. The local slide preview is available for Operating Systems. Other courses show that an offline preview is unavailable.
 - Next lecture card: “Lecture 04: Graph Traversal & BFS/DFS”, Sun Oct 27, 08:30, Hall 1C, 1h 45m, Slides PDF 4.2 MB.
 - Teaching-assistant card and course archive card: reminder/download actions are placeholders.
 
@@ -302,7 +302,7 @@ Tapping any session opens **Lectures & Sections**.
 
 ### 6.8 Electronic exams
 
-- Upcoming midterm card and a second “live” card, both leading to the active exam via “Enter secure exam”.
+- The upcoming CS301 midterm shows its schedule and opening status. “Enter Secure Exam Browser” on the live CS302 card opens the Operating Systems quiz.
 - History: Software Architecture Quiz 2 — SE401, **19 / 20**; Relational Database Lab Test — DB201, **17 / 20**; Discrete Mathematics Quiz 1 — MA102, **10 / 10**. All “verified”.
 - A solved past exam opens the reader.
 
@@ -316,7 +316,7 @@ Tapping any session opens **Lectures & Sections**.
 
 ### 6.10 Slide/PDF reader
 
-- “Lecture 07: Virtual Memory”, 42 pages, page-progress label.
+- “Lecture 07: Virtual Memory” has two local preview slides with a page number and completion percentage.
 - Tools: Pan, Pen, Highlight, Add Note, Text, Erase.
 - Chapter/slide content, diagram placeholder, positive note and caution note.
 - Page navigation, in-slide search (placeholder message), voice-note play/pause toggle (no audio playback), personal note saved in the screen state only.
@@ -334,14 +334,14 @@ Tapping any session opens **Lectures & Sections**.
 
 - Remaining balance **6,000 EGP**, paid **12,500 EGP (54%)** of **23,000 EGP**, due in 8 days (Nov 15, 2024).
 - Installments: 12,500 (paid Oct 02), 6,000 (active, due badge “Nov 15, 2024 · 8 days left”), 4,500 (exam clearance).
-- Payment channels rendered: Fawry university service code **9840212** (shows “Service code copied.” but does not write to the clipboard) and Cards (Visa/MC) with the Meeza subtitle. Kiosk and bank-deposit strings exist but are not shown on this screen.
+- Payment channels rendered: Fawry university service code **9840212** (tapping the displayed code copies it to the clipboard) and Cards (Visa/MC) with the Meeza subtitle. Kiosk and bank-deposit strings exist but are not shown on this screen.
 - Support, cart and payment actions are placeholders.
 
 ### 6.13 Course materials library
 
 - Search across material title/detail, semester and type filters: All / Lecture Slides / Lab Sheets / Past Exams.
 - Required reading shelf: *Operating System Concepts* (Silberschatz, 10th ed.), *Introduction to Algorithms* (CLRS).
-- Materials: Lecture 07 virtual memory (PDF 8.4 MB), Lab 05 kernel threading (ZIP), midterm revision guide (PDF), Spring 2023 solved midterm (PDF). Each opens the reader.
+- Materials: Lecture 07 virtual memory (PDF 8.4 MB), Lab 05 kernel threading (ZIP), midterm revision guide (PDF), Spring 2023 solved midterm (PDF). Each opens the corresponding material. The virtual memory lecture has a local slide preview.
 - Offline storage: 142 MB cached of 2 GB; batch archive action is unavailable.
 - Empty state: “No materials found”.
 
@@ -359,7 +359,7 @@ Tapping any session opens **Lectures & Sections**.
 - Arabic, **RTL** composition (`LocalLayoutDirection = Rtl`) and Arabic bottom navigation: **لوحة التحكم** (Dashboard) and **الخدمات** (Services).
 - Top bar: menu (drawer), M.E.T mark, portal title, notifications (unavailable message).
 - Drawer: profile header, portal-specific items, account row.
-- Important behaviour: selecting a staff service does **not** open the student feature screens. `staffRouteForFeature` maps attendance/home to the dashboard and everything else to the Services tab. So a doctor tapping “Schedule” sees the services list, not a timetable.
+- Staff attendance opens the dashboard. The doctor can open the local classroom from “المحاضرة المباشرة” and return to the originating screen on leaving. Other mapped staff services open the Services tab.
 
 ### 7.2 Instructor dashboard (`INS-2048`)
 
@@ -377,7 +377,7 @@ Tapping any session opens **Lectures & Sections**.
 - Profile: أ.د. عمرو خالد, “أستاذ دكتور • كلية الحاسبات والذكاء الاصطناعي”, DOC-1094.
 - Metrics: 3 courses, 4 lectures, 93.6% performance.
 - Same attendance card and scanner behaviour.
-- Six services: student attendance, lecture management, exams, schedule, live lecture, grade review — all of which switch to the Services tab.
+- Six services: student attendance, lecture management, exams, schedule, live lecture, and grade review. Live lecture opens the classroom from the dashboard, Services tab, or drawer.
 
 ### 7.4 Staff services tab
 
@@ -614,7 +614,7 @@ Sign in screen → **Sign Up** → choose **Admin** → any name, e.g. `ADM-5001
 
 ### Staff portal
 
-9. Only Dashboard and Services tabs exist; service taps switch to the Services tab rather than opening the student feature screens.
+9. The staff portal has Dashboard and Services tabs. The doctor can also open the local classroom.
 10. Several instructor actions (tasks, invigilation, projects) are explicitly unavailable.
 11. Saved attendance and scanned IDs are device-local and do not change any attendance percentage.
 

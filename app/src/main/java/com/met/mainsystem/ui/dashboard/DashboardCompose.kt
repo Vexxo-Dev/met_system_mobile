@@ -30,6 +30,7 @@ import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.EventBusy
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.LiveTv
 import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.NotificationsNone
 import androidx.compose.material.icons.filled.Person
@@ -53,6 +54,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -138,6 +140,9 @@ internal fun UniMateTheme(content: @Composable () -> Unit) {
 @Preview
 fun UniMatePortal(startDestination: String = ROUTE_HOME) {
     var currentRoute by rememberSaveable(startDestination) { mutableStateOf(startDestination) }
+    var liveReturnRoute by rememberSaveable(startDestination) { mutableStateOf(ROUTE_LEARNING) }
+    var documentTitle by rememberSaveable { mutableIntStateOf(R.string.reader_document) }
+    var documentSubtitle by rememberSaveable { mutableIntStateOf(R.string.reader_course) }
     val isStaffPortal = startDestination == ROUTE_INSTRUCTOR || startDestination == ROUTE_DOCTOR
     val isDoctorPortal = startDestination == ROUTE_DOCTOR
     val staffDashboardRoute = if (isDoctorPortal) ROUTE_DOCTOR else ROUTE_INSTRUCTOR
@@ -150,10 +155,18 @@ fun UniMatePortal(startDestination: String = ROUTE_HOME) {
     val muted = colorResource(R.color.academic_muted)
     val lightBlue = colorResource(R.color.academic_blue_light)
     val unavailableStaffAction = stringResource(R.string.instructor_action_unavailable)
+    val openDocument: (Int, Int) -> Unit = { title, subtitle ->
+        documentTitle = title
+        documentSubtitle = subtitle
+        currentRoute = ROUTE_READER
+    }
     val openStaffFeature: (String) -> Unit = { feature ->
         val route = staffRouteForFeature(feature, isDoctorPortal)
         if (route == null) scope.launch { snackbarHostState.showSnackbar(unavailableStaffAction) }
-        else currentRoute = route
+        else {
+            if (route == ROUTE_LIVE_LECTURE) liveReturnRoute = currentRoute
+            currentRoute = route
+        }
     }
 
     UniMateTheme {
@@ -163,7 +176,7 @@ fun UniMatePortal(startDestination: String = ROUTE_HOME) {
             bottomBar = {
                 if (isStaffPortal) {
                     StaffNavigationBar(
-                        currentRoute = currentRoute,
+                        currentRoute = if (currentRoute == ROUTE_LIVE_LECTURE) liveReturnRoute else currentRoute,
                         dashboardRoute = staffDashboardRoute,
                         servicesRoute = staffServicesRoute,
                         onSelect = { currentRoute = it },
@@ -243,18 +256,18 @@ fun UniMatePortal(startDestination: String = ROUTE_HOME) {
                         onShowMessage = { message -> scope.launch { snackbarHostState.showSnackbar(message) } },
                     )
                     ROUTE_SCHEDULE -> SchedulePage(onOpenFeature = { currentRoute = routeForFeature(it) })
-                    ROUTE_LECTURES -> LecturesSectionsScreen(onOpenFeature = { currentRoute = routeForFeature(it) }, onShowMessage = { scope.launch { snackbarHostState.showSnackbar(it) } })
+                    ROUTE_LECTURES -> LecturesSectionsScreen(onOpenDocument = openDocument, onShowMessage = { scope.launch { snackbarHostState.showSnackbar(it) } })
                     ROUTE_GRADES -> GradesScreen(onShowMessage = { scope.launch { snackbarHostState.showSnackbar(it) } })
                     ROUTE_ATTENDANCE -> AttendanceScreen(onShowMessage = { scope.launch { snackbarHostState.showSnackbar(it) } })
                     ROUTE_SERVICES -> ServicesPage(onOpenFeature = { currentRoute = routeForFeature(it) }, onShowMessage = { scope.launch { snackbarHostState.showSnackbar(it) } })
-                    ROUTE_LEARNING -> LearningPage(onOpenFeature = { currentRoute = routeForFeature(it) })
-                    ROUTE_EXAMS -> ExamsScreen(onOpenFeature = { currentRoute = routeForFeature(it) })
+                    ROUTE_LEARNING -> LearningCenterScreen(onOpenFeature = { currentRoute = routeForFeature(it) }, onOpenDocument = openDocument)
+                    ROUTE_EXAMS -> ExamsScreen(onOpenFeature = { currentRoute = routeForFeature(it) }, onOpenDocument = openDocument)
                     ROUTE_FACULTY -> FacultyScreen(onOpenFeature = { currentRoute = routeForFeature(it) }, onShowMessage = { scope.launch { snackbarHostState.showSnackbar(it) } })
                     ROUTE_FEES -> FeesScreen(onShowMessage = { scope.launch { snackbarHostState.showSnackbar(it) } })
-                    ROUTE_LIBRARY -> LibraryScreen(onOpenFeature = { currentRoute = routeForFeature(it) }, onShowMessage = { scope.launch { snackbarHostState.showSnackbar(it) } })
+                    ROUTE_LIBRARY -> LibraryScreen(onOpenDocument = openDocument, onShowMessage = { scope.launch { snackbarHostState.showSnackbar(it) } })
                     ROUTE_ACTIVE_EXAM -> ActiveExamScreen(onShowMessage = { scope.launch { snackbarHostState.showSnackbar(it) } })
-                    ROUTE_READER -> ReaderScreen(onShowMessage = { scope.launch { snackbarHostState.showSnackbar(it) } })
-                    ROUTE_LIVE_LECTURE -> LiveLectureScreen(onShowMessage = { scope.launch { snackbarHostState.showSnackbar(it) } }, onLeave = { currentRoute = ROUTE_LEARNING })
+                    ROUTE_READER -> ReaderScreen(documentTitle, documentSubtitle, onShowMessage = { scope.launch { snackbarHostState.showSnackbar(it) } })
+                    ROUTE_LIVE_LECTURE -> LiveLectureScreen(onShowMessage = { scope.launch { snackbarHostState.showSnackbar(it) } }, onLeave = { currentRoute = liveReturnRoute })
                     ROUTE_ACCOUNT -> AccountPage()
                     else -> HomePage(
                         onOpenTab = { currentRoute = it },
@@ -287,7 +300,8 @@ private fun routeForFeature(feature: String): String = when (feature) {
 
 private fun staffRouteForFeature(feature: String, isDoctor: Boolean): String? = when (feature) {
     "home", "faculty", "attendance", "attendance_scan" -> if (isDoctor) ROUTE_DOCTOR else ROUTE_INSTRUCTOR
-    "services", "schedule", "lectures", "grades", "exams", "live_lecture", "reader", "library", "active_exam" ->
+    "live_lecture" -> if (isDoctor) ROUTE_LIVE_LECTURE else null
+    "services", "schedule", "lectures", "grades", "exams", "reader", "library", "active_exam" ->
         if (isDoctor) ROUTE_DOCTOR_SERVICES else ROUTE_INSTRUCTOR_SERVICES
     else -> null
 }
@@ -715,8 +729,9 @@ private fun PortalHeader(
     title: String,
     subtitle: String,
     icon: ImageVector = Icons.Default.School,
-    onNotifications: () -> Unit,
+    onNotifications: (() -> Unit)? = null,
 ) {
+    var showNotifications by rememberSaveable { mutableStateOf(false) }
     Row(
         modifier = Modifier.fillMaxWidth().height(64.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -728,9 +743,19 @@ private fun PortalHeader(
             Text(title, color = colorResource(R.color.academic_navy), fontWeight = FontWeight.Bold, fontSize = 19.sp)
             Text(subtitle, color = colorResource(R.color.academic_muted), fontSize = 12.sp)
         }
-        androidx.compose.material3.IconButton(onClick = onNotifications) {
+        androidx.compose.material3.IconButton(onClick = { onNotifications?.invoke() ?: run { showNotifications = true } }) {
             Icon(Icons.Default.NotificationsNone, contentDescription = stringResource(R.string.dashboard_notifications), tint = colorResource(R.color.academic_navy))
         }
+    }
+    if (showNotifications) {
+        AlertDialog(
+            onDismissRequest = { showNotifications = false },
+            title = { Text(stringResource(R.string.portal_notifications_title)) },
+            text = { Text(stringResource(R.string.dashboard_notifications)) },
+            confirmButton = {
+                TextButton(onClick = { showNotifications = false }) { Text(stringResource(android.R.string.ok)) }
+            },
+        )
     }
 }
 
@@ -744,17 +769,21 @@ private fun SchedulePage(onOpenFeature: (String) -> Unit) {
         InfoCard(Icons.Default.Apps, stringResource(R.string.session_networks_title), stringResource(R.string.session_networks_time), stringResource(R.string.session_networks_teacher), stringResource(R.string.session_networks_code), onClick = { onOpenFeature("lectures") })
         Spacer(Modifier.height(10.dp))
         InfoCard(Icons.AutoMirrored.Filled.MenuBook, stringResource(R.string.session_lab_title), stringResource(R.string.session_lab_time), stringResource(R.string.session_lab_teacher), stringResource(R.string.session_lab_code), onClick = { onOpenFeature("lectures") })
+        Spacer(Modifier.height(10.dp))
+        InfoCard(
+            Icons.Default.LiveTv,
+            stringResource(R.string.session_writing_title),
+            stringResource(R.string.session_writing_time),
+            stringResource(R.string.session_writing_teacher) + " • " + stringResource(R.string.session_online_badge),
+            stringResource(R.string.session_writing_code),
+            onClick = { onOpenFeature("lectures") },
+        )
     }
 }
 
 @Composable
 private fun ServicesPage(onOpenFeature: (String) -> Unit, onShowMessage: (String) -> Unit) {
     UniversityServicesScreen(onOpenFeature = onOpenFeature, onShowMessage = onShowMessage)
-}
-
-@Composable
-private fun LearningPage(onOpenFeature: (String) -> Unit) {
-    LearningCenterScreen(onOpenFeature = onOpenFeature)
 }
 
 @Composable
@@ -777,7 +806,7 @@ internal fun PortalPage(
     Column(
         modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 18.dp),
     ) {
-        PortalHeader(title = title, subtitle = subtitle, icon = icon, onNotifications = {})
+        PortalHeader(title = title, subtitle = subtitle, icon = icon)
         Spacer(Modifier.height(14.dp))
         content()
     }
