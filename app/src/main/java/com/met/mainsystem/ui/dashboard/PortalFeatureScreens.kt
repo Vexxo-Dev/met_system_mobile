@@ -610,7 +610,13 @@ internal fun LiveLectureScreen(
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
             LectureControl(if (micOn) Icons.Default.Mic else Icons.Default.MicOff, stringResource(if (micOn) R.string.live_lecture_mic_on else R.string.live_lecture_muted), labelColor) { micOn = !micOn }
             LectureControl(if (cameraOn) Icons.Default.Videocam else Icons.Default.VideocamOff, stringResource(if (cameraOn) R.string.live_lecture_video_on else R.string.live_lecture_video_off), labelColor) { cameraOn = !cameraOn }
-            LectureControl(Icons.Default.WavingHand, stringResource(if (handRaised) R.string.live_lecture_lower_hand else R.string.live_lecture_raise_hand), labelColor) { handRaised = !handRaised }
+            if (!isDoctor) {
+                LectureControl(
+                    Icons.Default.WavingHand,
+                    stringResource(if (handRaised) R.string.live_lecture_lower_hand else R.string.live_lecture_raise_hand),
+                    labelColor,
+                ) { handRaised = !handRaised }
+            }
             if (isDoctor) LectureControl(Icons.Default.Slideshow, stringResource(R.string.live_lecture_board), labelColor) { showBoard = true }
             LectureControl(Icons.Default.Speaker, stringResource(if (speakerOn) R.string.live_lecture_speaker_on else R.string.live_lecture_speaker_off), labelColor) { speakerOn = !speakerOn }
         }
