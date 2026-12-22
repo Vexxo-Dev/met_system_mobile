@@ -581,7 +581,15 @@ internal fun ReaderScreen(documentTitle: Int, documentSubtitle: Int, onShowMessa
 }
 
 @Composable
-internal fun LiveLectureScreen(isDoctor: Boolean, onShowMessage: (String) -> Unit, onLeave: () -> Unit) {
+internal fun LiveLectureScreen(
+    isDoctor: Boolean,
+    onShowMessage: (String) -> Unit,
+    onLeave: () -> Unit,
+    hostPanel: @Composable (() -> Unit)? = null,
+    sharePreview: @Composable (() -> Unit)? = null,
+    questionPanel: @Composable (() -> Unit)? = null,
+    participantsPanel: @Composable (() -> Unit)? = null,
+) {
     var micOn by rememberSaveable { mutableStateOf(false) }
     var cameraOn by rememberSaveable { mutableStateOf(false) }
     var handRaised by rememberSaveable { mutableStateOf(false) }
@@ -612,19 +620,18 @@ internal fun LiveLectureScreen(isDoctor: Boolean, onShowMessage: (String) -> Uni
             Surface(color = colorResource(R.color.academic_navy), shape = RoundedCornerShape(20.dp), modifier = Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(16.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Surface(color = colorResource(R.color.academic_success), shape = CircleShape) { Text(stringResource(R.string.live_lecture_live_time), color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)) }
+                        Surface(color = colorResource(R.color.academic_success), shape = CircleShape) { Text(stringResource(if (isDoctor) R.string.meeting_running else R.string.live_lecture_live_time), color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)) }
                         Spacer(Modifier.weight(1f))
-                        Text(stringResource(R.string.live_lecture_hd), color = Color.White, fontSize = 12.sp)
+                        if (!isDoctor) Text(stringResource(R.string.live_lecture_hd), color = Color.White, fontSize = 12.sp)
                         IconButton(onClick = { showLeave = true }) { Icon(Icons.Default.Close, stringResource(R.string.live_lecture_leave), tint = Color.White) }
                     }
-                    if (isDoctor) {
-                        Text(stringResource(R.string.live_lecture_course), color = Color.White, fontWeight = FontWeight.Bold, fontSize = 19.sp)
-                        Text(stringResource(R.string.live_lecture_professor), color = colorResource(R.color.academic_blue_light), fontSize = 13.sp)
-                    }
+                    hostPanel?.invoke()
                     Spacer(Modifier.height(14.dp))
                     Surface(color = Color(0xFF223B5C), shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth().height(190.dp)) {
                         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
-                            if (isDoctor) {
+                            if (sharePreview != null) {
+                                sharePreview()
+                            } else if (isDoctor) {
                                 Text(stringResource(R.string.live_lecture_code_title), color = Color.White, fontWeight = FontWeight.Bold, modifier = Modifier.fillMaxWidth())
                                 Text(stringResource(R.string.live_lecture_code_example), color = colorResource(R.color.academic_blue_light), fontFamily = FontFamily.Monospace, fontSize = 12.sp, modifier = Modifier.fillMaxWidth().padding(top = 12.dp))
                             } else {
@@ -634,11 +641,15 @@ internal fun LiveLectureScreen(isDoctor: Boolean, onShowMessage: (String) -> Uni
                             }
                         }
                     }
-                    Text(stringResource(R.string.live_lecture_enrolled), color = colorResource(R.color.academic_blue_light), fontSize = 12.sp, modifier = Modifier.padding(top = 12.dp))
+                    if (!isDoctor) {
+                        Text(stringResource(R.string.live_lecture_enrolled), color = colorResource(R.color.academic_blue_light), fontSize = 12.sp, modifier = Modifier.padding(top = 12.dp))
+                    }
                 }
             }
             if (!isDoctor) controls()
-            Surface(color = colorResource(R.color.academic_blue_light), shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
+            if (questionPanel != null) {
+                questionPanel()
+            } else Surface(color = colorResource(R.color.academic_blue_light), shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
                 Column(Modifier.padding(14.dp)) {
                     Text(stringResource(R.string.live_lecture_poll), color = colorResource(R.color.academic_blue), fontWeight = FontWeight.Bold, fontSize = 12.sp)
                     Text(stringResource(R.string.live_lecture_poll_question), color = colorResource(R.color.academic_navy), fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(vertical = 7.dp))
@@ -648,7 +659,12 @@ internal fun LiveLectureScreen(isDoctor: Boolean, onShowMessage: (String) -> Uni
                 }
             }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                listOf(R.string.live_lecture_tab_chat, R.string.live_lecture_tab_questions, R.string.live_lecture_tab_people).forEachIndexed { index, id -> FilterChip(selected = selectedTab == index, onClick = { selectedTab = index }, label = { Text(stringResource(id)) }) }
+                val tabs = if (isDoctor) {
+                    listOf(R.string.meeting_chat, R.string.meeting_questions, R.string.meeting_participants)
+                } else {
+                    listOf(R.string.live_lecture_tab_chat, R.string.live_lecture_tab_questions, R.string.live_lecture_tab_people)
+                }
+                tabs.forEachIndexed { index, id -> FilterChip(selected = selectedTab == index, onClick = { selectedTab = index }, label = { Text(stringResource(id)) }) }
             }
             when (selectedTab) {
                 0 -> {
@@ -677,8 +693,9 @@ internal fun LiveLectureScreen(isDoctor: Boolean, onShowMessage: (String) -> Uni
                         },
                     )
                 }
-                1 -> Text(stringResource(R.string.live_lecture_question_tab), color = colorResource(R.color.academic_muted))
-                else -> Text(stringResource(R.string.live_lecture_people_tab), color = colorResource(R.color.academic_muted))
+                1 -> Text(stringResource(if (isDoctor) R.string.meeting_questions_empty else R.string.live_lecture_question_tab), color = colorResource(R.color.academic_muted))
+                else -> if (participantsPanel != null) participantsPanel()
+                    else Text(stringResource(R.string.live_lecture_people_tab), color = colorResource(R.color.academic_muted))
             }
         }
     }
@@ -707,7 +724,19 @@ internal fun LiveLectureScreen(isDoctor: Boolean, onShowMessage: (String) -> Uni
             },
         )
     }
-    if (showLeave) AlertDialog(onDismissRequest = { showLeave = false }, title = { Text(stringResource(R.string.live_lecture_leave_title)) }, text = { Text(stringResource(R.string.live_lecture_leave_body)) }, confirmButton = { TextButton(onClick = { showLeave = false; onShowMessage(leftMessage); onLeave() }) { Text(stringResource(R.string.live_lecture_leave)) } }, dismissButton = { TextButton(onClick = { showLeave = false }) { Text(stringResource(R.string.live_lecture_stay)) } })
+    if (showLeave) AlertDialog(
+        onDismissRequest = { showLeave = false },
+        title = { Text(stringResource(if (isDoctor) R.string.meeting_end_title else R.string.live_lecture_leave_title)) },
+        text = { Text(stringResource(if (isDoctor) R.string.meeting_end_body else R.string.live_lecture_leave_body)) },
+        confirmButton = {
+            TextButton(onClick = {
+                showLeave = false
+                if (!isDoctor) onShowMessage(leftMessage)
+                onLeave()
+            }) { Text(stringResource(if (isDoctor) R.string.meeting_end else R.string.live_lecture_leave)) }
+        },
+        dismissButton = { TextButton(onClick = { showLeave = false }) { Text(stringResource(R.string.live_lecture_stay)) } },
+    )
 }
 
 @Composable

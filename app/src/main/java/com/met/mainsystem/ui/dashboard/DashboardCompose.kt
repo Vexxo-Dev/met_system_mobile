@@ -280,11 +280,16 @@ fun UniMatePortal(startDestination: String = ROUTE_HOME) {
                     ROUTE_LIBRARY -> LibraryScreen(onOpenDocument = openDocument, onShowMessage = { scope.launch { snackbarHostState.showSnackbar(it) } })
                     ROUTE_ACTIVE_EXAM -> ActiveExamScreen(onShowMessage = { scope.launch { snackbarHostState.showSnackbar(it) } })
                     ROUTE_READER -> ReaderScreen(documentTitle, documentSubtitle, onShowMessage = { scope.launch { snackbarHostState.showSnackbar(it) } })
-                    ROUTE_LIVE_LECTURE -> LiveLectureScreen(
-                        isDoctor = isDoctorClassroom,
-                        onShowMessage = { scope.launch { snackbarHostState.showSnackbar(it) } },
-                        onLeave = { currentRoute = if (isDoctorClassroom) staffReturnRoute else ROUTE_LEARNING },
-                    )
+                    ROUTE_LIVE_LECTURE -> {
+                        val showMessage: (String) -> Unit = { message ->
+                            scope.launch { snackbarHostState.showSnackbar(message) }
+                        }
+                        if (isDoctorClassroom) {
+                            DoctorMeetingScreen(onShowMessage = showMessage, onLeave = { currentRoute = staffReturnRoute })
+                        } else {
+                            LiveLectureScreen(isDoctor = false, onShowMessage = showMessage, onLeave = { currentRoute = ROUTE_LEARNING })
+                        }
+                    }
                     ROUTE_ACCOUNT -> AccountPage()
                     else -> if (staffSection != null) {
                         StaffServiceScreen(staffSection, isDoctorPortal, onBack = { currentRoute = staffReturnRoute })
